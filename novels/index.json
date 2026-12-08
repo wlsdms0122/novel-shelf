@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "nameless-river",
+    "title": "이름 없는 강",
+    "description": "참이름을 부르면 강을 묶을 수 있는 세계. 뱃사공 소랑이 강을 묶으러 온 견습 명관 하진을 발원지까지 태워 간다.",
+    "method": "세계관, 작가, 원고, 편집자 네 역할이 나눠 쓴 워크플로",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1장 나루, 1화",
+        "length": 4772
+      },
+      {
+        "file": "002.txt",
+        "title": "1장 나루, 2화",
+        "length": 4903
+      },
+      {
+        "file": "003.txt",
+        "title": "1장 나루, 3화",
+        "length": 4766
+      },
+      {
+        "file": "004.txt",
+        "title": "2장 거슬러 오르다, 1화",
+        "length": 4942
+      },
+      {
+        "file": "005.txt",
+        "title": "2장 거슬러 오르다, 2화",
+        "length": 4872
+      },
+      {
+        "file": "006.txt",
+        "title": "2장 거슬러 오르다, 3화",
+        "length": 5510
+      },
+      {
+        "file": "007.txt",
+        "title": "3장 지운 사람, 1화",
+        "length": 4657
+      },
+      {
+        "file": "008.txt",
+        "title": "3장 지운 사람, 2화",
+        "length": 4937
+      },
+      {
+        "file": "009.txt",
+        "title": "3장 지운 사람, 3화",
+        "length": 4691
+      },
+      {
+        "file": "010.txt",
+        "title": "4장 들린 이름, 1화",
+        "length": 4690
+      },
+      {
+        "file": "011.txt",
+        "title": "4장 들린 이름, 2화",
+        "length": 4621
+      },
+      {
+        "file": "012.txt",
+        "title": "4장 들린 이름, 3화",
+        "length": 4840
+      },
+      {
+        "file": "013.txt",
+        "title": "5장 이름 없는 강, 1화",
+        "length": 4505
+      },
+      {
+        "file": "014.txt",
+        "title": "5장 이름 없는 강, 2화",
+        "length": 4630
+      },
+      {
+        "file": "015.txt",
+        "title": "5장 이름 없는 강, 3화",
+        "length": 4715
+      }
+    ]
+  }
+]
