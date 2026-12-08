@@ -1,0 +1,69 @@
+:root {
+  --paper: #faf8f3;
+  --ink: #26241f;
+  --muted: #7a756b;
+  --line: #e4dfd4;
+  --accent: #8a5a2b;
+  --text-size: 18px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1a18;
+    --ink: #e6e1d6;
+    --muted: #9a9487;
+    --line: #34322d;
+    --accent: #d1a06a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+a { color: inherit; }
+.bar {
+  position: sticky; top: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.home { font-weight: 600; text-decoration: none; }
+.size button {
+  font: inherit; font-size: 14px;
+  margin-left: 4px; padding: 4px 10px;
+  color: var(--ink); background: none;
+  border: 1px solid var(--line); border-radius: 6px;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 24px 20px 80px; }
+h1 { font-size: 1.6rem; margin: 8px 0 12px; }
+.description { line-height: 1.7; }
+.method, .meta { color: var(--muted); font-size: 0.9rem; }
+.shelf, .contents { list-style: none; padding: 0; margin: 24px 0; }
+.shelf li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.shelf a { font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+.contents li a {
+  display: flex; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.contents .last { color: var(--accent); font-weight: 600; }
+.resume { display: inline-block; margin-top: 8px; color: var(--accent); }
+.episode h1 { font-size: 1.2rem; color: var(--muted); font-weight: 500; }
+.text {
+  font-family: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+  font-size: var(--text-size);
+  line-height: 1.9;
+}
+.text p { margin: 0 0 1.1em; }
+.text hr { border: 0; text-align: center; margin: 2em 0; }
+.text hr::after { content: "*"; color: var(--muted); }
+.turn {
+  display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.turn a { text-decoration: none; color: var(--accent); }
