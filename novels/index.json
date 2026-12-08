@@ -1,5 +1,88 @@
 [
   {
+    "slug": "archive-of-erased-names",
+    "title": "지워진 이름의 서고",
+    "description": "모든 사람의 이름이 살아 있는 먹으로 명부에 적힌 도시. 필사생 윤도하가 집안 명부에서 긁혀 나간 어머니의 이름을 찾아낸 날부터 자기 이름도 지워지기 시작한다.",
+    "method": "한 세션이 한 화씩 내리 쓴 비교본",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 덧쓰기",
+        "length": 4485
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 종이의 결",
+        "length": 3491
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 손바닥의 이름",
+        "length": 3994
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 빌린 그림자",
+        "length": 3743
+      },
+      {
+        "file": "005.txt",
+        "title": "5화. 처음 쓰는 손",
+        "length": 3726
+      },
+      {
+        "file": "006.txt",
+        "title": "6화. 거슬러 오르는 물",
+        "length": 3678
+      },
+      {
+        "file": "007.txt",
+        "title": "7화. 여기까지",
+        "length": 3459
+      },
+      {
+        "file": "008.txt",
+        "title": "8화. 미수(未收)",
+        "length": 3290
+      },
+      {
+        "file": "009.txt",
+        "title": "9화. 오랜만이구나",
+        "length": 3329
+      },
+      {
+        "file": "010.txt",
+        "title": "10화. 제 것",
+        "length": 3896
+      },
+      {
+        "file": "011.txt",
+        "title": "11화. 다섯 획",
+        "length": 4030
+      },
+      {
+        "file": "012.txt",
+        "title": "12화. 덮개 아래",
+        "length": 3367
+      },
+      {
+        "file": "013.txt",
+        "title": "13화. 결아",
+        "length": 3869
+      },
+      {
+        "file": "014.txt",
+        "title": "14화. 손이 기억한다",
+        "length": 3606
+      },
+      {
+        "file": "015.txt",
+        "title": "15화. 옆자리",
+        "length": 4401
+      }
+    ]
+  },
+  {
     "slug": "nameless-river",
     "title": "이름 없는 강",
     "description": "참이름을 부르면 강을 묶을 수 있는 세계. 뱃사공 소랑이 강을 묶으러 온 견습 명관 하진을 발원지까지 태워 간다.",
