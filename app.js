@@ -96,6 +96,23 @@ document.querySelectorAll("[data-size]").forEach((button) => {
   });
 });
 
+async function showOffline() {
+  if (!("serviceWorker" in navigator)) return;
+  const status = document.getElementById("offline");
+  await navigator.serviceWorker.register("sw.js");
+  await navigator.serviceWorker.ready;
+  const novels = await loadShelf();
+  const files = novels.flatMap((novel) => novel.episodes.map((episode) => `novels/${novel.slug}/${episode.file}`));
+  const cache = await caches.open("shelf");
+  for (let tries = 0; tries < 60; tries += 1) {
+    const saved = (await Promise.all(files.map((file) => cache.match(file)))).filter(Boolean).length;
+    status.textContent = saved === files.length ? "오프라인 저장됨" : `저장 중 ${saved}/${files.length}`;
+    if (saved === files.length) return;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+}
+
 applyTextSize(Number(localStorage.getItem("text-size")) || 18);
 window.addEventListener("hashchange", route);
 route();
+showOffline();

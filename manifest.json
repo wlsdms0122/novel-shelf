@@ -1,0 +1,8 @@
+{
+  "name": "Novel Shelf",
+  "short_name": "서가",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#faf8f3"
+}

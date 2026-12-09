@@ -33,6 +33,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .home { font-weight: 600; text-decoration: none; }
+#offline { margin-left: 8px; }
 .size button {
   font: inherit; font-size: 14px;
   margin-left: 4px; padding: 4px 10px;

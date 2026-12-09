@@ -5,3 +5,4 @@
 - `novels/<slug>/`: 소설 하나. `meta.json`(제목, 소개, 쓴 방식)과 화마다 `001.txt` 부터의 원고. 원고의 첫 줄은 화 제목이고 문단은 빈 줄로, 장면은 `*` 한 줄로 나눈다.
 - `novels/index.json`: 뷰어가 읽는 목록. 원고를 넣거나 고친 뒤 `python3 tool/index.py` 로 다시 만든다.
 - `index.html`, `app.js`, `style.css`: 빌드 없는 정적 뷰어. 로컬에서는 `python3 -m http.server` 로 띄운다.
+- `sw.js`: 한 번 열면 뷰어와 모든 화를 브라우저에 저장해 오프라인에서도 읽게 하는 서비스 워커. 머리줄에 저장 상태가 보인다.
