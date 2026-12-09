@@ -1,16 +1,24 @@
 "use strict";
 
-const page = document.getElementById("page");
-const title = document.getElementById("title");
-const back = document.getElementById("back");
-const typeButton = document.getElementById("type-button");
-const typePanel = document.getElementById("type-panel");
-const typeSize = document.getElementById("type-size");
-const progress = document.getElementById("progress");
-const sizes = { min: 14, max: 26, initial: 18 };
+const $ = (id) => document.getElementById(id);
+const page = $("page");
+const reader = $("reader");
+const viewport = $("viewport");
+const flow = $("flow");
+const sheet = $("sheet");
+const scrubber = $("scrubber");
+
+const defaults = { mode: "page", size: 18, font: "serif", leading: "normal", margin: "normal", align: "justify", theme: "auto", awake: "off" };
+const sizes = { min: 14, max: 28 };
+const leadings = { tight: 1.6, normal: 1.85, loose: 2.1 };
+const margins = { narrow: 16, normal: 24, wide: 36 };
+const themeColors = { white: "#fdfcfa", paper: "#f7f3ec", dark: "#1c1a17" };
+
 let shelf = null;
 let offline = "";
-let reading = null;
+let settings = loadSettings();
+let current = null;
+let wakeLock = null;
 
 async function loadShelf() {
   if (!shelf) {
@@ -26,6 +34,20 @@ function element(tag, attributes = {}, ...children) {
   node.append(...children);
   return node;
 }
+
+function loadSettings() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("settings")) || {}; } catch {}
+  const legacySize = Number(localStorage.getItem("text-size"));
+  if (!saved.size && legacySize) saved.size = legacySize;
+  return { ...defaults, ...saved };
+}
+
+function saveSettings() {
+  localStorage.setItem("settings", JSON.stringify(settings));
+}
+
+// Reading place
 
 function lastRead(slug) {
   return Number(localStorage.getItem(`read:${slug}`)) || 0;
@@ -48,26 +70,33 @@ function resumePoint(novel) {
   return { number: last, ratio: 1 };
 }
 
-function setBar({ heading, backTo, backLabel, tools }) {
-  title.textContent = heading;
+// Shelf and contents
+
+function setBar(heading, backTo, backLabel) {
+  $("title").textContent = heading;
   document.title = heading;
+  const back = $("back");
   back.hidden = !backTo;
   if (backTo) {
     back.href = backTo;
     back.replaceChildren(element("span", {}, backLabel));
   }
-  typeButton.hidden = !tools;
-  progress.hidden = !tools;
-  if (!tools) closePanel();
 }
 
-function offlineNote() {
-  return element("p", { class: "note", id: "offline" }, offline);
+function leaveReader() {
+  if (!current) return;
+  current = null;
+  reader.hidden = true;
+  closeSheet();
+  document.body.classList.remove("reading");
+  $("bar").hidden = false;
+  page.hidden = false;
+  releaseWake();
 }
 
 function showShelf(novels) {
-  reading = null;
-  setBar({ heading: "서가" });
+  leaveReader();
+  setBar("서가");
   const list = element("ul", { class: "shelf" });
   for (const novel of novels) {
     const characters = novel.episodes.reduce((sum, episode) => sum + episode.length, 0);
@@ -75,19 +104,19 @@ function showShelf(novels) {
     const facts = element("p", { class: "facts meta" },
       element("span", {}, `${novel.episodes.length}화`),
       element("span", {}, `${characters.toLocaleString()}자`));
-    if (point) facts.append(element("span", { class: "reading" }, point.ratio === 1 ? "다 읽음" : `${point.number}화 읽는 중`));
+    if (point) facts.append(element("span", { class: "reading-now" }, point.ratio === 1 ? "다 읽음" : `${point.number}화 읽는 중`));
     list.append(element("li", {}, element("a", { href: `#/${novel.slug}` },
       element("h2", {}, novel.title),
       element("p", { class: "description" }, novel.description),
       facts)));
   }
-  page.replaceChildren(list, offlineNote());
+  page.replaceChildren(list, element("p", { class: "note", id: "offline" }, offline));
   window.scrollTo(0, 0);
 }
 
 function showContents(novel) {
-  reading = null;
-  setBar({ heading: novel.title, backTo: "#/", backLabel: "서가" });
+  leaveReader();
+  setBar(novel.title, "#/", "서가");
   const point = resumePoint(novel);
   const here = point && point.ratio < 1 ? point.number : 0;
   let resume;
@@ -100,11 +129,11 @@ function showContents(novel) {
   novel.episodes.forEach((episode, index) => {
     const number = index + 1;
     const state = number === here ? "here" : !point || number > (here || novel.episodes.length) ? "" : "done";
-    const row = element("a", { href: `#/${novel.slug}/${number}`, class: state },
+    const side = number === here ? (point.ratio > 0 ? "읽는 중" : "읽을 차례") : `${episode.length.toLocaleString()}자`;
+    list.append(element("li", {}, element("a", { href: `#/${novel.slug}/${number}`, class: state },
       element("span", { class: "number" }, String(number)),
       element("span", {}, episode.title),
-      element("span", { class: "meta" }, number === here ? (point.ratio > 0 ? "읽는 중" : "읽을 차례") : `${episode.length.toLocaleString()}자`));
-    list.append(element("li", {}, row));
+      element("span", { class: "meta" }, side))));
   });
   page.replaceChildren(element("section", { class: "cover" },
     element("h2", {}, novel.title),
@@ -114,115 +143,309 @@ function showContents(novel) {
   window.scrollTo(0, 0);
 }
 
-function turnLink(novel, number, direction) {
-  const episode = novel.episodes[number - 1];
-  const next = direction === "next";
-  return element("a", { href: `#/${novel.slug}/${number}`, class: next ? "next primary" : "previous" },
-    element("span", { class: "label" }, next ? "다음 화" : "이전 화"),
-    element("span", { class: "name" }, episode.title));
+// Reader
+
+function episodeHref(novel, number) {
+  return `#/${novel.slug}/${number}`;
 }
 
-async function showEpisode(novel, number) {
+function setStep(link, novel, number) {
+  const exists = number >= 1 && number <= novel.episodes.length;
+  link.setAttribute("aria-disabled", String(!exists));
+  if (exists) link.href = episodeHref(novel, number);
+  else link.removeAttribute("href");
+}
+
+async function showEpisode(novel, number, from) {
   const episode = novel.episodes[number - 1];
-  setBar({ heading: novel.title, backTo: `#/${novel.slug}`, backLabel: "목차", tools: true });
   let source;
   try {
     const response = await fetch(`novels/${novel.slug}/${episode.file}`);
     if (!response.ok) throw new Error(String(response.status));
     source = await response.text();
   } catch {
-    reading = null;
+    leaveReader();
+    setBar(novel.title, `#/${novel.slug}`, "목차");
     page.replaceChildren(element("p", { class: "note" },
       "이 화를 불러오지 못했어요. 인터넷에 연결된 상태에서 서가를 한 번 열면 모든 화가 이 기기에 저장돼요."));
     return;
   }
   const blocks = source.trim().split(/\n\s*\n/);
   blocks.shift();
-  const text = element("div", { class: "text" });
-  for (const block of blocks) {
-    text.append(block.trim() === "*" ? element("hr") : element("p", {}, block.trim()));
+  const nodes = [element("h2", {}, episode.title)];
+  for (const block of blocks) nodes.push(block.trim() === "*" ? element("hr") : element("p", {}, block.trim()));
+  const ending = element("div", { class: "ending" });
+  if (number < novel.episodes.length) {
+    ending.append(element("span", { class: "meta" }, `${number}화 끝`),
+      element("a", { class: "primary", href: episodeHref(novel, number + 1) }, `다음 화: ${novel.episodes[number].title}`));
+  } else {
+    ending.append(element("span", { class: "meta" }, "마지막 화예요"),
+      element("a", { class: "primary", href: `#/${novel.slug}` }, "목차로"));
   }
-  const turn = element("nav", { class: "turn" });
-  if (number > 1) turn.append(turnLink(novel, number - 1, "previous"));
-  if (number < novel.episodes.length) turn.append(turnLink(novel, number + 1, "next"));
-  else turn.append(element("a", { href: `#/${novel.slug}`, class: "next primary" },
-    element("span", { class: "label" }, "마지막 화"), element("span", { class: "name" }, "목차로")));
-  document.title = `${episode.title} · ${novel.title}`;
-  page.replaceChildren(element("article", { class: "episode" }, element("h2", {}, episode.title), text, turn));
-  const resuming = lastRead(novel.slug) === number ? place(novel.slug) : 0;
+  nodes.push(ending);
+  flow.replaceChildren(...nodes);
+
+  const wasReading = Boolean(current);
+  const resuming = from === "end" ? 1 : lastRead(novel.slug) === number ? place(novel.slug) : 0;
+  current = { novel, number, page: 0, pages: 1 };
   localStorage.setItem(`read:${novel.slug}`, String(number));
-  reading = { slug: novel.slug };
-  window.scrollTo(0, resuming > 0 && resuming < 0.98 ? resuming * scrollRange() : 0);
-  trackScroll();
+  document.title = `${episode.title} · ${novel.title}`;
+  $("reader-title").textContent = episode.title;
+  $("reader-back").href = `#/${novel.slug}`;
+  setStep($("previous-episode"), novel, number - 1);
+  setStep($("next-episode"), novel, number + 1);
+
+  $("bar").hidden = true;
+  page.hidden = true;
+  reader.hidden = false;
+  document.body.classList.add("reading");
+  if (from === "end") history.replaceState(null, "", episodeHref(novel, number));
+  layout(resuming >= 0.98 && from !== "end" ? 0 : resuming);
+  if (!wasReading) showChrome();
+  holdWake();
+}
+
+function pageWidth() {
+  return viewport.clientWidth;
+}
+
+function layout(ratio = currentRatio()) {
+  if (!current) return;
+  reader.classList.toggle("page-mode", settings.mode === "page");
+  reader.classList.toggle("scroll-mode", settings.mode === "scroll");
+  if (settings.mode === "page") {
+    const width = pageWidth();
+    const margin = margins[settings.margin];
+    flow.style.columnWidth = `${width - margin * 2}px`;
+    flow.style.columnGap = `${margin * 2}px`;
+    flow.style.transform = "translateX(0)";
+    current.pages = Math.max(1, Math.round(flow.scrollWidth / width));
+    goToPage(Math.round(ratio * (current.pages - 1)));
+  } else {
+    flow.style.columnWidth = "";
+    flow.style.columnGap = "";
+    flow.style.transform = "";
+    viewport.scrollTop = ratio * scrollRange();
+    update();
+  }
 }
 
 function scrollRange() {
-  return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  return Math.max(1, viewport.scrollHeight - viewport.clientHeight);
 }
 
-let scheduled = false;
-function trackScroll() {
-  if (!reading || scheduled) return;
-  scheduled = true;
-  requestAnimationFrame(() => {
-    scheduled = false;
-    if (!reading) return;
-    const ratio = Math.min(1, Math.max(0, window.scrollY / scrollRange()));
-    progress.firstElementChild.style.transform = `scaleX(${ratio})`;
-    localStorage.setItem(`place:${reading.slug}`, ratio.toFixed(4));
-  });
+function currentRatio() {
+  if (!current) return 0;
+  if (settings.mode === "page") return current.pages > 1 ? current.page / (current.pages - 1) : 0;
+  return Math.min(1, Math.max(0, viewport.scrollTop / scrollRange()));
 }
+
+function goToPage(index) {
+  current.page = Math.min(current.pages - 1, Math.max(0, index));
+  flow.style.transform = `translateX(${-current.page * pageWidth()}px)`;
+  update();
+}
+
+function update() {
+  if (!current) return;
+  const ratio = currentRatio();
+  localStorage.setItem(`place:${current.novel.slug}`, ratio.toFixed(4));
+  if (settings.mode === "page") {
+    const label = `${current.page + 1} / ${current.pages}`;
+    $("folio").textContent = label;
+    $("position").textContent = `${label}쪽`;
+    scrubber.max = String(current.pages - 1);
+    scrubber.value = String(current.page);
+  } else {
+    $("folio").textContent = percent(ratio);
+    $("position").textContent = percent(ratio);
+    scrubber.max = "1000";
+    scrubber.value = String(Math.round(ratio * 1000));
+  }
+}
+
+function turn(direction) {
+  if (!current) return;
+  const { novel, number } = current;
+  reader.classList.remove("chrome");
+  if (settings.mode === "page") {
+    const target = current.page + direction;
+    if (target >= 0 && target < current.pages) return goToPage(target);
+  } else {
+    const step = viewport.clientHeight * 0.9 * direction;
+    const atEdge = direction > 0 ? viewport.scrollTop >= scrollRange() - 1 : viewport.scrollTop <= 0;
+    if (!atEdge) return viewport.scrollBy({ top: step });
+  }
+  const next = number + direction;
+  if (next < 1 || next > novel.episodes.length) return;
+  location.hash = episodeHref(novel, next) + (direction < 0 ? "/end" : "");
+}
+
+let chromeAt = 0;
+function showChrome() {
+  chromeAt = viewport.scrollTop;
+  reader.classList.add("chrome");
+}
+
+function toggleChrome() {
+  if (!sheet.hidden) return closeSheet();
+  if (reader.classList.contains("chrome")) reader.classList.remove("chrome");
+  else showChrome();
+}
+
+// Touch: tap zones and swipes in page mode, taps in scroll mode
+
+let press = null;
+viewport.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary) return;
+  press = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+});
+viewport.addEventListener("pointercancel", () => { press = null; });
+viewport.addEventListener("pointerup", (event) => {
+  if (!press || !event.isPrimary) return;
+  const dx = event.clientX - press.x;
+  const dy = event.clientY - press.y;
+  press = null;
+  if (event.target.closest("a, button")) return;
+  if (settings.mode === "page" && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return turn(dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+  if (!sheet.hidden) return closeSheet();
+  if (settings.mode === "scroll") return toggleChrome();
+  const x = event.clientX / window.innerWidth;
+  if (x < 0.3) turn(-1);
+  else if (x > 0.7) turn(1);
+  else toggleChrome();
+});
+viewport.addEventListener("scroll", () => {
+  if (settings.mode === "scroll") {
+    if (sheet.hidden && Math.abs(viewport.scrollTop - chromeAt) > 40) reader.classList.remove("chrome");
+    requestAnimationFrame(update);
+  }
+}, { passive: true });
+
+scrubber.addEventListener("input", () => {
+  if (!current) return;
+  if (settings.mode === "page") goToPage(Number(scrubber.value));
+  else { viewport.scrollTop = (Number(scrubber.value) / 1000) * scrollRange(); update(); }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") { if (!sheet.hidden) closeSheet(); else reader.classList.remove("chrome"); return; }
+  if (!current || !sheet.hidden || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target === scrubber) return;
+  if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); turn(event.shiftKey && event.key === " " ? -1 : 1); }
+  if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); turn(-1); }
+});
+
+// Settings
+
+function applySettings() {
+  const root = document.documentElement;
+  root.style.setProperty("--text-size", `${settings.size}px`);
+  root.style.setProperty("--leading", String(leadings[settings.leading]));
+  root.style.setProperty("--margin", `${margins[settings.margin]}px`);
+  root.style.setProperty("--align", settings.align);
+  root.style.setProperty("--word-break", settings.align === "justify" ? "normal" : "keep-all");
+  root.style.setProperty("--reading-font", settings.font === "serif" ? "var(--serif)" : "var(--sans)");
+  if (settings.theme === "auto") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", settings.theme);
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    const dark = meta.media.includes("dark");
+    meta.content = settings.theme === "auto" ? (dark ? themeColors.dark : themeColors.paper) : themeColors[settings.theme];
+  });
+  document.querySelectorAll("[data-setting]").forEach((group) => {
+    group.querySelectorAll("button").forEach((button) => {
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(settings[group.dataset.setting] === button.dataset.value));
+    });
+  });
+  $("size-value").value = String(settings.size);
+  $("size-down").disabled = settings.size <= sizes.min;
+  $("size-up").disabled = settings.size >= sizes.max;
+}
+
+function changeSettings(change) {
+  const ratio = currentRatio();
+  settings = { ...settings, ...change };
+  saveSettings();
+  applySettings();
+  layout(ratio);
+  if ("awake" in change) settings.awake === "on" ? holdWake() : releaseWake();
+}
+
+document.querySelectorAll("[data-setting]").forEach((group) => {
+  group.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (button) changeSettings({ [group.dataset.setting]: button.dataset.value });
+  });
+});
+$("size-down").addEventListener("click", () => changeSettings({ size: Math.max(sizes.min, settings.size - 1) }));
+$("size-up").addEventListener("click", () => changeSettings({ size: Math.min(sizes.max, settings.size + 1) }));
+$("settings-reset").addEventListener("click", () => changeSettings({ ...defaults }));
+
+function openSheet() {
+  sheet.hidden = false;
+  showChrome();
+  $("settings-button").setAttribute("aria-expanded", "true");
+}
+
+function closeSheet() {
+  sheet.hidden = true;
+  $("settings-button").setAttribute("aria-expanded", "false");
+}
+
+$("settings-button").addEventListener("click", () => (sheet.hidden ? openSheet() : closeSheet()));
+$("sheet-done").addEventListener("click", closeSheet);
+
+// Keep the screen on
+
+async function holdWake() {
+  if (settings.awake !== "on" || !current || wakeLock || !("wakeLock" in navigator)) return;
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => { wakeLock = null; });
+  } catch {
+    wakeLock = null;
+  }
+}
+
+function releaseWake() {
+  if (wakeLock) wakeLock.release();
+  wakeLock = null;
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") holdWake();
+});
+
+// Block browser gestures that do not belong in a reader
+
+for (const type of ["gesturestart", "gesturechange", "gestureend"]) {
+  document.addEventListener(type, (event) => event.preventDefault());
+}
+document.addEventListener("touchmove", (event) => {
+  if (event.touches.length > 1) event.preventDefault();
+}, { passive: false });
+document.addEventListener("dblclick", (event) => event.preventDefault());
+document.addEventListener("contextmenu", (event) => event.preventDefault());
+
+// Routing
 
 async function route() {
-  const [slug, number] = location.hash.replace(/^#\/?/, "").split("/");
+  const [slug, number, from] = location.hash.replace(/^#\/?/, "").split("/");
   const novels = await loadShelf();
   const novel = novels.find((candidate) => candidate.slug === slug);
   if (!novel) return showShelf(novels);
   const index = Number(number);
-  if (index >= 1 && index <= novel.episodes.length) return showEpisode(novel, index);
+  if (index >= 1 && index <= novel.episodes.length) return showEpisode(novel, index, from);
   showContents(novel);
 }
 
-function currentSize() {
-  return Number(localStorage.getItem("text-size")) || sizes.initial;
-}
-
-function applyTextSize(size) {
-  document.documentElement.style.setProperty("--text-size", `${size}px`);
-  localStorage.setItem("text-size", String(size));
-  typeSize.value = String(size);
-  typePanel.querySelector('[data-size="-1"]').disabled = size <= sizes.min;
-  typePanel.querySelector('[data-size="1"]').disabled = size >= sizes.max;
-}
-
-function closePanel() {
-  typePanel.hidden = true;
-  typeButton.setAttribute("aria-expanded", "false");
-}
-
-typeButton.addEventListener("click", () => {
-  const open = typePanel.hidden;
-  typePanel.hidden = !open;
-  typeButton.setAttribute("aria-expanded", String(open));
-});
-
-typePanel.querySelectorAll("[data-size]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const anchor = window.scrollY / scrollRange();
-    applyTextSize(Math.min(sizes.max, Math.max(sizes.min, currentSize() + Number(button.dataset.size))));
-    window.scrollTo(0, anchor * scrollRange());
-  });
-});
-
-document.addEventListener("click", (event) => {
-  if (!typePanel.hidden && !typePanel.contains(event.target) && event.target !== typeButton) closePanel();
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") return closePanel();
-  if (!reading || event.metaKey || event.ctrlKey || event.altKey) return;
-  const link = document.querySelector(event.key === "ArrowLeft" ? ".turn .previous" : event.key === "ArrowRight" ? ".turn .next" : null);
-  if (link) location.hash = link.getAttribute("href");
+let resizing = 0;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(resizing);
+  const ratio = currentRatio();
+  resizing = requestAnimationFrame(() => layout(ratio));
 });
 
 async function showOffline() {
@@ -235,15 +458,14 @@ async function showOffline() {
   for (let tries = 0; tries < 60; tries += 1) {
     const saved = (await Promise.all(files.map((file) => cache.match(file)))).filter(Boolean).length;
     offline = saved === files.length ? `${files.length}화 모두 이 기기에 저장됨, 인터넷 없이 읽을 수 있어요` : `오프라인용으로 저장하는 중 ${saved}/${files.length}화`;
-    const note = document.getElementById("offline");
+    const note = $("offline");
     if (note) note.textContent = offline;
     if (saved === files.length) return;
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
 }
 
-applyTextSize(currentSize());
-window.addEventListener("scroll", trackScroll, { passive: true });
+applySettings();
 window.addEventListener("hashchange", route);
 route();
 showOffline();

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="서가">
@@ -13,18 +13,44 @@
 <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
 </head>
 <body>
-<header class="bar">
+<header class="bar" id="bar">
   <a class="back" id="back" href="#/" hidden></a>
   <h1 class="title" id="title"></h1>
-  <button type="button" class="tool" id="type-button" aria-label="글자 크기" aria-expanded="false" aria-controls="type-panel" hidden>가</button>
-  <div class="progress" id="progress" hidden><span></span></div>
 </header>
-<div class="panel" id="type-panel" hidden>
-  <button type="button" data-size="-1">작게</button>
-  <output id="type-size"></output>
-  <button type="button" data-size="1">크게</button>
-</div>
 <main id="page"></main>
+
+<section class="reader" id="reader" hidden>
+  <div class="viewport" id="viewport"><div class="flow" id="flow"></div></div>
+  <p class="folio" id="folio" aria-live="polite"></p>
+  <header class="reader-top">
+    <a class="back" id="reader-back" href="#/"><span>목차</span></a>
+    <p class="title" id="reader-title"></p>
+    <button type="button" class="tool" id="settings-button" aria-label="보기 설정" aria-expanded="false" aria-controls="sheet">가</button>
+  </header>
+  <footer class="reader-bottom">
+    <a class="step" id="previous-episode">이전 화</a>
+    <div class="scrub">
+      <input type="range" id="scrubber" min="0" max="1" step="1" value="0" aria-label="이 화 안에서 위치">
+      <span class="meta" id="position"></span>
+    </div>
+    <a class="step" id="next-episode">다음 화</a>
+  </footer>
+  <div class="sheet" id="sheet" role="dialog" aria-label="보기 설정" hidden>
+    <div class="sheet-head">
+      <h2>보기 설정</h2>
+      <button type="button" class="text-button" id="sheet-done">완료</button>
+    </div>
+    <div class="row"><span class="label">넘기기</span><div class="choice" data-setting="mode"><button data-value="page">페이지</button><button data-value="scroll">스크롤</button></div></div>
+    <div class="row"><span class="label">글자 크기</span><div class="stepper"><button type="button" id="size-down" aria-label="글자 작게">가−</button><output id="size-value"></output><button type="button" id="size-up" aria-label="글자 크게">가+</button></div></div>
+    <div class="row"><span class="label">글꼴</span><div class="choice" data-setting="font"><button data-value="serif" class="serif">명조</button><button data-value="sans">고딕</button></div></div>
+    <div class="row"><span class="label">줄 간격</span><div class="choice" data-setting="leading"><button data-value="tight">좁게</button><button data-value="normal">보통</button><button data-value="loose">넓게</button></div></div>
+    <div class="row"><span class="label">여백</span><div class="choice" data-setting="margin"><button data-value="narrow">좁게</button><button data-value="normal">보통</button><button data-value="wide">넓게</button></div></div>
+    <div class="row"><span class="label">정렬</span><div class="choice" data-setting="align"><button data-value="justify">양쪽</button><button data-value="start">왼쪽</button></div></div>
+    <div class="row"><span class="label">배경</span><div class="choice swatches" data-setting="theme"><button data-value="auto">자동</button><button data-value="white">흰색</button><button data-value="paper">종이</button><button data-value="dark">어둡게</button></div></div>
+    <div class="row"><span class="label">화면 꺼짐 방지</span><div class="choice" data-setting="awake"><button data-value="off">끔</button><button data-value="on">켬</button></div></div>
+    <button type="button" class="text-button reset" id="settings-reset">기본값으로 되돌리기</button>
+  </div>
+</section>
 <script src="app.js"></script>
 </body>
 </html>
