@@ -202,11 +202,11 @@ async function showEpisode(novel, number, from) {
   const ending = element("div", { class: "ending" });
   if (number < novel.episodes.length) {
     ending.append(element("span", { class: "meta" }, `${number}화 끝`),
-      element("a", { class: "next-episode", href: episodeHref(novel, number + 1) },
+      element("a", { class: "next-episode", href: episodeHref(novel, number + 1), "data-nav": "replace" },
         element("span", { class: "meta" }, "다음 화"), element("span", {}, novel.episodes[number].title)));
   } else {
     ending.append(element("span", { class: "meta" }, "마지막 화예요"),
-      element("a", { class: "next-episode", href: `#/${novel.slug}` }, element("span", {}, "목차로")));
+      element("a", { class: "next-episode", href: `#/${novel.slug}`, "data-nav": "back" }, element("span", {}, "목차로")));
   }
   nodes.push(ending);
   flow.replaceChildren(...nodes);
@@ -225,7 +225,7 @@ async function showEpisode(novel, number, from) {
   scroller.hidden = true;
   reader.hidden = false;
   document.body.classList.add("reading");
-  if (from === "end") history.replaceState(null, "", episodeHref(novel, number));
+  if (from === "end") history.replaceState(history.state, "", episodeHref(novel, number));
   layout(resuming >= 0.98 && from !== "end" ? 0 : resuming);
   current.startTop = viewport.scrollTop;
   if (!wasReading) showChrome();
@@ -307,7 +307,7 @@ function turn(direction) {
   }
   const next = number + direction;
   if (next < 1 || next > novel.episodes.length) return;
-  location.hash = episodeHref(novel, next) + (direction < 0 ? "/end" : "");
+  navigate(episodeHref(novel, next) + (direction < 0 ? "/end" : ""), "replace");
 }
 
 let chromeAt = 0;
@@ -327,15 +327,17 @@ function toggleChrome() {
 let press = null;
 viewport.addEventListener("pointerdown", (event) => {
   if (!event.isPrimary) return;
-  press = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+  press = { x: event.clientX, y: event.clientY, edge: event.clientX < 24 };
 });
 viewport.addEventListener("pointercancel", () => { press = null; });
 viewport.addEventListener("pointerup", (event) => {
   if (!press || !event.isPrimary) return;
   const dx = event.clientX - press.x;
   const dy = event.clientY - press.y;
+  const edge = press.edge && dx > 10;
   press = null;
   if (event.target.closest("a, button")) return;
+  if (edge) return;
   if (settings.mode === "page" && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return turn(dx < 0 ? 1 : -1);
   if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
   if (!sheet.hidden) return closeSheet();
@@ -462,7 +464,39 @@ document.addEventListener("contextmenu", (event) => event.preventDefault());
 
 // Routing
 
+// History: shelf, contents and an episode stack like app screens; moving between episodes replaces the entry
+
+let lastHash = null;
+let carried;
+
+function normalHash(hash) {
+  return (hash || "").replace(/\/end$/, "").replace(/^#?\/?$/, "#/") || "#/";
+}
+
+function navigate(hash, how) {
+  if (how === "replace") {
+    carried = history.state?.from ?? null;
+    location.replace(hash);
+  } else if (how === "back") {
+    if (history.state?.from && normalHash(history.state.from) === normalHash(hash)) return history.back();
+    carried = null;
+    location.replace(hash);
+  } else {
+    location.hash = hash;
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-nav]");
+  if (!link || !link.getAttribute("href")) return;
+  event.preventDefault();
+  navigate(link.getAttribute("href"), link.dataset.nav);
+});
+
 async function route() {
+  if (!history.state) history.replaceState({ from: carried !== undefined ? carried : lastHash }, "");
+  carried = undefined;
+  lastHash = normalHash(location.hash);
   const [slug, number, from] = location.hash.replace(/^#\/?/, "").split("/");
   const novels = await loadShelf();
   const novel = novels.find((candidate) => candidate.slug === slug);
