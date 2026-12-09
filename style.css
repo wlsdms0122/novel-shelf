@@ -103,6 +103,17 @@ main {
 }
 .meta { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .note { color: var(--muted); font-size: 14px; text-align: center; margin: 32px 0 0; }
+.storage { margin-top: 40px; padding: 16px; border-radius: 12px; background: var(--paper-2); }
+.storage h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.storage p { margin: 0 0 8px; white-space: pre-line; }
+.storage p:empty { display: none; }
+.secondary {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 44px; margin: 12px 0 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); color: var(--accent); font-weight: 600;
+}
+.secondary:active { background: var(--line); }
+.secondary:disabled { color: var(--muted); }
 
 .shelf { list-style: none; padding: 0; margin: 0; }
 .shelf li { border-bottom: 1px solid var(--line); }

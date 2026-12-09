@@ -44,3 +44,25 @@ self.addEventListener("fetch", (event) => {
     return cached || network;
   })());
 });
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type !== "refresh") return;
+  const port = event.ports[0];
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      const fresh = async (url) => {
+        const response = await fetch(url, { cache: "reload" });
+        if (!response.ok) throw new Error(url);
+        await cache.put(url, response);
+      };
+      await Promise.all(SHELL.map(fresh));
+      const novels = await (await cache.match("novels/index.json")).json();
+      const episodes = novels.flatMap((novel) => novel.episodes.map((episode) => `novels/${novel.slug}/${episode.file}`));
+      await Promise.all(episodes.map(fresh));
+      port.postMessage({ ok: true });
+    } catch {
+      port.postMessage({ ok: false });
+    }
+  })());
+});

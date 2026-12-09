@@ -111,7 +111,7 @@ function showShelf(novels) {
       element("p", { class: "description" }, novel.description),
       facts)));
   }
-  page.replaceChildren(list, element("p", { class: "note", id: "offline" }, offline));
+  page.replaceChildren(list, storagePanel());
   scroller.scrollTop = 0;
 }
 
@@ -449,6 +449,54 @@ window.addEventListener("resize", () => {
   resizing = requestAnimationFrame(() => layout(ratio));
 });
 
+// Offline copy
+
+let refreshNote = "";
+
+function checkedLabel() {
+  const checked = Number(localStorage.getItem("checked"));
+  if (!checked) return "";
+  const when = new Date(checked).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return `마지막으로 새로 받은 때 ${when}`;
+}
+
+function storagePanel() {
+  const button = element("button", { type: "button", class: "secondary", id: "refresh" }, "새로 받기");
+  button.addEventListener("click", refresh);
+  return element("section", { class: "storage" },
+    element("h2", {}, "이 기기에 저장"),
+    element("p", { id: "offline" }, offline),
+    element("p", { class: "meta", id: "storage-detail" }, [checkedLabel(), refreshNote].filter(Boolean).join("\n")),
+    button,
+    element("p", { class: "meta" }, "새 소설이나 고친 원고, 새 화면을 받아 저장해요. 인터넷이 될 때 눌러 주세요."));
+}
+
+async function refresh() {
+  const button = $("refresh");
+  if (!("serviceWorker" in navigator) || !button) return;
+  button.disabled = true;
+  button.textContent = "받는 중…";
+  const registration = await navigator.serviceWorker.ready;
+  await registration.update().catch(() => {});
+  const ready = await navigator.serviceWorker.ready;
+  const result = await new Promise((resolve) => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = (event) => resolve(event.data);
+    ready.active.postMessage({ type: "refresh" }, [channel.port2]);
+    setTimeout(() => resolve({ ok: false }), 60000);
+  });
+  if (result.ok) {
+    localStorage.setItem("checked", String(Date.now()));
+    location.reload();
+    return;
+  }
+  refreshNote = "인터넷에 연결되지 않아 받지 못했어요. 저장된 원고는 그대로 읽을 수 있어요.";
+  const detail = $("storage-detail");
+  if (detail) detail.textContent = [checkedLabel(), refreshNote].filter(Boolean).join("\n");
+  button.disabled = false;
+  button.textContent = "다시 받기";
+}
+
 async function showOffline() {
   if (!("serviceWorker" in navigator)) return;
   await navigator.serviceWorker.register("sw.js");
@@ -458,7 +506,11 @@ async function showOffline() {
   const cache = await caches.open("shelf");
   for (let tries = 0; tries < 60; tries += 1) {
     const saved = (await Promise.all(files.map((file) => cache.match(file)))).filter(Boolean).length;
-    offline = saved === files.length ? `${files.length}화 모두 이 기기에 저장됨, 인터넷 없이 읽을 수 있어요` : `오프라인용으로 저장하는 중 ${saved}/${files.length}화`;
+    offline = saved === files.length ? `${files.length}화 모두 저장됨, 인터넷 없이 읽을 수 있어요` : `저장하는 중 ${saved}/${files.length}화`;
+    if (saved === files.length && navigator.storage?.estimate) {
+      const { usage } = await navigator.storage.estimate();
+      if (usage) offline += ` (${(usage / 1024 / 1024).toFixed(1)}MB)`;
+    }
     const note = $("offline");
     if (note) note.textContent = offline;
     if (saved === files.length) return;
