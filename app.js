@@ -2,6 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const page = $("page");
+const scroller = $("scroller");
 const reader = $("reader");
 const viewport = $("viewport");
 const flow = $("flow");
@@ -90,7 +91,7 @@ function leaveReader() {
   closeSheet();
   document.body.classList.remove("reading");
   $("bar").hidden = false;
-  page.hidden = false;
+  scroller.hidden = false;
   releaseWake();
 }
 
@@ -111,7 +112,7 @@ function showShelf(novels) {
       facts)));
   }
   page.replaceChildren(list, element("p", { class: "note", id: "offline" }, offline));
-  window.scrollTo(0, 0);
+  scroller.scrollTop = 0;
 }
 
 function showContents(novel) {
@@ -140,7 +141,7 @@ function showContents(novel) {
     element("p", { class: "description" }, novel.description),
     element("p", { class: "method meta" }, novel.method),
     resume), list);
-  window.scrollTo(0, 0);
+  scroller.scrollTop = 0;
 }
 
 // Reader
@@ -196,7 +197,7 @@ async function showEpisode(novel, number, from) {
   setStep($("next-episode"), novel, number + 1);
 
   $("bar").hidden = true;
-  page.hidden = true;
+  scroller.hidden = true;
   reader.hidden = false;
   document.body.classList.add("reading");
   if (from === "end") history.replaceState(null, "", episodeHref(novel, number));
