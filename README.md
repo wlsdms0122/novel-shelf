@@ -6,3 +6,4 @@
 - `novels/index.json`: 뷰어가 읽는 목록. 원고를 넣거나 고친 뒤 `python3 tool/index.py` 로 다시 만든다.
 - `index.html`, `app.js`, `style.css`: 빌드 없는 정적 뷰어. 로컬에서는 `python3 -m http.server` 로 띄운다.
 - `sw.js`: 한 번 열면 뷰어와 모든 화를 브라우저에 저장해 오프라인에서도 읽게 하는 서비스 워커. 머리줄에 저장 상태가 보인다.
+- `icon/`: 홈 화면 아이콘. `python3 tool/icon.py` 로 다시 그린다 (Pillow).

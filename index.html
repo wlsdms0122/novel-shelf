@@ -2,19 +2,28 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Novel Shelf</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="서가">
+<title>서가</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon/icon-192.png">
+<link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
 </head>
 <body>
 <header class="bar">
-  <span><a class="home" href="#/">Novel Shelf</a> <span id="offline" class="meta"></span></span>
-  <span class="size">
-    <button type="button" data-size="-1" aria-label="smaller text">가−</button>
-    <button type="button" data-size="1" aria-label="larger text">가+</button>
-  </span>
+  <a class="back" id="back" href="#/" hidden></a>
+  <h1 class="title" id="title"></h1>
+  <button type="button" class="tool" id="type-button" aria-label="글자 크기" aria-expanded="false" aria-controls="type-panel" hidden>가</button>
+  <div class="progress" id="progress" hidden><span></span></div>
 </header>
+<div class="panel" id="type-panel" hidden>
+  <button type="button" data-size="-1">작게</button>
+  <output id="type-size"></output>
+  <button type="button" data-size="1">크게</button>
+</div>
 <main id="page"></main>
 <script src="app.js"></script>
 </body>
