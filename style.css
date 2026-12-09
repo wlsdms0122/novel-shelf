@@ -103,17 +103,12 @@ main {
 }
 .meta { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .note { color: var(--muted); font-size: 14px; text-align: center; margin: 32px 0 0; }
-.storage { margin-top: 40px; padding: 16px; border-radius: 12px; background: var(--paper-2); }
-.storage h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-.storage p { margin: 0 0 8px; white-space: pre-line; }
+.storage { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; margin-top: 24px; }
+.storage p { margin: 0; font-size: 13px; }
+.storage #storage-detail { flex-basis: 100%; }
 .storage p:empty { display: none; }
-.secondary {
-  display: flex; align-items: center; justify-content: center; width: 100%;
-  min-height: 44px; margin: 12px 0 8px; border: 1px solid var(--line); border-radius: 10px;
-  background: var(--paper); color: var(--accent); font-weight: 600;
-}
-.secondary:active { background: var(--line); }
-.secondary:disabled { color: var(--muted); }
+.storage .text-button { min-height: 44px; margin-right: -8px; font-size: 14px; font-weight: 500; }
+.storage .text-button:disabled { color: var(--muted); }
 
 .shelf { list-style: none; padding: 0; margin: 0; }
 .shelf li { border-bottom: 1px solid var(--line); }
@@ -172,8 +167,14 @@ main {
 .flow hr { border: 0; text-align: center; margin: 1.6em 0; }
 .flow hr::after { content: "*"; color: var(--muted); }
 .ending { margin-top: 3em; text-align: center; font-family: var(--sans); break-inside: avoid; }
-.ending .meta { display: block; margin-bottom: 12px; }
-.ending .primary { display: inline-flex; max-width: 100%; }
+.ending > .meta { display: block; margin-bottom: 12px; }
+.next-episode {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px; max-width: 100%;
+  padding: 10px 18px; border: 1px solid var(--line); border-radius: 10px;
+  font-size: 15px; color: var(--ink-2);
+}
+.next-episode .meta { font-size: 12px; }
+.next-episode:active { background: var(--paper-2); }
 
 .folio {
   position: absolute; left: 0; right: 0; bottom: calc(var(--bottom) + 8px); margin: 0;
