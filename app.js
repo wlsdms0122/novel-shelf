@@ -317,7 +317,7 @@ function showChrome() {
 }
 
 function toggleChrome() {
-  if (!sheet.hidden) return closeSheet();
+  if (sheetOpen()) return closeSheet();
   if (reader.classList.contains("chrome")) reader.classList.remove("chrome");
   else showChrome();
 }
@@ -340,7 +340,7 @@ viewport.addEventListener("pointerup", (event) => {
   if (edge) return;
   if (settings.mode === "page" && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return turn(dx < 0 ? 1 : -1);
   if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
-  if (!sheet.hidden) return closeSheet();
+  if (sheetOpen()) return closeSheet();
   if (settings.mode === "scroll") return toggleChrome();
   const x = event.clientX / window.innerWidth;
   if (x < 0.3) turn(-1);
@@ -350,7 +350,7 @@ viewport.addEventListener("pointerup", (event) => {
 viewport.addEventListener("scroll", () => {
   if (settings.mode === "scroll") {
     if (current && !current.tracking && Math.abs(viewport.scrollTop - current.startTop) > 40) current.tracking = true;
-    if (sheet.hidden && Math.abs(viewport.scrollTop - chromeAt) > 40) reader.classList.remove("chrome");
+    if (!sheetOpen() && Math.abs(viewport.scrollTop - chromeAt) > 40) reader.classList.remove("chrome");
     requestAnimationFrame(update);
   }
 }, { passive: true });
@@ -363,8 +363,8 @@ scrubber.addEventListener("input", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") { if (!sheet.hidden) closeSheet(); else reader.classList.remove("chrome"); return; }
-  if (!current || !sheet.hidden || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.key === "Escape") { if (sheetOpen()) closeSheet(); else reader.classList.remove("chrome"); return; }
+  if (!current || sheetOpen() || event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.target === scrubber) return;
   if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); turn(event.shiftKey && event.key === " " ? -1 : 1); }
   if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); turn(-1); }
@@ -416,19 +416,51 @@ $("size-down").addEventListener("click", () => changeSettings({ size: Math.max(s
 $("size-up").addEventListener("click", () => changeSettings({ size: Math.min(sizes.max, settings.size + 1) }));
 $("settings-reset").addEventListener("click", () => changeSettings({ ...defaults }));
 
+function sheetOpen() {
+  return reader.classList.contains("sheet-open");
+}
+
 function openSheet() {
-  sheet.hidden = false;
+  sheet.inert = false;
+  sheet.style.removeProperty("--drag");
+  reader.classList.add("sheet-open");
   showChrome();
   $("settings-button").setAttribute("aria-expanded", "true");
 }
 
 function closeSheet() {
-  sheet.hidden = true;
+  sheet.inert = true;
+  reader.classList.remove("sheet-open");
   $("settings-button").setAttribute("aria-expanded", "false");
 }
 
-$("settings-button").addEventListener("click", () => (sheet.hidden ? openSheet() : closeSheet()));
+$("settings-button").addEventListener("click", () => (sheetOpen() ? closeSheet() : openSheet()));
 $("sheet-done").addEventListener("click", closeSheet);
+$("scrim").addEventListener("click", closeSheet);
+
+let drag = null;
+$("sheet-head").addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.target.closest("button")) return;
+  drag = { y: event.clientY, at: event.timeStamp, dy: 0 };
+  event.currentTarget.setPointerCapture(event.pointerId);
+  sheet.classList.add("dragging");
+});
+$("sheet-head").addEventListener("pointermove", (event) => {
+  if (!drag) return;
+  drag.dy = Math.max(0, event.clientY - drag.y);
+  sheet.style.setProperty("--drag", `${drag.dy}px`);
+});
+function endDrag(event) {
+  if (!drag) return;
+  const fast = drag.dy / Math.max(1, event.timeStamp - drag.at) > 0.5;
+  const dismiss = drag.dy > sheet.offsetHeight / 4 || (fast && drag.dy > 20);
+  drag = null;
+  sheet.classList.remove("dragging");
+  if (dismiss) closeSheet();
+  else sheet.style.removeProperty("--drag");
+}
+$("sheet-head").addEventListener("pointerup", endDrag);
+$("sheet-head").addEventListener("pointercancel", endDrag);
 
 // Keep the screen on
 

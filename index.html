@@ -59,8 +59,10 @@
     </div>
     <a class="step" id="next-episode" data-nav="replace">다음 화</a>
   </footer>
-  <div class="sheet" id="sheet" role="dialog" aria-label="보기 설정" hidden>
-    <div class="sheet-head">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-label="보기 설정" inert>
+    <div class="sheet-head" id="sheet-head">
+      <span class="grabber" aria-hidden="true"></span>
       <h2>보기 설정</h2>
       <button type="button" class="text-button" id="sheet-done">완료</button>
     </div>
