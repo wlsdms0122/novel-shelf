@@ -62,6 +62,25 @@ function percent(ratio) {
   return `${Math.round(ratio * 100)}%`;
 }
 
+function progress(slug) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(`progress:${slug}`));
+    if (saved) return saved;
+  } catch {}
+  const last = lastRead(slug);
+  const seeded = {};
+  for (let number = 1; number < last; number += 1) seeded[number] = 1;
+  if (last) seeded[last] = place(slug);
+  return seeded;
+}
+
+function recordProgress(slug, number, ratio) {
+  const map = progress(slug);
+  if ((map[number] || 0) >= ratio) return;
+  map[number] = Number(ratio.toFixed(4));
+  localStorage.setItem(`progress:${slug}`, JSON.stringify(map));
+}
+
 function resumePoint(novel) {
   const last = lastRead(novel.slug);
   if (!last) return null;
@@ -127,10 +146,15 @@ function showContents(novel) {
   else resume = element("a", { class: "primary", href: `#/${novel.slug}/${here}` },
     `${here}화 이어 읽기`, element("span", { class: "meta" }, percent(point.ratio)));
   const list = element("ol", { class: "contents" });
+  const seen = progress(novel.slug);
   novel.episodes.forEach((episode, index) => {
     const number = index + 1;
-    const state = number === here ? "here" : !point || number > (here || novel.episodes.length) ? "" : "done";
-    const side = number === here ? (point.ratio > 0 ? "읽는 중" : "읽을 차례") : `${episode.length.toLocaleString()}자`;
+    const read = seen[number] || 0;
+    const state = number === here ? "here" : read >= 0.98 ? "done" : "";
+    let side = `${episode.length.toLocaleString()}자`;
+    if (number === here) side = point.ratio > 0 ? `읽는 중 ${percent(point.ratio)}` : "읽을 차례";
+    else if (read >= 0.98) side = "다 읽음";
+    else if (read > 0) side = `${percent(read)} 읽음`;
     list.append(element("li", {}, element("a", { href: `#/${novel.slug}/${number}`, class: state },
       element("span", { class: "number" }, String(number)),
       element("span", {}, episode.title),
@@ -189,7 +213,7 @@ async function showEpisode(novel, number, from) {
 
   const wasReading = Boolean(current);
   const resuming = from === "end" ? 1 : lastRead(novel.slug) === number ? place(novel.slug) : 0;
-  current = { novel, number, page: 0, pages: 1 };
+  current = { novel, number, page: 0, pages: 1, tracking: from !== "end" };
   localStorage.setItem(`read:${novel.slug}`, String(number));
   document.title = `${episode.title} · ${novel.title}`;
   $("reader-title").textContent = episode.title;
@@ -203,6 +227,7 @@ async function showEpisode(novel, number, from) {
   document.body.classList.add("reading");
   if (from === "end") history.replaceState(null, "", episodeHref(novel, number));
   layout(resuming >= 0.98 && from !== "end" ? 0 : resuming);
+  current.startTop = viewport.scrollTop;
   if (!wasReading) showChrome();
   holdWake();
 }
@@ -252,6 +277,7 @@ function update() {
   if (!current) return;
   const ratio = currentRatio();
   localStorage.setItem(`place:${current.novel.slug}`, ratio.toFixed(4));
+  if (current.tracking) recordProgress(current.novel.slug, current.number, ratio);
   if (settings.mode === "page") {
     const label = `${current.page + 1} / ${current.pages}`;
     $("folio").textContent = label;
@@ -270,6 +296,7 @@ function turn(direction) {
   if (!current) return;
   const { novel, number } = current;
   reader.classList.remove("chrome");
+  current.tracking = true;
   if (settings.mode === "page") {
     const target = current.page + direction;
     if (target >= 0 && target < current.pages) return goToPage(target);
@@ -320,6 +347,7 @@ viewport.addEventListener("pointerup", (event) => {
 });
 viewport.addEventListener("scroll", () => {
   if (settings.mode === "scroll") {
+    if (current && !current.tracking && Math.abs(viewport.scrollTop - current.startTop) > 40) current.tracking = true;
     if (sheet.hidden && Math.abs(viewport.scrollTop - chromeAt) > 40) reader.classList.remove("chrome");
     requestAnimationFrame(update);
   }
@@ -327,6 +355,7 @@ viewport.addEventListener("scroll", () => {
 
 scrubber.addEventListener("input", () => {
   if (!current) return;
+  current.tracking = true;
   if (settings.mode === "page") goToPage(Number(scrubber.value));
   else { viewport.scrollTop = (Number(scrubber.value) / 1000) * scrollRange(); update(); }
 });
