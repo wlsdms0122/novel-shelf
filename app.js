@@ -21,6 +21,10 @@ let settings = loadSettings();
 let current = null;
 let wakeLock = null;
 
+function episodeURL(novel, episode) {
+  return `novels/${novel.slug}/${episode.file}?v=${episode.version}`;
+}
+
 async function loadShelf() {
   if (!shelf) {
     const response = await fetch("novels/index.json", { cache: "no-cache" });
@@ -185,7 +189,7 @@ async function showEpisode(novel, number, from) {
   const episode = novel.episodes[number - 1];
   let source;
   try {
-    const response = await fetch(`novels/${novel.slug}/${episode.file}`);
+    const response = await fetch(episodeURL(novel, episode));
     if (!response.ok) throw new Error(String(response.status));
     source = await response.text();
   } catch {
@@ -596,7 +600,7 @@ async function showOffline() {
   await navigator.serviceWorker.register("sw.js");
   await navigator.serviceWorker.ready;
   const novels = await loadShelf();
-  const files = novels.flatMap((novel) => novel.episodes.map((episode) => `novels/${novel.slug}/${episode.file}`));
+  const files = novels.flatMap((novel) => novel.episodes.map((episode) => episodeURL(novel, episode)));
   const cache = await caches.open("shelf");
   for (let tries = 0; tries < 60; tries += 1) {
     const saved = (await Promise.all(files.map((file) => cache.match(file)))).filter(Boolean).length;

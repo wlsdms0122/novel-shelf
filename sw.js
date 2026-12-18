@@ -1,47 +1,86 @@
 "use strict";
 
 const CACHE = "shelf";
-const SHELL = ["./", "index.html", "app.js", "style.css", "manifest.json", "novels/index.json",
+const INDEX = "novels/index.json";
+const SHELL = ["./", "index.html", "app.js", "style.css", "manifest.json", INDEX,
   "icon/apple-touch-icon.png", "icon/icon-192.png", "icon/icon-512.png"];
 
-async function saveEpisodes(cache, index) {
+function episodeURL(novel, episode) {
+  return `novels/${novel.slug}/${episode.file}?v=${episode.version}`;
+}
+
+async function store(cache, url) {
+  const response = await fetch(url, { cache: "reload" });
+  if (!response.ok) throw new Error(url);
+  await cache.put(url, response);
+}
+
+// Makes the saved episodes exactly the ones the index lists. Resolves to whether every one is saved.
+async function mirror(cache, index) {
   const novels = await index.json();
-  const missing = [];
-  for (const novel of novels) {
-    for (const episode of novel.episodes) {
-      const url = `novels/${novel.slug}/${episode.file}`;
-      if (!(await cache.match(url))) missing.push(url);
-    }
+  const wanted = new Set(novels.flatMap((novel) =>
+    novel.episodes.map((episode) => new URL(episodeURL(novel, episode), self.registration.scope).href)));
+  for (const request of await cache.keys()) {
+    const path = new URL(request.url).pathname;
+    if (path.includes("/novels/") && !path.endsWith(`/${INDEX}`) && !wanted.has(request.url)) await cache.delete(request);
   }
-  await cache.addAll(missing);
+  const missing = [];
+  for (const url of wanted) if (!(await cache.match(url))) missing.push(url);
+  const results = await Promise.allSettled(missing.map((url) => store(cache, url)));
+  return results.every((result) => result.status === "fulfilled");
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(SHELL);
-    await saveEpisodes(cache, await cache.match("novels/index.json"));
+    await cache.addAll(SHELL.map((url) => new Request(url, { cache: "reload" })));
+    await mirror(cache, await cache.match(INDEX));
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
+async function indexFirst(event, cache) {
+  try {
+    const response = await fetch(event.request);
+    if (!response.ok) throw new Error(String(response.status));
+    await cache.put(INDEX, response.clone());
+    event.waitUntil(mirror(cache, response.clone()));
+    return response;
+  } catch {
+    return (await cache.match(INDEX)) || Response.error();
+  }
+}
+
+async function savedFirst(request, cache) {
+  const saved = await cache.match(request);
+  if (saved) return saved;
+  const response = await fetch(request);
+  if (response.ok) await cache.put(request, response.clone());
+  return response;
+}
+
+async function savedThenRevalidate(event, cache) {
+  const request = event.request;
+  const saved = await cache.match(request, { ignoreSearch: true });
+  const network = fetch(request).then(async (response) => {
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  });
+  event.waitUntil(network.catch(() => {}));
+  return saved || network;
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(request, { ignoreSearch: true });
-    const network = fetch(request).then(async (response) => {
-      if (response.ok) {
-        await cache.put(request, response.clone());
-        if (new URL(request.url).pathname.endsWith("/novels/index.json")) await saveEpisodes(cache, response.clone());
-      }
-      return response;
-    });
-    event.waitUntil(network.catch(() => {}));
-    return cached || network;
+    if (url.pathname.endsWith(`/${INDEX}`)) return indexFirst(event, cache);
+    if (url.searchParams.has("v")) return savedFirst(request, cache);
+    return savedThenRevalidate(event, cache);
   })());
 });
 
@@ -51,16 +90,8 @@ self.addEventListener("message", (event) => {
   event.waitUntil((async () => {
     try {
       const cache = await caches.open(CACHE);
-      const fresh = async (url) => {
-        const response = await fetch(url, { cache: "reload" });
-        if (!response.ok) throw new Error(url);
-        await cache.put(url, response);
-      };
-      await Promise.all(SHELL.map(fresh));
-      const novels = await (await cache.match("novels/index.json")).json();
-      const episodes = novels.flatMap((novel) => novel.episodes.map((episode) => `novels/${novel.slug}/${episode.file}`));
-      await Promise.all(episodes.map(fresh));
-      port.postMessage({ ok: true });
+      await Promise.all(SHELL.map((url) => store(cache, url)));
+      port.postMessage({ ok: await mirror(cache, await cache.match(INDEX)) });
     } catch {
       port.postMessage({ ok: false });
     }

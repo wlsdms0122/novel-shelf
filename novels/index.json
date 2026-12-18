@@ -1,88 +1,5 @@
 [
   {
-    "slug": "archive-of-erased-names",
-    "title": "지워진 이름의 서고",
-    "description": "모든 사람의 이름이 살아 있는 먹으로 명부에 적힌 도시. 필사생 윤도하가 집안 명부에서 긁혀 나간 어머니의 이름을 찾아낸 날부터 자기 이름도 지워지기 시작한다.",
-    "method": "한 세션이 한 화씩 내리 쓴 비교본",
-    "episodes": [
-      {
-        "file": "001.txt",
-        "title": "1화. 덧쓰기",
-        "length": 4485
-      },
-      {
-        "file": "002.txt",
-        "title": "2화. 종이의 결",
-        "length": 3491
-      },
-      {
-        "file": "003.txt",
-        "title": "3화. 손바닥의 이름",
-        "length": 3994
-      },
-      {
-        "file": "004.txt",
-        "title": "4화. 빌린 그림자",
-        "length": 3743
-      },
-      {
-        "file": "005.txt",
-        "title": "5화. 처음 쓰는 손",
-        "length": 3726
-      },
-      {
-        "file": "006.txt",
-        "title": "6화. 거슬러 오르는 물",
-        "length": 3678
-      },
-      {
-        "file": "007.txt",
-        "title": "7화. 여기까지",
-        "length": 3459
-      },
-      {
-        "file": "008.txt",
-        "title": "8화. 미수(未收)",
-        "length": 3290
-      },
-      {
-        "file": "009.txt",
-        "title": "9화. 오랜만이구나",
-        "length": 3329
-      },
-      {
-        "file": "010.txt",
-        "title": "10화. 제 것",
-        "length": 3896
-      },
-      {
-        "file": "011.txt",
-        "title": "11화. 다섯 획",
-        "length": 4030
-      },
-      {
-        "file": "012.txt",
-        "title": "12화. 덮개 아래",
-        "length": 3367
-      },
-      {
-        "file": "013.txt",
-        "title": "13화. 결아",
-        "length": 3869
-      },
-      {
-        "file": "014.txt",
-        "title": "14화. 손이 기억한다",
-        "length": 3606
-      },
-      {
-        "file": "015.txt",
-        "title": "15화. 옆자리",
-        "length": 4401
-      }
-    ]
-  },
-  {
     "slug": "irna-world-guide",
     "title": "이르나 세계 안내서",
     "description": "《이르: 공명》의 세계 이르나를 한 줄기로 읽히게 옮긴 안내서. 세렌이 떨어진 옛날부터 마나의 이치, 열두 조각, 종족, 땅과 바다, 역사, 마수 진영, 감시자와 공명의 길, 그리고 1011년 여름부터 1012년 4월까지 아넬의 한 해. 2026년 12월 18일의 세계 기록 기준이고, 기록끼리 어긋나거나 비어 있는 곳은 마지막 장에 모았다.",
@@ -91,135 +8,62 @@
       {
         "file": "001.txt",
         "title": "1. 세렌과 이르나",
-        "length": 4860
+        "length": 4860,
+        "version": "483b9028b75a"
       },
       {
         "file": "002.txt",
         "title": "2. 마나와 파장의 이치",
-        "length": 10059
+        "length": 10059,
+        "version": "59bde93358e6"
       },
       {
         "file": "003.txt",
         "title": "3. 열두 조각과 공명",
-        "length": 8008
+        "length": 8008,
+        "version": "acd0aa1b21e9"
       },
       {
         "file": "004.txt",
         "title": "4. 종족",
-        "length": 15975
+        "length": 15975,
+        "version": "419472f4cf02"
       },
       {
         "file": "005.txt",
         "title": "5. 땅과 바다",
-        "length": 47000
+        "length": 47000,
+        "version": "1cafda6d6cc2"
       },
       {
         "file": "006.txt",
         "title": "6. 역사",
-        "length": 11401
+        "length": 11401,
+        "version": "fa6f4c4d872d"
       },
       {
         "file": "007.txt",
         "title": "7. 마수 진영",
-        "length": 12649
+        "length": 12649,
+        "version": "3f680140e8f8"
       },
       {
         "file": "008.txt",
         "title": "8. 감시자와 공명의 길",
-        "length": 12060
+        "length": 12060,
+        "version": "e0d3f7cf437e"
       },
       {
         "file": "009.txt",
         "title": "9. 지금의 아넬과 사람들",
-        "length": 43107
+        "length": 43107,
+        "version": "a76f1ee1e967"
       },
       {
         "file": "010.txt",
         "title": "10. 기록끼리 어긋난 곳과 비어 있는 곳",
-        "length": 5170
-      }
-    ]
-  },
-  {
-    "slug": "nameless-river",
-    "title": "이름 없는 강",
-    "description": "참이름을 부르면 강을 묶을 수 있는 세계. 뱃사공 소랑이 강을 묶으러 온 견습 명관 하진을 발원지까지 태워 간다.",
-    "method": "세계관, 작가, 원고, 편집자 네 역할이 나눠 쓴 워크플로",
-    "episodes": [
-      {
-        "file": "001.txt",
-        "title": "1장 나루, 1화",
-        "length": 4772
-      },
-      {
-        "file": "002.txt",
-        "title": "1장 나루, 2화",
-        "length": 4903
-      },
-      {
-        "file": "003.txt",
-        "title": "1장 나루, 3화",
-        "length": 4766
-      },
-      {
-        "file": "004.txt",
-        "title": "2장 거슬러 오르다, 1화",
-        "length": 4942
-      },
-      {
-        "file": "005.txt",
-        "title": "2장 거슬러 오르다, 2화",
-        "length": 4872
-      },
-      {
-        "file": "006.txt",
-        "title": "2장 거슬러 오르다, 3화",
-        "length": 5510
-      },
-      {
-        "file": "007.txt",
-        "title": "3장 지운 사람, 1화",
-        "length": 4657
-      },
-      {
-        "file": "008.txt",
-        "title": "3장 지운 사람, 2화",
-        "length": 4937
-      },
-      {
-        "file": "009.txt",
-        "title": "3장 지운 사람, 3화",
-        "length": 4691
-      },
-      {
-        "file": "010.txt",
-        "title": "4장 들린 이름, 1화",
-        "length": 4690
-      },
-      {
-        "file": "011.txt",
-        "title": "4장 들린 이름, 2화",
-        "length": 4621
-      },
-      {
-        "file": "012.txt",
-        "title": "4장 들린 이름, 3화",
-        "length": 4840
-      },
-      {
-        "file": "013.txt",
-        "title": "5장 이름 없는 강, 1화",
-        "length": 4505
-      },
-      {
-        "file": "014.txt",
-        "title": "5장 이름 없는 강, 2화",
-        "length": 4630
-      },
-      {
-        "file": "015.txt",
-        "title": "5장 이름 없는 강, 3화",
-        "length": 4715
+        "length": 5170,
+        "version": "dda88f1d29f0"
       }
     ]
   },
@@ -232,67 +76,80 @@
       {
         "file": "001.txt",
         "title": "1장, 1화",
-        "length": 4984
+        "length": 4984,
+        "version": "de8ca9eb1c44"
       },
       {
         "file": "002.txt",
         "title": "1장, 2화",
-        "length": 5095
+        "length": 5095,
+        "version": "15953949c5df"
       },
       {
         "file": "003.txt",
         "title": "1장, 3화",
-        "length": 5108
+        "length": 5108,
+        "version": "d70137d725e1"
       },
       {
         "file": "004.txt",
         "title": "1장, 4화",
-        "length": 4908
+        "length": 4908,
+        "version": "0c77c806f941"
       },
       {
         "file": "005.txt",
         "title": "1장, 5화",
-        "length": 5081
+        "length": 5081,
+        "version": "221e69da6e23"
       },
       {
         "file": "006.txt",
         "title": "1장, 6화",
-        "length": 5507
+        "length": 5507,
+        "version": "692550597a96"
       },
       {
         "file": "007.txt",
         "title": "1장, 7화",
-        "length": 5367
+        "length": 5367,
+        "version": "fdd207a5f662"
       },
       {
         "file": "008.txt",
         "title": "1장, 8화",
-        "length": 5628
+        "length": 5628,
+        "version": "dff63a9627ce"
       },
       {
         "file": "009.txt",
         "title": "1장, 9화",
-        "length": 5182
+        "length": 5182,
+        "version": "18a528ddcdad"
       },
       {
         "file": "010.txt",
         "title": "1장, 10화",
-        "length": 5351
+        "length": 5351,
+        "version": "c77aa4851381"
       },
       {
         "file": "011.txt",
         "title": "1장, 11화",
-        "length": 5274
+        "length": 5274,
+        "version": "887ca03db0b6"
       },
       {
         "file": "012.txt",
         "title": "1장, 12화",
-        "length": 6017
+        "length": 6017,
+        "version": "d26b8278140b"
       },
       {
         "file": "013.txt",
         "title": "1장, 13화",
-        "length": 5935
+        "length": 5935,
+        "version": "bd88641b048e"
       }
     ]
   }
