@@ -178,6 +178,7 @@ scroller.addEventListener("scroll", updateBar, { passive: true });
 
 function leaveReader() {
   if (!current) return;
+  if (reloadPending) location.reload();
   settleMotion();
   Curl.clear();
   current = null;
@@ -891,7 +892,9 @@ function releaseWake() {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") holdWake();
+  if (document.visibilityState !== "visible") return;
+  holdWake();
+  checkForUpdates();
 });
 
 // Block browser gestures that do not belong in a reader
@@ -1052,6 +1055,39 @@ async function showOffline() {
     if (saved === files.length) return;
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
+}
+
+// Updates: when a new service worker no longer keeps the viewer files this page runs, the page reloads, or after the open chapter is closed. Coming back to the app also checks for a new index.
+
+let reloadPending = false;
+
+async function outdated() {
+  const worker = navigator.serviceWorker.controller;
+  if (worker && worker.state !== "activated") {
+    await new Promise((resolve) => worker.addEventListener("statechange", () => { if (worker.state === "activated") resolve(); }));
+  }
+  const cache = await caches.open("shelf");
+  const used = [...document.querySelectorAll("script[src], link[rel=stylesheet]")].map((node) => node.src || node.href);
+  return (await Promise.all(used.map((url) => cache.match(url)))).some((hit) => !hit);
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("controllerchange", async () => {
+    if (!(await outdated())) return;
+    if (current) reloadPending = true;
+    else location.reload();
+  });
+}
+
+async function checkForUpdates() {
+  navigator.serviceWorker?.getRegistration().then((registration) => registration?.update()).catch(() => {});
+  try {
+    const response = await fetch("novels/index.json", { cache: "no-cache" });
+    const fresh = await response.json();
+    if (JSON.stringify(fresh) === JSON.stringify(shelf)) return;
+    shelf = fresh;
+    if (!current) render(fresh);
+  } catch {}
 }
 
 document.documentElement.style.setProperty("--grain", `url(${Cover.grain()})`);

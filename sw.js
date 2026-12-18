@@ -2,7 +2,7 @@
 
 const CACHE = "shelf";
 const INDEX = "novels/index.json";
-const SHELL = ["./", "index.html", "app.js", "cover.js", "style.css", "manifest.json", INDEX,
+const SHELL = ["./", "index.html", "app.js?v=fc0e42224f4b", "cover.js?v=4f3dc5300036", "style.css?v=4478fcf765d6", "manifest.json", INDEX,
   "icon/apple-touch-icon.png", "icon/icon-192.png", "icon/icon-512.png"];
 
 function episodeURL(novel, episode) {
@@ -39,17 +39,33 @@ self.addEventListener("install", (event) => {
   })());
 });
 
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+// Drops viewer files of earlier versions.
+self.addEventListener("activate", (event) => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  const shell = new Set(SHELL.map((url) => new URL(url, self.registration.scope).href));
+  for (const request of await cache.keys()) {
+    const url = new URL(request.url);
+    if (url.searchParams.has("v") && !url.pathname.includes("/novels/") && !shell.has(request.url)) await cache.delete(request);
+  }
+  await self.clients.claim();
+})()));
 
-async function indexFirst(event, cache) {
-  try {
-    const response = await fetch(event.request);
+// Online, the shell and the index always come fresh; the saved copy answers when offline or after a slow network.
+async function freshFirst(event, cache, isIndex) {
+  const url = event.request.url;
+  const saved = await cache.match(url, { ignoreSearch: true });
+  const network = fetch(url, { cache: "no-cache" }).then(async (response) => {
     if (!response.ok) throw new Error(String(response.status));
-    await cache.put(INDEX, response.clone());
-    event.waitUntil(mirror(cache, response.clone()));
+    await cache.put(url, response.clone());
+    if (isIndex) event.waitUntil(mirror(cache, response.clone()));
     return response;
+  });
+  event.waitUntil(network.catch(() => {}));
+  const slow = new Promise((resolve) => setTimeout(resolve, 4000)).then(() => saved || network);
+  try {
+    return await Promise.race([network, slow]);
   } catch {
-    return (await cache.match(INDEX)) || Response.error();
+    return saved || Response.error();
   }
 }
 
@@ -61,26 +77,14 @@ async function savedFirst(request, cache) {
   return response;
 }
 
-async function savedThenRevalidate(event, cache) {
-  const request = event.request;
-  const saved = await cache.match(request, { ignoreSearch: true });
-  const network = fetch(request).then(async (response) => {
-    if (response.ok) await cache.put(request, response.clone());
-    return response;
-  });
-  event.waitUntil(network.catch(() => {}));
-  return saved || network;
-}
-
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    if (url.pathname.endsWith(`/${INDEX}`)) return indexFirst(event, cache);
     if (url.searchParams.has("v")) return savedFirst(request, cache);
-    return savedThenRevalidate(event, cache);
+    return freshFirst(event, cache, url.pathname.endsWith(`/${INDEX}`));
   })());
 });
 
