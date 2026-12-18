@@ -2,7 +2,7 @@
 
 const CACHE = "shelf";
 const INDEX = "novels/index.json";
-const SHELL = ["./", "index.html", "app.js", "style.css", "manifest.json", INDEX,
+const SHELL = ["./", "index.html", "app.js", "cover.js", "style.css", "manifest.json", INDEX,
   "icon/apple-touch-icon.png", "icon/icon-192.png", "icon/icon-512.png"];
 
 function episodeURL(novel, episode) {
