@@ -6,7 +6,7 @@ export class CoverFlight {
 
   start(page, under) {
     const from = page.querySelector(".hero .book");
-    const to = from && under?.querySelector(`.book[data-slug="${from.dataset.slug}"]`);
+    const to = from && under?.querySelector(`.books .book[data-slug="${from.dataset.slug}"]`);
     if (!to) return;
     const rect = from.getBoundingClientRect();
     this.from = from;
