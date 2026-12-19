@@ -78,13 +78,13 @@
 .reader-bottom {
   left: max(var(--bar-inset), var(--left)); right: max(var(--bar-inset), var(--right)); bottom: calc(var(--bottom) + 10px);
   display: grid; grid-template-columns: var(--control) minmax(0, 1fr) var(--control); align-items: center; gap: 6px;
-  height: var(--bar-height); padding: 0 calc((var(--bar-height) - var(--control)) / 2); border-radius: calc(var(--bar-height) / 2);
+  height: calc(var(--bar-height) + 8px); padding: 0 6px 14px; border-radius: calc((var(--bar-height) + 8px) / 2);
 }
 .step { display: inline-flex; align-items: center; justify-content: center; width: var(--control); height: var(--control); border-radius: 50%; color: var(--ink); transition: transform 160ms var(--spring), background 120ms ease; }
 .step:active { background: var(--paper-3); transform: scale(0.9); }
 .step[aria-disabled="true"] { opacity: 0.3; pointer-events: none; }
 .scrub { position: relative; }
-.scrub .meta { position: absolute; left: 0; right: 0; top: calc(50% + 10px); margin: 0; text-align: center; font-size: 11px; line-height: 13px; }
+.scrub .meta { position: absolute; left: 0; right: 0; top: calc(50% + 11px); margin: 0; text-align: center; font-size: 11px; line-height: 13px; }
 .scrub input {
   -webkit-appearance: none; appearance: none;
   display: block; width: 100%; height: 26px; margin: 0; background: none; touch-action: pan-x;
