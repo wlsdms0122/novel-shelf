@@ -34,7 +34,7 @@ class App {
     this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
     this.storage = new Storage({ update: this.update, check: () => this.check() });
     this.backSwipe = new BackSwipe([this.scroller, this.bar.node], { enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent), back: () => this.navigation.back() });
-    document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
+    document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node, element("div", { class: "top-edge", "aria-hidden": "true" }));
 
     this.scroller.addEventListener("scroll", () => this.bar.follow(this.scroller.scrollTop), { passive: true });
     fitScreen(root);
