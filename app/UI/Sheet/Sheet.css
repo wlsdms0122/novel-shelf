@@ -10,17 +10,15 @@
 .sheet {
   position: absolute; left: max(8px, var(--left)); right: max(8px, var(--right)); bottom: max(8px, var(--bottom));
   max-width: 40rem; margin: 0 auto;
-  max-height: calc(100% - var(--bar-top) - var(--bar-height)); display: flex; flex-direction: column;
-  border-radius: var(--sheet-radius);
-  background: color-mix(in oklab, var(--paper) 90%, transparent);
-  -webkit-backdrop-filter: blur(30px) saturate(1.8);
-  backdrop-filter: blur(30px) saturate(1.8);
+  height: var(--sheet-height, auto); max-height: calc(100% - var(--bar-top) - var(--bar-height)); display: flex; flex-direction: column;
+  overflow: hidden; border-radius: var(--sheet-radius);
+  background: var(--paper);
   box-shadow: 0 24px 70px -12px rgb(0 0 0 / 0.4), inset 0 0.5px 0 var(--glass-edge);
   font-family: var(--sans);
   visibility: hidden; transform: translateY(calc(100% + 24px));
   transition: transform 420ms var(--spring), visibility 0s linear 420ms;
 }
-.open .sheet { visibility: visible; transform: translateY(var(--drag, 0px)); transition: transform 480ms var(--spring); }
+.open .sheet { visibility: visible; transform: translateY(var(--drag, 0px)); transition: transform 480ms var(--spring), height 420ms var(--spring); }
 .sheet.dragging { transition: none; }
 .sheet-head {
   flex: none; position: relative; display: flex; align-items: center; gap: 12px;
@@ -34,5 +32,5 @@
 }
 .sheet-close .icon { width: 16px; height: 16px; stroke-width: 2.4; }
 .sheet-close:active { transform: scale(0.9); }
-.sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 10px 18px 18px; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 18px 18px; }
 @media (prefers-reduced-motion: reduce) { .scrim, .sheet, .open .sheet { transition: none; } }

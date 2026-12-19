@@ -70,7 +70,7 @@
 .tool[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
 .step .icon, .reader-top .round .icon { width: 20px; height: 20px; }
 .heading {
-  justify-self: center; display: flex; flex-direction: column; justify-content: center; max-width: 100%; min-width: 0; height: var(--control); padding: 0 16px; border-radius: calc(var(--control) / 2); text-align: center;
+  justify-self: center; display: flex; flex-direction: column; justify-content: center; max-width: 100%; min-width: 0; height: var(--control); padding: 0 24px; border-radius: calc(var(--control) / 2); text-align: center;
 }
 .heading p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .heading-title { font-size: 14px; font-weight: 600; line-height: 1.25; }
