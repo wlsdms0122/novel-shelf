@@ -83,11 +83,11 @@
 .step { display: inline-flex; align-items: center; justify-content: center; width: var(--control); height: var(--control); border-radius: 50%; color: var(--ink); transition: transform 160ms var(--spring), background 120ms ease; }
 .step:active { background: var(--paper-3); transform: scale(0.9); }
 .step[aria-disabled="true"] { opacity: 0.3; pointer-events: none; }
-.scrub { display: grid; gap: 0; padding-top: 4px; }
-.scrub .meta { margin: 0; text-align: center; font-size: 11px; }
+.scrub { position: relative; }
+.scrub .meta { position: absolute; left: 0; right: 0; top: calc(50% + 10px); margin: 0; text-align: center; font-size: 11px; line-height: 13px; }
 .scrub input {
   -webkit-appearance: none; appearance: none;
-  width: 100%; height: 26px; margin: 0; background: none; touch-action: pan-x;
+  display: block; width: 100%; height: 26px; margin: 0; background: none; touch-action: pan-x;
 }
 .scrub input::-webkit-slider-runnable-track {
   height: 4px; border-radius: 2px;
