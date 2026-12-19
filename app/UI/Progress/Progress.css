@@ -1,0 +1,21 @@
+.meter {
+  display: block; height: 4px; border-radius: 2px; overflow: hidden;
+  background: var(--paper-3);
+}
+.meter::after {
+  content: ""; display: block; height: 100%; width: calc(var(--fill) * 100%);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 70%, var(--paper)), var(--accent));
+  border-radius: inherit;
+}
+.ring {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 6px;
+  background: conic-gradient(var(--accent) calc(var(--fill) * 1turn), var(--paper-3) 0);
+  -webkit-mask: radial-gradient(circle, transparent 4px, black 4.5px);
+  mask: radial-gradient(circle, transparent 4px, black 4.5px);
+}
+.spinner {
+  display: inline-block; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid color-mix(in oklab, currentColor 25%, transparent); border-top-color: currentColor;
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }

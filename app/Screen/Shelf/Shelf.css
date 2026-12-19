@@ -1,0 +1,35 @@
+.library-head { padding: 4px 0 8px; }
+.large-title { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.library-head .meta { margin: 4px 0 0; font-size: 14px; }
+
+.continue {
+  position: relative; display: flex; align-items: center; gap: 16px;
+  margin-top: 20px; padding: 16px 16px 16px 16px; border-radius: 22px;
+  background: linear-gradient(160deg, var(--paper-2), color-mix(in oklab, var(--paper-2) 60%, var(--paper)));
+  box-shadow: inset 0 0 0 0.5px var(--line), 0 12px 32px -20px rgb(60 40 20 / 0.35);
+  transition: transform 200ms var(--spring);
+}
+.continue:active { transform: scale(0.98); }
+.continue-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.continue-body p, .continue-body h3 { margin: 0; }
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+.continue h3 { font-family: var(--serif); font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-body > .meta:first-of-type { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue .meter { margin: 6px 0 2px; }
+.play {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--accent) 80%, black);
+  position: relative;
+}
+.play::after {
+  content: ""; position: absolute; left: 50%; top: 50%; margin: -7px 0 0 -4px;
+  border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent var(--on-accent);
+}
+
+.books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 32px 22px; }
+.book-card { display: grid; gap: 8px; }
+.book-card .book { transition: transform 260ms var(--spring), box-shadow 260ms var(--spring); }
+.book-card:active .book { transform: scale(0.96) translateY(2px); }
+.card-title { margin: 6px 0 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.book-card .meta { margin: 0; }
+.reading-now { color: var(--accent); font-weight: 600; }

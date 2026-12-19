@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  background: var(--paper);
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  overscroll-behavior: none;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+img { -webkit-user-drag: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon { display: block; width: 22px; height: 22px; flex: none; }
+
+/* The status bar draws white over the page, so a light page keeps it legible with a veil. */
+body::after {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--top);
+  background: var(--status-veil); pointer-events: none;
+}
+
+.scroller { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.page {
+  max-width: 44rem; margin: 0 auto;
+  padding: calc(var(--top) + var(--bar-height)) var(--gutter-right) calc(56px + var(--bottom)) var(--gutter-left);
+}
+.meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 14px; text-align: center; margin: 32px 0 0; }
+.section-title { margin: 36px 0 16px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }

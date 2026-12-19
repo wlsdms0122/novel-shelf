@@ -1,0 +1,39 @@
+.hero {
+  position: relative;
+  width: 100vw; margin-left: calc(50% - 50vw);
+  margin-top: calc(-1 * (var(--top) + var(--bar-height)));
+  height: calc(var(--top) + var(--bar-height) + 250px);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.hero-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 96%);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 96%);
+  opacity: 0.92; filter: blur(0.5px) saturate(1.1);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: calc(var(--top) + 64px);
+  background: linear-gradient(rgb(0 0 0 / 0.32), transparent); pointer-events: none;
+}
+.hero .book { width: 148px; margin-bottom: -24px; z-index: 1; }
+.book-head { text-align: center; padding-top: 44px; }
+.book-head h2 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+.stats span { padding: 4px 10px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.book-head .description { margin: 0 auto 10px; max-width: 34rem; color: var(--ink-2); line-height: 1.75; text-align: left; }
+.book-head .method { margin: 0 auto 22px; max-width: 34rem; text-align: left; }
+
+.contents { list-style: none; padding: 0; margin: 0; }
+.contents li + li { border-top: 0.5px solid var(--line); }
+.contents a {
+  display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: baseline; gap: 10px;
+  min-height: 52px; margin: 0 -12px; padding: 15px 12px; border-radius: 12px;
+  transition: background 120ms ease;
+}
+.contents a:active { background: var(--paper-2); }
+.contents .number { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.contents .side { white-space: nowrap; }
+.contents .done { color: var(--muted); }
+.contents .here { color: var(--accent); font-weight: 600; background: color-mix(in oklab, var(--accent) 8%, transparent); }
+.contents .here .number, .contents .here .meta { color: inherit; }
+

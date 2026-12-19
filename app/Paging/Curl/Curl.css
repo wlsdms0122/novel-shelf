@@ -1,0 +1,11 @@
+.turn { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.leaf, .flap { position: absolute; inset: 0; overflow: hidden; background: var(--paper); transform-origin: 0 0; }
+.leaf .folio, .flap .folio { bottom: calc(var(--bottom) + 12px); }
+.flap { background: color-mix(in oklab, var(--paper) 93%, var(--ink)); }
+.flap > .page-frame, .flap > .folio { opacity: 0.1; }
+.turn:not([hidden]) ~ .folio { opacity: 0; }
+.flap-wrap { position: absolute; inset: 0; filter: drop-shadow(0 0 14px rgb(30 20 10 / 0.28)); }
+.band { position: absolute; left: 0; top: 0; width: 160px; height: 300vmax; transform-origin: 0 0; will-change: transform; }
+.cast { background: linear-gradient(90deg, transparent 50%, rgb(30 20 10 / 0.3) 50%, rgb(30 20 10 / 0.08) 62%, transparent 80%); }
+.leaf-shade { background: linear-gradient(90deg, transparent 20%, rgb(30 20 10 / 0.1) 46%, rgb(30 20 10 / 0.16) 50%, transparent 50%); }
+.flap-shade { background: linear-gradient(90deg, transparent 50%, rgb(30 20 10 / 0.22) 50%, rgb(255 255 255 / 0.28) 58%, rgb(30 20 10 / 0.04) 78%, transparent 100%); }

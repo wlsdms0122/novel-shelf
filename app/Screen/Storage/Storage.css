@@ -1,0 +1,21 @@
+.saved-button .icon { width: 20px; height: 20px; }
+.saved-ring {
+  position: absolute; inset: -3px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 200ms ease;
+  background: conic-gradient(var(--accent) calc(var(--fill, 0) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent calc(50% - 2.5px), black calc(50% - 2px));
+  mask: radial-gradient(circle, transparent calc(50% - 2.5px), black calc(50% - 2px));
+}
+.saving .saved-ring { opacity: 1; }
+.storage-status { display: flex; align-items: center; gap: 16px; padding: 6px 4px 22px; }
+.storage-status p { margin: 0; }
+.storage-title { font-size: 17px; font-weight: 700; }
+.storage-ring {
+  flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: var(--on-accent);
+  background: conic-gradient(var(--accent) calc(var(--fill) * 1turn), var(--paper-3) 0);
+  -webkit-mask: radial-gradient(circle, transparent 22px, black 22.5px);
+  mask: radial-gradient(circle, transparent 22px, black 22.5px);
+}
+.storage-ring.complete { background: var(--accent); -webkit-mask: none; mask: none; }
+.storage-ring .icon { width: 28px; height: 28px; stroke-width: 2.4; }
+.storage-actions { display: grid; gap: 6px; }
+.storage-result { margin: 4px 0 0; text-align: center; }

@@ -1,0 +1,19 @@
+.reader-settings { max-height: min(64vh, calc(100% - var(--top) - var(--bar-height))); }
+.text-card .group-body { padding: 4px 14px; }
+.card-row { padding: 10px 0; }
+.card-row + .card-row { border-top: 0.5px solid var(--line); }
+.text-card .stepper { background: none; }
+.size-glyph { display: block; font-family: var(--serif); line-height: 1; }
+.size-glyph.small { font-size: 15px; }
+.size-glyph.large { font-size: 24px; }
+.swatch { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; font-family: var(--serif); font-size: 20px; }
+.swatch.white { background: #fdfcfa; color: #1d1b18; }
+.swatch.paper { background: #f7f3ec; color: #25221d; }
+.swatch.dark { background: #1c1a17; color: #e8e2d6; }
+.swatch.auto { background: linear-gradient(135deg, #f7f3ec 50%, #1c1a17 50%); color: #8a8070; text-shadow: 0 0 6px rgb(0 0 0 / 0.25); }
+.themes .tile-preview { overflow: hidden; }
+.fonts .tile-preview { aspect-ratio: 2.4; background: var(--paper-2); }
+.sample { font-size: 18px; color: var(--ink); }
+.sample.serif { font-family: var(--serif); }
+.sample.sans { font-family: var(--sans); }
+.reset { margin-top: -4px; color: var(--muted); font-weight: 500; font-size: 14px; }

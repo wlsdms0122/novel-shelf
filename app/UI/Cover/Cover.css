@@ -1,0 +1,31 @@
+.book {
+  position: relative; container-type: inline-size;
+  aspect-ratio: 2 / 3; overflow: hidden;
+  border-radius: 3px 8px 8px 3px;
+  background-size: cover; background-position: center;
+  color: #f6eddc;
+  box-shadow: 0 1px 1px rgb(30 20 10 / 0.12), 0 12px 28px -10px rgb(30 20 10 / 0.55), 0 30px 50px -30px rgb(30 20 10 / 0.4);
+}
+.book::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 9%;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.38), rgb(255 255 255 / 0.16) 38%, rgb(0 0 0 / 0.12) 62%, transparent);
+}
+.book::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(125deg, rgb(255 255 255 / 0.2), transparent 32%), linear-gradient(0deg, rgb(0 0 0 / 0.25), transparent 40%);
+  mix-blend-mode: soft-light;
+}
+.book-title {
+  position: absolute; inset: 12% 10% auto 15%;
+  display: flex; flex-direction: column; gap: 4cqi;
+  font-family: var(--serif); text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
+}
+.book-series { font-size: 7.5cqi; letter-spacing: 0.3em; opacity: 0.85; }
+.book-name { font-size: 15cqi; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.book-mark {
+  position: absolute; left: 15%; bottom: 8%;
+  font-size: 6.5cqi; letter-spacing: 0.25em; opacity: 0.75;
+}
+.book.small { width: 64px; flex: none; border-radius: 2px 5px 5px 2px; }
+.book.small .book-title, .book.small .book-mark { display: none; }
+

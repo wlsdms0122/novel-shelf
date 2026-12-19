@@ -1,0 +1,115 @@
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow: var(--glass-shadow), inset 0 0.5px 0 var(--glass-edge);
+}
+.round {
+  display: inline-flex; align-items: center; justify-content: center; position: relative;
+  width: var(--control); height: var(--control); padding: 0; border: 0; border-radius: 50%; color: var(--ink);
+  transition: transform 160ms var(--spring);
+}
+.round:active { transform: scale(0.9); }
+
+.primary {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  min-height: 52px; padding: 0 20px; border: 0; border-radius: 16px;
+  background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 700;
+  box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--accent) 90%, black);
+  transition: transform 180ms var(--spring), opacity 160ms ease;
+}
+.primary::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--fill, 0) * 100%);
+  background: rgb(255 255 255 / 0.16);
+}
+.primary:active { transform: scale(0.97); }
+.primary:disabled { opacity: 0.7; }
+.primary .meta { color: inherit; opacity: 0.8; font-weight: 500; }
+.plain {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-radius: 14px;
+  background: none; color: var(--accent); font-size: 15px; font-weight: 600;
+}
+.plain:active { background: var(--paper-2); }
+.plain:disabled { color: var(--muted); }
+
+.segmented {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  padding: 2px; border-radius: 11px; background: var(--paper-3);
+}
+.segmented .thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / var(--count, 1));
+  transform: translateX(calc(var(--index, 0) * 100%));
+  border-radius: 9px; background: var(--paper); box-shadow: 0 3px 8px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+  transition: transform 320ms var(--spring);
+}
+.segment {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 34px; padding: 0 4px; border: 0; background: none; color: var(--ink-2); font-size: 14px; white-space: nowrap;
+  transition: color 160ms ease;
+}
+.segment[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.segment .icon { width: 20px; height: 20px; }
+
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.tile { display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: 12px; }
+.tile-preview {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1.25; border-radius: 14px;
+  box-shadow: inset 0 0 0 0.5px var(--line); transition: box-shadow 160ms ease, transform 160ms var(--spring);
+}
+.tile:active .tile-preview { transform: scale(0.95); }
+.tile[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.tile[aria-pressed="true"] .tile-preview { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent); }
+
+.stepper { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-radius: 12px; background: var(--paper-3); }
+.stepper button { min-height: 44px; border: 0; background: none; border-radius: 12px; transition: transform 160ms var(--spring); }
+.stepper button:active { transform: scale(0.92); }
+.stepper button:disabled { opacity: 0.35; }
+.step-value { min-width: 3ch; text-align: center; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.slider { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.slider .icon { width: 18px; height: 18px; }
+.slider input {
+  -webkit-appearance: none; appearance: none; flex: 1;
+  width: 100%; height: 28px; margin: 0; background: none; touch-action: pan-x;
+}
+.slider input::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent) calc(var(--fill, 0) * 100%), var(--paper-3) 0);
+}
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; margin-top: -10px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
+}
+.slider input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--paper-3); }
+.slider input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); }
+
+.switch {
+  -webkit-appearance: none; appearance: none; flex: none; position: relative;
+  width: 51px; height: 31px; margin: 0; border-radius: 16px; background: var(--paper-3);
+  transition: background 200ms ease;
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+  background: #fff; box-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.16);
+  transition: transform 260ms var(--spring);
+}
+.switch:checked { background: #34c759; }
+.switch:checked::after { transform: translateX(20px); }
+
+.group { margin: 0 0 20px; }
+.group-title { margin: 0 4px 8px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.group-body { overflow: hidden; border-radius: var(--group-radius); background: var(--paper-2); }
+.row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 8px 16px; border: 0;
+  background: none; text-align: left; font-size: 15px;
+}
+.row + .row { background: linear-gradient(var(--line), var(--line)) 16px 0 / calc(100% - 16px) 0.5px no-repeat; }
+.row-label { flex: 1; min-width: 0; }
+.row-detail { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.row.link .icon { width: 16px; height: 16px; color: var(--muted); }
+.row.link:active { background: var(--paper-3); }
+.row .segmented { flex: none; width: 50%; }
+
+@media (prefers-reduced-motion: reduce) { .segmented .thumb, .switch, .switch::after { transition: none; } }

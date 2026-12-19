@@ -1,0 +1,62 @@
+:root {
+  --paper: #f7f3ec;
+  --paper-2: #efe8dc;
+  --paper-3: #e7dfd1;
+  --ink: #25221d;
+  --ink-2: #4a453c;
+  --muted: #7a7265;
+  --line: #e2dacd;
+  --accent: #8a5428;
+  --on-accent: #fffaf2;
+  --scrim: rgb(20 14 8 / 0.28);
+  --glass: rgb(250 246 239 / 0.72);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-shadow: 0 10px 30px -8px rgb(60 40 20 / 0.28), 0 1px 2px rgb(60 40 20 / 0.12);
+  --grain-blend: multiply;
+  --grain-amount: 0.07;
+  --text-size: 18px;
+  --leading: 1.85;
+  --margin: 24px;
+  --align: justify;
+  --word-break: normal;
+  --reading-font: var(--serif);
+  --dim: 0;
+  --status-veil: linear-gradient(color-mix(in srgb, var(--ink) 72%, transparent) 50%, transparent);
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --left: env(safe-area-inset-left, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --gutter-left: max(20px, var(--left));
+  --gutter-right: max(20px, var(--right));
+  --bar-height: 56px;
+  --control: 44px;
+  --bar-inset: 12px;
+  --sheet-radius: 34px;
+  --group-radius: 14px;
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --serif: "AppleMyungjo", "Noto Serif KR", "Nanum Myeongjo", serif;
+  color-scheme: light;
+}
+:root[data-theme="white"] {
+  --paper: #fdfcfa; --paper-2: #f2f0ec; --paper-3: #e9e6e0; --ink: #1d1b18; --ink-2: #45413a; --muted: #77726b; --line: #e6e2dc;
+  --glass: rgb(253 252 250 / 0.72); --grain-amount: 0.03;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #1c1a17; --paper-2: #26231f; --paper-3: #302c27; --ink: #e8e2d6; --ink-2: #c9c2b4; --muted: #9b9385; --line: #37322c;
+    --accent: #dcaa74; --on-accent: #1c1a17; --scrim: rgb(0 0 0 / 0.55);
+    --glass: rgb(40 37 33 / 0.68); --glass-edge: rgb(255 255 255 / 0.1);
+    --glass-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4);
+    --grain-blend: screen; --grain-amount: 0.035; --status-veil: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1c1a17; --paper-2: #26231f; --paper-3: #302c27; --ink: #e8e2d6; --ink-2: #c9c2b4; --muted: #9b9385; --line: #37322c;
+  --accent: #dcaa74; --on-accent: #1c1a17; --scrim: rgb(0 0 0 / 0.55);
+  --glass: rgb(40 37 33 / 0.68); --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4);
+  --grain-blend: screen; --grain-amount: 0.035; --status-veil: none;
+  color-scheme: dark;
+}

@@ -1,0 +1,14 @@
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 440ms; animation-timing-function: var(--spring); }
+:root[data-motion="forward"]::view-transition-old(root) { animation-name: leave-left; }
+:root[data-motion="forward"]::view-transition-new(root) { animation-name: enter-right; }
+:root[data-motion="back"]::view-transition-old(root) { animation-name: leave-right; z-index: 1; }
+:root[data-motion="back"]::view-transition-new(root) { animation-name: enter-left; }
+:root[data-motion="fade"]::view-transition-old(root) { animation: fade-out 260ms ease both; }
+:root[data-motion="fade"]::view-transition-new(root) { animation: fade-in 320ms ease 80ms both; }
+::view-transition-group(cover) { animation-duration: 520ms; animation-timing-function: var(--spring); z-index: 2; }
+@keyframes enter-right { from { transform: translateX(100%); box-shadow: -20px 0 40px rgb(0 0 0 / 0.15); } to { box-shadow: -20px 0 40px rgb(0 0 0 / 0); } }
+@keyframes leave-left { to { transform: translateX(-30%); filter: brightness(0.92); } }
+@keyframes leave-right { to { transform: translateX(100%); } }
+@keyframes enter-left { from { transform: translateX(-30%); filter: brightness(0.92); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; transform: scale(0.99); } }
