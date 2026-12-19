@@ -31,13 +31,13 @@ img { -webkit-user-drag: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .icon { display: block; width: 22px; height: 22px; flex: none; }
 
-/* An installed app on iOS 27 blurs its top edge unless a fixed box with a background covers it. This one paints nothing. */
+/* An installed app on iOS 27 blurs its top edge unless a fixed element with a background color sits within 4px of the top; the status bar then takes that color. Pseudo-elements do not count. */
 .top-edge { display: none; }
 @supports (-webkit-touch-callout: none) {
   @media (display-mode: standalone) {
     .top-edge {
       display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 11px; pointer-events: none;
-      background: var(--paper); -webkit-background-clip: text; background-clip: text;
+      background: var(--paper);
     }
   }
 }
