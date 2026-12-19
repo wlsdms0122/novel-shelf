@@ -16,10 +16,6 @@ export function timeLeft(characters) {
   return characters < charactersPerMinute / 2 ? "곧 끝" : `${duration(characters)} 남음`;
 }
 
-export function count(characters) {
-  return characters >= 10000 ? `${(characters / 10000).toFixed(1).replace(/\.0$/, "")}만 자` : `${characters.toLocaleString()}자`;
-}
-
 export function bytes(size) {
   return size >= 1024 * 1024 ? `${(size / 1024 / 1024).toFixed(1)}MB` : `${Math.max(1, Math.round(size / 1024))}KB`;
 }

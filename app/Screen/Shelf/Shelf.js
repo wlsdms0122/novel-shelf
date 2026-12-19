@@ -1,8 +1,7 @@
-import { totalLength } from "../../Data/Library/Model/Novel.js";
 import { element } from "../../UI/Element/Element.js";
 import { cover } from "../../UI/Cover/Cover.js";
 import { meter } from "../../UI/Progress/Progress.js";
-import { percent, duration } from "../../UI/Format/Format.js";
+import { percent } from "../../UI/Format/Format.js";
 
 // The shelf: the book read last, then every book.
 export function shelf(novels, reading) {
@@ -30,14 +29,14 @@ function continueCard(novel, reading) {
       element("h3", {}, novel.title),
       element("p", { class: "meta" }, episode.title),
       meter(read),
-      element("p", { class: "meta" }, finished ? "끝까지 읽었어요" : `${percent(read)} · 남은 시간 ${duration(totalLength(novel) * (1 - read))}`)),
+      element("p", { class: "meta" }, finished ? "끝까지 읽었어요" : `${percent(read)} 읽음`)),
     element("span", { class: "play", "aria-hidden": "true" }));
 }
 
 function bookCard(novel, reading) {
   const point = reading.resumePoint(novel);
   const read = reading.readRatio(novel);
-  let state = `${novel.episodes.length}화 · ${duration(totalLength(novel))}`;
+  let state = `${novel.episodes.length}화`;
   if (point) state = point.ratio === 1 ? "다 읽음" : `${point.number}화 읽는 중 · ${percent(read)}`;
   return element("li", {}, element("a", { class: "book-card", href: `#/${novel.slug}` },
     cover(novel, "shelf"),

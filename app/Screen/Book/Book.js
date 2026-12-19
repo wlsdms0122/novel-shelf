@@ -1,14 +1,13 @@
-import { totalLength, episodeName } from "../../Data/Library/Model/Novel.js";
+import { episodeName } from "../../Data/Library/Model/Novel.js";
 import { element } from "../../UI/Element/Element.js";
 import { cover } from "../../UI/Cover/Cover.js";
 import { ring } from "../../UI/Progress/Progress.js";
-import { percent, duration, count } from "../../UI/Format/Format.js";
+import { percent, duration } from "../../UI/Format/Format.js";
 
 // A book's page: its cover over the flowing marble, what it is, where to start reading, and its contents.
 export function book(novel, reading) {
   const point = reading.resumePoint(novel);
   const here = point && point.ratio < 1 ? point.number : 0;
-  const total = totalLength(novel);
   const read = reading.readRatio(novel);
   const canvas = element("canvas", { class: "hero-canvas", "aria-hidden": "true" });
   const front = cover(novel, "large");
@@ -19,8 +18,7 @@ export function book(novel, reading) {
       element("h2", {}, novel.title),
       element("p", { class: "stats" },
         element("span", {}, `${novel.episodes.length}화`),
-        element("span", {}, count(total)),
-        element("span", {}, point ? (point.ratio === 1 ? "다 읽음" : `${percent(read)} 읽음`) : `약 ${duration(total)}`)),
+        point ? element("span", {}, point.ratio === 1 ? "다 읽음" : `${percent(read)} 읽음`) : null),
       element("p", { class: "description" }, novel.description),
       element("p", { class: "method meta" }, novel.method),
       resumeButton(novel, point, here)),
