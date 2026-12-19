@@ -33,7 +33,9 @@
 .folio {
   position: absolute; left: 0; right: 0; bottom: calc(var(--bottom) + 12px); margin: 0;
   text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+  transition: opacity 200ms ease;
 }
+.chrome .folio { opacity: 0; }
 
 .grain {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -43,16 +45,20 @@
 .dim { position: fixed; top: 0; left: 0; right: 0; height: var(--app-height, 100%); z-index: 20; pointer-events: none; background: #000; opacity: var(--dim); }
 
 .reader-top, .reader-bottom {
-  position: absolute; z-index: 6;
-  visibility: hidden; opacity: 0;
+  position: absolute; z-index: 6; visibility: hidden;
   transition: opacity 180ms ease, transform 320ms var(--spring), visibility 0s linear 320ms;
 }
 .reader-top { transform: translateY(-12px); }
 .reader-bottom { transform: translateY(14px); }
 .chrome .reader-top, .chrome .reader-bottom {
-  visibility: visible; opacity: 1; transform: none;
+  visibility: visible; transform: none;
   transition: opacity 200ms ease, transform 420ms var(--spring);
 }
+/* Each glass fades itself: under a fading ancestor, Safari draws a glass without what lies behind it. */
+.reader-bottom, .reader-top > * { opacity: 0; }
+.chrome .reader-bottom, .chrome .reader-top > * { opacity: 1; }
+.reader-top > * { transition: opacity 180ms ease, transform 160ms var(--spring); }
+.chrome .reader-top > * { transition: opacity 200ms ease, transform 160ms var(--spring); }
 .reader-top {
   top: var(--bar-top); left: max(var(--bar-inset), var(--left)); right: max(var(--bar-inset), var(--right)); height: var(--bar-height);
   display: grid; grid-template-columns: var(--control) minmax(0, 1fr) var(--control); align-items: center; gap: 10px;
@@ -93,5 +99,5 @@
 .scrub input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); }
 
 @media (prefers-reduced-motion: reduce) {
-  .reader-top, .reader-bottom, .chrome .reader-top, .chrome .reader-bottom { transition: none; }
+  .reader-top, .reader-bottom, .chrome .reader-top, .chrome .reader-bottom, .reader-top > * { transition: none; }
 }
