@@ -21,6 +21,7 @@
   --word-break: normal;
   --reading-font: var(--serif);
   --dim: 0;
+  --status-veil: linear-gradient(color-mix(in srgb, var(--ink) 72%, transparent) 50%, transparent);
   --top: env(safe-area-inset-top, 0px);
   --bottom: env(safe-area-inset-bottom, 0px);
   --left: env(safe-area-inset-left, 0px);
@@ -43,7 +44,7 @@
     --accent: #dcaa74; --on-accent: #1c1a17; --scrim: rgb(0 0 0 / 0.55);
     --glass: rgb(40 37 33 / 0.68); --glass-edge: rgb(255 255 255 / 0.1);
     --glass-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4);
-    --grain-blend: screen; --grain-amount: 0.035;
+    --grain-blend: screen; --grain-amount: 0.035; --status-veil: none;
     color-scheme: dark;
   }
 }
@@ -52,7 +53,7 @@
   --accent: #dcaa74; --on-accent: #1c1a17; --scrim: rgb(0 0 0 / 0.55);
   --glass: rgb(40 37 33 / 0.68); --glass-edge: rgb(255 255 255 / 0.1);
   --glass-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4);
-  --grain-blend: screen; --grain-amount: 0.035;
+  --grain-blend: screen; --grain-amount: 0.035; --status-veil: none;
   color-scheme: dark;
 }
 
@@ -86,6 +87,12 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 img { -webkit-user-drag: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The status bar draws white over the page, so a light page keeps it legible with a veil. */
+body::after {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--top);
+  background: var(--status-veil); pointer-events: none;
+}
 
 /* Bar over the shelf and a book's page */
 .bar {
@@ -243,6 +250,10 @@ main {
   -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 96%);
   mask-image: linear-gradient(to bottom, black 40%, transparent 96%);
   opacity: 0.92; filter: blur(0.5px) saturate(1.1);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: calc(var(--top) + 64px);
+  background: linear-gradient(rgb(0 0 0 / 0.32), transparent); pointer-events: none;
 }
 .hero .book { width: 148px; margin-bottom: -24px; z-index: 1; }
 .book-head { text-align: center; padding-top: 44px; }
