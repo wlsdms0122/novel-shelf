@@ -120,16 +120,8 @@ export class Reader {
   }
 
   ending(novel, number) {
-    const ending = element("div", { class: "ending" }, element("span", { class: "ending-mark", "aria-hidden": "true" }));
-    if (number < novel.episodes.length) {
-      ending.append(element("span", { class: "meta" }, `${number}화 끝`),
-        element("a", { class: "next-episode", href: `#/${novel.slug}/${number + 1}`, "data-nav": "fade" },
-          element("span", { class: "meta" }, "다음 화"), element("span", {}, novel.episodes[number].title)));
-    } else {
-      ending.append(element("span", { class: "meta" }, "마지막 화예요"),
-        element("a", { class: "next-episode", href: `#/${novel.slug}`, "data-nav": "back" }, element("span", {}, "목차로")));
-    }
-    return ending;
+    const note = number < novel.episodes.length ? `${number}화 끝` : "마지막 화예요";
+    return element("div", { class: "ending" }, element("span", { class: "ending-mark", "aria-hidden": "true" }), element("span", { class: "meta" }, note));
   }
 
   setStep(link, novel, number) {
