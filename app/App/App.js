@@ -8,7 +8,6 @@ import { element } from "../UI/Element/Element.js";
 import { applyTheme } from "../UI/Theme/Theme.js";
 import { Bar } from "../UI/Bar/Bar.js";
 import { Toast } from "../UI/Toast/Toast.js";
-import { Refresh } from "../UI/Refresh/Refresh.js";
 import { flow, grain } from "../UI/Marble/Marble.js";
 import { shelf } from "../Screen/Shelf/Shelf.js";
 import { book } from "../Screen/Book/Book.js";
@@ -32,11 +31,10 @@ class App {
     this.page = element("main", { class: "page" });
     this.scroller = element("div", { class: "scroller" }, this.page);
     this.toast = new Toast();
-    this.refresh = new Refresh(this.scroller, this.page, async () => this.toast.show(await this.check()));
     this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
     this.storage = new Storage({ update: this.update, check: () => this.check() });
     this.backSwipe = new BackSwipe([this.scroller, this.bar.node], { enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent), back: () => this.navigation.back() });
-    document.body.append(this.bar.node, this.refresh.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
+    document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
 
     this.scroller.addEventListener("scroll", () => this.bar.follow(this.scroller.scrollTop), { passive: true });
     fitScreen(root);
