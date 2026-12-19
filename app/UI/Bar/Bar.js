@@ -1,7 +1,7 @@
 import { element } from "../Element/Element.js";
 import { icon } from "../Icon/Icon.js";
 
-// The top bar of the shelf and a book's page, covering the status bar too: a back button, a title that shows once the large title scrolls away, and an action.
+// The top bar of the shelf and a book's page: a back button, a title that shows once the large title scrolls away, and an action.
 export class Bar {
   constructor() {
     this.back = element("a", { class: "back glass", "data-nav": "back", hidden: true });
