@@ -31,12 +31,6 @@ img { -webkit-user-drag: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .icon { display: block; width: 22px; height: 22px; flex: none; }
 
-/* The status bar draws white over the page, so a light page keeps it legible with a veil. */
-body::after {
-  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--top);
-  background: var(--status-veil); pointer-events: none;
-}
-
 .scroller { position: absolute; inset: 0; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .page {
   max-width: 44rem; margin: 0 auto;
