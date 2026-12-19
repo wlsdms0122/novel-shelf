@@ -34,7 +34,7 @@ class App {
     this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
     this.storage = new Storage({ update: this.update, check: () => this.check() });
     this.backSwipe = new BackSwipe([this.scroller, this.bar.node], { enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent), back: () => this.navigation.back() });
-    document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node, element("div", { class: "top-edge", "aria-hidden": "true" }));
+    document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
 
     this.scroller.addEventListener("scroll", () => this.bar.follow(this.scroller.scrollTop), { passive: true });
     fitScreen(root);
@@ -171,12 +171,13 @@ class App {
   }
 }
 
-// The app's height. An installed app fills the whole screen, which iOS can report shorter than it draws when the status bar is translucent.
+// The app's height. An installed app under a translucent status bar fills the whole screen, which iOS can report shorter than it draws.
 function fitScreen(root) {
-  const installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  const translucent = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.content === "black-translucent";
+  const underStatusBar = translucent && (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches);
   const portrait = innerHeight >= innerWidth;
   const screenHeight = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-  root.style.setProperty("--app-height", `${installed ? Math.max(innerHeight, screenHeight) : innerHeight}px`);
+  root.style.setProperty("--app-height", `${underStatusBar ? Math.max(innerHeight, screenHeight) : innerHeight}px`);
 }
 
 function blockBrowserGestures() {
