@@ -34,8 +34,8 @@ export class Reader {
     this.tool = new RoundButton({ label: "보기 설정", content: "가", onClick: () => this.toggleSheet() }).node;
     this.tool.classList.add("tool");
     this.tool.setAttribute("aria-expanded", "false");
-    this.previous = element("a", { class: "step", "data-nav": "replace", "aria-label": "이전 화" }, icon("back"));
-    this.next = element("a", { class: "step", "data-nav": "replace", "aria-label": "다음 화" }, icon("forward"));
+    this.previous = element("a", { class: "step", "data-nav": "fade", "aria-label": "이전 화" }, icon("back"));
+    this.next = element("a", { class: "step", "data-nav": "fade", "aria-label": "다음 화" }, icon("forward"));
     this.scrubber = element("input", { type: "range", min: 0, max: 1, step: 1, value: 0, "aria-label": "이 화 안에서 위치", oninput: () => this.scrub() });
     this.position = element("p", { class: "meta" });
     this.node = element("section", { class: "reader", hidden: true },
@@ -102,7 +102,7 @@ export class Reader {
     this.setStep(this.previous, novel, number - 1);
     this.setStep(this.next, novel, number + 1);
     this.node.hidden = false;
-    if (from === "end") history.replaceState(history.state, "", `#/${novel.slug}/${number}`);
+    if (from === "end") history.replaceState(null, "", `#/${novel.slug}/${number}`);
     this.layout(resuming >= 0.98 && from !== "end" ? 0 : resuming);
     this.current.startTop = this.viewport.scrollTop;
     if (!wasReading) this.showChrome();
@@ -123,7 +123,7 @@ export class Reader {
     const ending = element("div", { class: "ending" }, element("span", { class: "ending-mark", "aria-hidden": "true" }));
     if (number < novel.episodes.length) {
       ending.append(element("span", { class: "meta" }, `${number}화 끝`),
-        element("a", { class: "next-episode", href: `#/${novel.slug}/${number + 1}`, "data-nav": "replace" },
+        element("a", { class: "next-episode", href: `#/${novel.slug}/${number + 1}`, "data-nav": "fade" },
           element("span", { class: "meta" }, "다음 화"), element("span", {}, novel.episodes[number].title)));
     } else {
       ending.append(element("span", { class: "meta" }, "마지막 화예요"),
@@ -202,7 +202,7 @@ export class Reader {
     const { novel, number } = this.current;
     const next = number + direction;
     if (next < 1 || next > novel.episodes.length) return;
-    this.navigate(`#/${novel.slug}/${next}${direction < 0 ? "/end" : ""}`, "replace", "fade");
+    this.navigate(`#/${novel.slug}/${next}${direction < 0 ? "/end" : ""}`, "fade");
   }
 
   // Curl

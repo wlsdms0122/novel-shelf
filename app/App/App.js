@@ -3,6 +3,7 @@ import { Reading } from "../Data/Reading/Reading.js";
 import { Settings } from "../Data/Settings/Settings.js";
 import { Update } from "../Data/Update/Update.js";
 import { Navigation } from "../Navigation/Navigation.js";
+import { BackSwipe } from "../Navigation/BackSwipe.js";
 import { element } from "../UI/Element/Element.js";
 import { applyTheme } from "../UI/Theme/Theme.js";
 import { Bar } from "../UI/Bar/Bar.js";
@@ -32,8 +33,9 @@ class App {
     this.scroller = element("div", { class: "scroller" }, this.page);
     this.toast = new Toast();
     this.refresh = new Refresh(this.scroller, this.page, async () => this.toast.show(await this.check()));
-    this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, how, movement) => this.navigation.navigate(hash, how, movement) });
+    this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
     this.storage = new Storage({ update: this.update, check: () => this.check() });
+    this.backSwipe = new BackSwipe([this.scroller, this.bar.node], { enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent), back: () => this.navigation.back() });
     document.body.append(this.bar.node, this.refresh.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
 
     this.scroller.addEventListener("scroll", () => this.bar.follow(this.scroller.scrollTop), { passive: true });
@@ -58,6 +60,7 @@ class App {
   }
 
   async render(place) {
+    this.backSwipe.reset();
     this.place = place;
     let novels;
     try {

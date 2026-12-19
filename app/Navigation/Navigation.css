@@ -12,3 +12,6 @@
 @keyframes enter-left { from { transform: translateX(-30%); filter: brightness(0.92); } }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; transform: scale(0.99); } }
+.swiping { transition: none; will-change: transform; }
+.scroller.swiping, .scroller.returning { box-shadow: -16px 0 40px rgb(0 0 0 / 0.18); }
+.returning { transition: transform 300ms var(--spring); }

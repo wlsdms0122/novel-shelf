@@ -1,6 +1,4 @@
-const edgeWidth = 24;
-
-// Reads pointers on a surface as taps and horizontal drags. A drag from the left edge to the right is left to the system's back swipe.
+// Reads pointers on a surface as taps and horizontal drags.
 export class Gesture {
   constructor(surface, { enabled, onTap, onDragStart, onDragMove, onDragEnd }) {
     this.handlers = { enabled, onTap, onDragStart, onDragMove, onDragEnd };
@@ -13,7 +11,7 @@ export class Gesture {
 
   down(event) {
     if (!event.isPrimary || !this.handlers.enabled()) return;
-    this.active = { x: event.clientX, y: event.clientY, edge: event.clientX < edgeWidth, dragging: false, system: false, velocity: 0, lastX: event.clientX, lastT: event.timeStamp, target: event.target };
+    this.active = { x: event.clientX, y: event.clientY, dragging: false, velocity: 0, lastX: event.clientX, lastT: event.timeStamp, target: event.target };
   }
 
   move(event) {
@@ -25,10 +23,8 @@ export class Gesture {
     active.velocity = 0.7 * ((event.clientX - active.lastX) / dt) + 0.3 * active.velocity;
     active.lastX = event.clientX;
     active.lastT = event.timeStamp;
-    if (active.system) return;
     if (!active.dragging) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
-      if (active.edge && dx > 0) { active.system = true; return; }
       active.dragging = this.handlers.onDragStart(dx < 0 ? 1 : -1, active.y);
       if (!active.dragging) return;
     }
@@ -42,7 +38,7 @@ export class Gesture {
     const dx = event.clientX - active.x;
     const dy = event.clientY - active.y;
     if (active.dragging) return this.handlers.onDragEnd(dx, dy, active.velocity, false);
-    if (active.system || Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
     if (active.target.closest("a, button, input")) return;
     this.handlers.onTap(event.clientX / window.innerWidth);
   }

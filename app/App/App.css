@@ -37,7 +37,7 @@ body::after {
   background: var(--status-veil); pointer-events: none;
 }
 
-.scroller { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.scroller { position: absolute; inset: 0; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .page {
   max-width: 44rem; margin: 0 auto;
   padding: calc(var(--top) + var(--bar-height)) var(--gutter-right) calc(56px + var(--bottom)) var(--gutter-left);

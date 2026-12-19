@@ -1,50 +1,43 @@
-// The history of an app: shelf, a book's page and the episode stack. Moving between episodes replaces the entry.
+// Where the app is: the shelf, a book's page or an episode, each the parent of the next. Going back is going to the parent.
+// The browser keeps a single entry for the app; the address records the place to open again.
 export class Navigation {
   constructor(render) {
     this.render = render;
-    this.lastHash = null;
-    this.carried = undefined;
     this.pendingMotion = null;
     this.calm = matchMedia("(prefers-reduced-motion: reduce)");
     document.addEventListener("click", (event) => this.follow(event));
     window.addEventListener("hashchange", () => this.route());
   }
 
-  // `how` is push, replace or back; `movement` is forward, back or fade.
-  navigate(hash, how = "push", movement) {
-    this.pendingMotion = movement || (how === "back" ? "back" : how === "replace" ? "fade" : "forward");
-    if (how === "replace") {
-      this.carried = history.state?.from ?? null;
-      location.replace(hash);
-    } else if (how === "back") {
-      if (history.state?.from && normal(history.state.from) === normal(hash)) return history.back();
-      this.carried = null;
-      location.replace(hash);
-    } else {
-      location.hash = hash;
-    }
+  get parent() {
+    return parent(location.hash);
+  }
+
+  // `movement` is forward, back or fade.
+  navigate(hash, movement = "forward") {
+    history.replaceState(null, "", hash);
+    this.pendingMotion = movement;
+    return this.route();
+  }
+
+  back() {
+    const hash = this.parent;
+    if (hash) return this.navigate(hash, "back");
   }
 
   follow(event) {
     const link = event.target.closest("a[href^='#']");
     if (!link) return;
-    if (link.dataset.nav) {
-      event.preventDefault();
-      this.navigate(link.getAttribute("href"), link.dataset.nav);
-      return;
-    }
+    event.preventDefault();
     const cover = link.querySelector(".book");
     if (cover) {
       document.querySelectorAll(".book").forEach((node) => { node.style.viewTransitionName = ""; });
       cover.style.viewTransitionName = "cover";
     }
-    this.pendingMotion = "forward";
+    this.navigate(link.getAttribute("href"), link.dataset.nav || "forward");
   }
 
   async route() {
-    if (!history.state) history.replaceState({ from: this.carried !== undefined ? this.carried : this.lastHash }, "");
-    this.carried = undefined;
-    this.lastHash = normal(location.hash);
     const movement = this.pendingMotion;
     this.pendingMotion = null;
     const [slug = "", number = "", from = ""] = location.hash.replace(/^#\/?/, "").split("/");
@@ -60,6 +53,8 @@ export class Navigation {
   }
 }
 
-function normal(hash) {
-  return (hash || "").replace(/\/end$/, "").replace(/^#?\/?$/, "#/") || "#/";
+function parent(hash) {
+  const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (!parts.length) return null;
+  return parts.length === 1 ? "#/" : `#/${parts[0]}`;
 }
