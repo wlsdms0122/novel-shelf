@@ -1,4 +1,4 @@
-.reader-settings { max-height: min(64vh, calc(100% - var(--top) - var(--bar-height))); }
+.reader-settings { max-height: min(64vh, calc(100% - var(--bar-top) - var(--bar-height))); }
 .text-card .group-body { padding: 4px 14px; }
 .card-row { padding: 10px 0; }
 .card-row + .card-row { border-top: 0.5px solid var(--line); }

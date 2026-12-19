@@ -171,13 +171,12 @@ class App {
   }
 }
 
-// The app's height. An installed app under a translucent status bar fills the whole screen, which iOS can report shorter than it draws.
+// The app's height. An installed app fills the whole screen, which iOS can report shorter than it draws when the status bar is translucent.
 function fitScreen(root) {
-  const translucent = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.content === "black-translucent";
-  const underStatusBar = translucent && (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches);
+  const installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const portrait = innerHeight >= innerWidth;
   const screenHeight = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-  root.style.setProperty("--app-height", `${underStatusBar ? Math.max(innerHeight, screenHeight) : innerHeight}px`);
+  root.style.setProperty("--app-height", `${installed ? Math.max(innerHeight, screenHeight) : innerHeight}px`);
 }
 
 function blockBrowserGestures() {

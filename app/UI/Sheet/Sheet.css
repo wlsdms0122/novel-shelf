@@ -10,7 +10,7 @@
 .sheet {
   position: absolute; left: max(8px, var(--left)); right: max(8px, var(--right)); bottom: max(8px, var(--bottom));
   max-width: 40rem; margin: 0 auto;
-  max-height: calc(100% - var(--top) - var(--bar-height)); display: flex; flex-direction: column;
+  max-height: calc(100% - var(--bar-top) - var(--bar-height)); display: flex; flex-direction: column;
   border-radius: var(--sheet-radius);
   background: color-mix(in oklab, var(--paper) 90%, transparent);
   -webkit-backdrop-filter: blur(30px) saturate(1.8);

@@ -22,6 +22,7 @@
   --reading-font: var(--serif);
   --dim: 0;
   --top: env(safe-area-inset-top, 0px);
+  --bar-top: var(--top);
   --bottom: env(safe-area-inset-bottom, 0px);
   --left: env(safe-area-inset-left, 0px);
   --right: env(safe-area-inset-right, 0px);
@@ -59,3 +60,6 @@
   --grain-blend: screen; --grain-amount: 0.035;
   color-scheme: dark;
 }
+
+/* An installed app on iOS 27 blurs the screen just below the status bar, so the top bar starts lower. */
+@media (display-mode: standalone) { :root { --bar-top: calc(var(--top) + 12px); } }

@@ -63,7 +63,7 @@
   transition: opacity 200ms ease, transform 420ms var(--spring);
 }
 .reader-top {
-  top: var(--top); left: max(var(--bar-inset), var(--left)); right: max(var(--bar-inset), var(--right)); height: var(--bar-height);
+  top: var(--bar-top); left: max(var(--bar-inset), var(--left)); right: max(var(--bar-inset), var(--right)); height: var(--bar-height);
   display: grid; grid-template-columns: var(--control) minmax(0, 1fr) var(--control); align-items: center; gap: 10px;
 }
 .tool { font-family: var(--serif); font-size: 19px; line-height: 1; }
