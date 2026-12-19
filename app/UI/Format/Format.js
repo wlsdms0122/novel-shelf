@@ -1,19 +1,5 @@
-const charactersPerMinute = 600;
-
 export function percent(ratio) {
   return `${Math.round(ratio * 100)}%`;
-}
-
-// Reading time of a character count.
-export function duration(characters) {
-  const minutes = Math.max(1, Math.round(characters / charactersPerMinute));
-  if (minutes < 60) return `${minutes}분`;
-  const hours = Math.floor(minutes / 60);
-  return minutes % 60 ? `${hours}시간 ${minutes % 60}분` : `${hours}시간`;
-}
-
-export function timeLeft(characters) {
-  return characters < charactersPerMinute / 2 ? "곧 끝" : `${duration(characters)} 남음`;
 }
 
 export function bytes(size) {

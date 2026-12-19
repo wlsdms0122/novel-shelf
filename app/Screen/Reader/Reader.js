@@ -3,7 +3,7 @@ import { margins } from "../../Data/Settings/Settings.js";
 import { element } from "../../UI/Element/Element.js";
 import { icon } from "../../UI/Icon/Icon.js";
 import { RoundButton } from "../../UI/Control/Control.js";
-import { percent, timeLeft } from "../../UI/Format/Format.js";
+import { percent } from "../../UI/Format/Format.js";
 import { Pager } from "../../Paging/Pager/Pager.js";
 import { Curl } from "../../Paging/Curl/Curl.js";
 import { Motion, easeInOut, easeOut } from "../../Paging/Motion/Motion.js";
@@ -155,16 +155,15 @@ export class Reader {
     const { novel, number, counts } = this.current;
     const ratio = this.pager.ratio;
     this.reading.mark(novel.slug, number, ratio, counts);
-    const time = timeLeft(novel.episodes[number - 1].length * (1 - ratio));
     if (this.paged) {
       const label = `${this.pager.page + 1} / ${this.pager.pages}`;
       this.folio.textContent = label;
-      this.position.textContent = `${label}쪽 · ${time}`;
+      this.position.textContent = `${label}쪽`;
       this.scrubber.max = String(this.pager.pages - 1);
       this.scrubber.value = String(this.pager.page);
     } else {
       this.folio.textContent = percent(ratio);
-      this.position.textContent = `${percent(ratio)} · ${time}`;
+      this.position.textContent = percent(ratio);
       this.scrubber.max = "1000";
       this.scrubber.value = String(Math.round(ratio * 1000));
     }

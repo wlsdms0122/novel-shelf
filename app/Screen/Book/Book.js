@@ -2,7 +2,7 @@ import { episodeName } from "../../Data/Library/Model/Novel.js";
 import { element } from "../../UI/Element/Element.js";
 import { cover } from "../../UI/Cover/Cover.js";
 import { ring } from "../../UI/Progress/Progress.js";
-import { percent, duration } from "../../UI/Format/Format.js";
+import { percent } from "../../UI/Format/Format.js";
 
 // A book's page: its cover over the flowing marble, what it is, where to start reading, and its contents.
 export function book(novel, reading) {
@@ -41,7 +41,7 @@ function resumeButton(novel, point, here) {
 
 function contentsRow(novel, episode, number, point, here, reading) {
   const { ratio, done } = reading.episodeState(novel.slug, number);
-  let side = duration(episode.length);
+  let side = null;
   if (number === here) side = point.ratio > 0 ? `읽는 중 ${percent(point.ratio)}` : "읽을 차례";
   else if (done) side = "다 읽음";
   else if (ratio > 0) side = percent(ratio);
