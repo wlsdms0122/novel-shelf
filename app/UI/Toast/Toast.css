@@ -1,5 +1,5 @@
 .toast {
-  position: fixed; left: 50%; bottom: calc(max(16px, var(--bottom)) + 8px); z-index: 35;
+  position: fixed; left: 50%; top: calc(var(--app-height, 100%) - max(16px, var(--bottom)) - 8px - var(--control)); z-index: 35;
   display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px);
   min-height: var(--control); padding: 0 8px 0 20px; border-radius: calc(var(--control) / 2);
   font-size: 14px; font-weight: 500; white-space: nowrap;
@@ -13,5 +13,5 @@
   min-height: 32px; padding: 0 14px; border: 0; border-radius: 16px;
   background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700;
 }
-.reading .toast { bottom: calc(var(--bottom) + var(--bar-height) + 24px); }
+.reading .toast { top: calc(var(--app-height, 100%) - var(--bottom) - var(--bar-height) - 24px - var(--control)); }
 @media (prefers-reduced-motion: reduce) { .toast, .toast.shown { transition: none; } }

@@ -37,6 +37,8 @@ class App {
     document.body.append(this.bar.node, this.refresh.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
 
     this.scroller.addEventListener("scroll", () => this.bar.follow(this.scroller.scrollTop), { passive: true });
+    fitScreen(root);
+    window.addEventListener("resize", () => fitScreen(root));
     applyTheme(this.settings.values, root);
     this.settings.listen((values) => applyTheme(values, root));
     root.style.setProperty("--grain", `url(${grain()})`);
@@ -166,6 +168,14 @@ class App {
     sessionStorage.setItem("updated", "1");
     location.reload();
   }
+}
+
+// The app's height. An installed app fills the whole screen, which iOS can report shorter than it draws when the status bar is translucent.
+function fitScreen(root) {
+  const installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  const portrait = innerHeight >= innerWidth;
+  const screenHeight = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  root.style.setProperty("--app-height", `${installed ? Math.max(innerHeight, screenHeight) : innerHeight}px`);
 }
 
 function blockBrowserGestures() {

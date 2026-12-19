@@ -11,7 +11,8 @@ html {
   overscroll-behavior: none;
   background: var(--paper);
 }
-html, body { height: 100%; }
+html, body { height: var(--app-height, 100%); }
+body { position: relative; }
 body {
   margin: 0;
   overflow: hidden;

@@ -1,4 +1,4 @@
-.reader { position: fixed; inset: 0; z-index: 5; background: var(--paper); overflow: hidden; }
+.reader { position: fixed; top: 0; left: 0; right: 0; height: var(--app-height, 100%); z-index: 5; background: var(--paper); overflow: hidden; }
 .viewport, .page-frame {
   position: absolute;
   top: calc(var(--top) + 30px); bottom: calc(var(--bottom) + 40px);
@@ -49,7 +49,7 @@
   background-image: var(--grain); background-size: 192px;
   mix-blend-mode: var(--grain-blend); opacity: var(--grain-amount);
 }
-.dim { position: fixed; inset: 0; z-index: 20; pointer-events: none; background: #000; opacity: var(--dim); }
+.dim { position: fixed; top: 0; left: 0; right: 0; height: var(--app-height, 100%); z-index: 20; pointer-events: none; background: #000; opacity: var(--dim); }
 
 .reader-top, .reader-bottom {
   position: absolute; z-index: 6;
