@@ -33,7 +33,11 @@ class App {
     this.toast = new Toast();
     this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
     this.storage = new Storage({ update: this.update, check: () => this.check() });
-    this.backSwipe = new BackSwipe([this.scroller, this.bar.node], { enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent), back: () => this.navigation.back() });
+    this.backSwipe = new BackSwipe({ page: this.scroller, bar: this.bar.node }, {
+      enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent),
+      preview: () => this.preview(this.navigation.parent),
+      back: () => this.navigation.navigate(this.navigation.parent, "swipe"),
+    });
     document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
 
     this.scroller.addEventListener("scroll", () => this.bar.follow(this.scroller.scrollTop), { passive: true });
@@ -70,6 +74,16 @@ class App {
     if (!novel) return this.showShelf(novels);
     if (place.number >= 1 && place.number <= novel.episodes.length) return this.showEpisode(novel, place.number, place.from);
     this.showBook(novel);
+  }
+
+  // The screen at `hash` as it would open, for showing underneath the one leaving.
+  preview(hash) {
+    const novels = this.library.novels;
+    const slug = (hash || "").replace(/^#\/?/, "");
+    const novel = novels?.find((candidate) => candidate.slug === slug);
+    if (!novels || (slug && !novel)) return null;
+    const [kind, nodes] = novel ? ["book-page", book(novel, this.reading).nodes] : ["library", shelf(novels, this.reading)];
+    return element("main", { class: `page ${kind}` }, nodes);
   }
 
   showShelf(novels) {

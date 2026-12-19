@@ -13,7 +13,7 @@ export class Navigation {
     return parent(location.hash);
   }
 
-  // `movement` is forward, back or fade.
+  // `movement` is forward, back, swipe or fade.
   navigate(hash, movement = "forward") {
     history.replaceState(null, "", hash);
     this.pendingMotion = movement;
