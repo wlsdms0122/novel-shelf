@@ -4,6 +4,7 @@ import { Settings } from "../Data/Settings/Settings.js";
 import { Update } from "../Data/Update/Update.js";
 import { Navigation } from "../Navigation/Navigation.js";
 import { BackSwipe } from "../Navigation/BackSwipe.js";
+import { CoverFlight } from "../Navigation/CoverFlight.js";
 import { element } from "../UI/Element/Element.js";
 import { applyTheme } from "../UI/Theme/Theme.js";
 import { Bar } from "../UI/Bar/Bar.js";
@@ -37,6 +38,7 @@ class App {
       enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent),
       preview: () => this.preview(this.navigation.parent),
       back: () => this.navigation.navigate(this.navigation.parent, "swipe"),
+      flight: new CoverFlight(),
     });
     document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
 

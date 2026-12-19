@@ -7,13 +7,14 @@ const underDim = 0.92;
 
 // Dragging from the left edge to the right carries the screen with the finger over the screen it goes back to; letting go far or fast enough goes back.
 export class BackSwipe {
-  // `page` and `bar` move with the finger. `preview` gives the screen to show underneath, and `back` goes there.
-  constructor({ page, bar }, { enabled, preview, back }) {
+  // `page` and `bar` move with the finger. `preview` gives the screen to show underneath, and `back` goes there. `flight` follows the swipe too.
+  constructor({ page, bar }, { enabled, preview, back, flight }) {
     this.page = page;
     this.bar = bar;
     this.enabled = enabled;
     this.preview = preview;
     this.back = back;
+    this.flight = flight;
     this.active = null;
     this.under = null;
     document.addEventListener("pointerdown", (event) => this.down(event));
@@ -68,6 +69,7 @@ export class BackSwipe {
       node.classList.remove("swiping");
       node.classList.add("returning");
     }
+    this.flight?.returning();
     const done = (event) => {
       if (event.target !== this.page) return;
       this.page.removeEventListener("transitionend", done);
@@ -85,6 +87,7 @@ export class BackSwipe {
     root.setProperty("--swipe-dim", String(underDim + (1 - underDim) * ratio));
     this.page.style.viewTransitionName = "swiped-page";
     this.bar.style.viewTransitionName = "swiped-bar";
+    this.flight?.commit();
     this.back();
   }
 
@@ -95,11 +98,13 @@ export class BackSwipe {
     this.under.className = "under";
     this.under.append(screen);
     this.page.before(this.under);
+    this.flight?.start(this.page, screen);
   }
 
   // Puts the screen back in place without motion, once the screen it carried is gone.
   reset() {
     this.active = null;
+    this.flight?.reset();
     this.under?.remove();
     this.under = null;
     for (const node of [this.page, this.bar]) {
@@ -117,5 +122,6 @@ export class BackSwipe {
       this.under.style.transform = `translateX(${-underShift * (1 - ratio)}%)`;
       this.under.style.filter = `brightness(${underDim + (1 - underDim) * ratio})`;
     }
+    this.flight?.place(ratio);
   }
 }

@@ -19,4 +19,5 @@
 .swiping { transition: none; will-change: transform; }
 .scroller.swiping, .scroller.returning { background: var(--paper); box-shadow: -16px 0 40px rgb(0 0 0 / 0.18); }
 .returning { transition: transform 300ms var(--spring), filter 300ms var(--spring); }
+.flight { position: fixed; z-index: 4; margin: 0; transform-origin: 0 0; pointer-events: none; }
 .under { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
