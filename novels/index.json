@@ -70,86 +70,20 @@
   {
     "slug": "resonance",
     "title": "이르: 공명",
-    "description": "로엔 서쪽 끝 마을 아넬. 아빠 마엘에게 검을 배운 혼혈 리온은 마을에서 아빠 다음가는 검이다. 스물을 앞두고 주변의 흐름이 몸으로 느껴지기 시작한 해의 겨울, 굶주린 마수 무리가 마을을 친 밤에 쓰러진 아빠 곁에서 아빠가 목에 걸고 지키던 것이 리온에게 옮겨 든다. 시리즈 《이르》의 첫 이야기, 1장 아넬.",
+    "description": "로엔 서쪽 끝 마을 아넬. 아빠 마엘에게 검을 배운 혼혈 리온은 마을에서 아빠 다음가는 검이다. 주변의 흐름이 몸으로 느껴지기 시작한 해의 겨울, 굶주린 마수 무리가 마을을 친 밤에 쓰러진 아빠 곁에서 아빠가 목에 걸고 지키던 것이 리온에게 옮겨 든다. 시리즈 《이르》의 첫 이야기, 1장 아넬.",
     "method": "세계관, 작가, 편집자 역할이 세계 기록(Akasha)과 공책 위에서 나눠 쓴 워크플로",
     "episodes": [
       {
         "file": "001.txt",
         "title": "1장, 1화",
-        "length": 4984,
-        "version": "de8ca9eb1c44"
+        "length": 5730,
+        "version": "a38457f4f306"
       },
       {
         "file": "002.txt",
         "title": "1장, 2화",
-        "length": 5095,
-        "version": "15953949c5df"
-      },
-      {
-        "file": "003.txt",
-        "title": "1장, 3화",
-        "length": 5108,
-        "version": "d70137d725e1"
-      },
-      {
-        "file": "004.txt",
-        "title": "1장, 4화",
-        "length": 4908,
-        "version": "0c77c806f941"
-      },
-      {
-        "file": "005.txt",
-        "title": "1장, 5화",
-        "length": 5081,
-        "version": "221e69da6e23"
-      },
-      {
-        "file": "006.txt",
-        "title": "1장, 6화",
-        "length": 5507,
-        "version": "692550597a96"
-      },
-      {
-        "file": "007.txt",
-        "title": "1장, 7화",
-        "length": 5367,
-        "version": "fdd207a5f662"
-      },
-      {
-        "file": "008.txt",
-        "title": "1장, 8화",
-        "length": 5628,
-        "version": "dff63a9627ce"
-      },
-      {
-        "file": "009.txt",
-        "title": "1장, 9화",
-        "length": 5182,
-        "version": "18a528ddcdad"
-      },
-      {
-        "file": "010.txt",
-        "title": "1장, 10화",
-        "length": 5351,
-        "version": "c77aa4851381"
-      },
-      {
-        "file": "011.txt",
-        "title": "1장, 11화",
-        "length": 5274,
-        "version": "887ca03db0b6"
-      },
-      {
-        "file": "012.txt",
-        "title": "1장, 12화",
-        "length": 6017,
-        "version": "d26b8278140b"
-      },
-      {
-        "file": "013.txt",
-        "title": "1장, 13화",
-        "length": 5935,
-        "version": "bd88641b048e"
+        "length": 5647,
+        "version": "799416914ed4"
       }
     ]
   }
