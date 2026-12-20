@@ -11,8 +11,10 @@ export class Settings {
     this.listeners = [];
   }
 
+  // Returns a function that stops listening.
   listen(listener) {
     this.listeners.push(listener);
+    return () => { this.listeners = this.listeners.filter((other) => other !== listener); };
   }
 
   change(patch) {

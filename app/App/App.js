@@ -15,6 +15,8 @@ import { shelf } from "../Screen/Shelf/Shelf.js";
 import { book } from "../Screen/Book/Book.js";
 import { Reader } from "../Screen/Reader/Reader.js";
 import { Storage } from "../Screen/Storage/Storage.js";
+import { ViewSettings } from "../Screen/ViewSettings/ViewSettings.js";
+import { settings } from "../Screen/Settings/Settings.js";
 
 // Owns the app's state and puts the screen for each address on the page.
 class App {
@@ -42,7 +44,7 @@ class App {
       back: () => this.navigation.navigate(this.navigation.parent, "swipe"),
       flight: this.flight,
     });
-    document.body.append(this.reader.node, this.storage.node, this.toast.node);
+    document.body.append(this.reader.node, this.toast.node);
 
     fitScreen(root);
     window.addEventListener("resize", () => fitScreen(root));
@@ -64,12 +66,13 @@ class App {
     this.storage.follow(await this.library.load());
   }
 
-  // `movement` is how the screen arrives: forward, back, swipe, fade, or nothing for in place.
+  // `movement` is how the screen arrives: forward, back, swipe or fade. Without one it replaces the screen in place, and "refresh" keeps the scroll too.
   async render(place, movement) {
     const previewed = this.previewed;
     this.previewed = null;
     this.place = place;
     if (movement === "swipe" && previewed) return this.show(previewed, movement);
+    if (place.slug === "settings") return this.show(this.settingsScreen(), movement);
     let novels;
     try {
       novels = await this.library.load();
@@ -101,6 +104,11 @@ class App {
     return new Screen("book-page", nodes, { title: novel.title, back: { href: "#/", label: "서가" }, action: null, threshold: 200 }, () => flow(canvas, novel.slug));
   }
 
+  settingsScreen() {
+    const view = new ViewSettings(this.settings);
+    return new Screen("settings-page", settings(this.storage, view), { title: "설정", back: { href: "#/", label: "서가" }, action: null, threshold: 44 }, () => view.listen());
+  }
+
   note(back, message) {
     return new Screen("", [element("p", { class: "note" }, message)], { title: "서가", back, action: null, threshold: 0 });
   }
@@ -115,6 +123,7 @@ class App {
     const moving = back || movement === "forward";
     if (movement !== "swipe") this.backSwipe.discard();
     if (!screen.node.isConnected) (back && leaving ? leaving.node : this.reader.node).before(screen.node);
+    if (movement === "refresh" && leaving) screen.scroller.scrollTop = leaving.scroller.scrollTop;
     this.screen = screen;
     document.title = screen.title;
     document.body.classList.remove("reading");
@@ -161,7 +170,7 @@ class App {
     await this.update.check().catch(() => {});
     if (added === null) return "이미 최신이에요";
     this.storage.follow(this.library.novels);
-    if (!this.reader.isOpen && this.place) this.render(this.place);
+    if (!this.reader.isOpen && this.place) this.render(this.place, "refresh");
     return added ? `새 화 ${added}개를 받았어요` : "목록을 새로 받았어요";
   }
 
@@ -175,7 +184,7 @@ class App {
     }
     if (added === null) return;
     this.storage.follow(this.library.novels);
-    if (!this.reader.isOpen && this.place) this.render(this.place);
+    if (!this.reader.isOpen && this.place) this.render(this.place, "refresh");
     if (added) this.toast.show(`새 화 ${added}개가 올라왔어요`);
   }
 
