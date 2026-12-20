@@ -14,6 +14,7 @@ export class Storage {
     this.ring = element("span", { class: "saved-ring", "aria-hidden": "true" });
     this.button = element("a", { class: "round glass saved-button", href: "#/settings", "aria-label": "설정" }, icon("settings"), this.ring);
     this.section = element("section", { class: "storage" });
+    this.summary = element("span", {});
     this.render();
   }
 
@@ -47,20 +48,17 @@ export class Storage {
       element("div", {},
         element("p", { class: "storage-title" }, complete ? `${total}화 모두 저장됨` : `저장하는 중 ${saved}/${total}화`),
         element("p", { class: "meta" }, complete ? `${this.state.bytes ? `${bytes(this.state.bytes)} · ` : ""}인터넷 없이도 읽을 수 있어요` : "업데이트를 누르면 모두 다시 받아요")));
+    this.summary.textContent = complete ? `${total}화 저장됨` : this.missing ? `저장하는 중 ${saved}/${total}화` : "";
     const label = this.busy || (this.missing ? "업데이트" : "업데이트 확인");
     const action = element("button", { type: "button", class: "primary", disabled: Boolean(this.busy), onclick: () => (this.missing ? this.saveAll() : this.runCheck()) },
       this.busy ? element("span", { class: "spinner", "aria-hidden": "true" }) : null,
       element("span", {}, label));
     this.section.replaceChildren(
-      element("h3", { class: "group-title" }, "저장과 업데이트"),
       element("div", { class: "group-body storage-card" },
         status,
         action,
         this.result ? element("p", { class: "storage-result meta", role: "status" }, this.result) : null),
-      group([
-        { label: "마지막 확인", detail: moment(this.update.checked) || "아직 안 함" },
-        { label: "앱 버전", detail: this.update.build || "개발판" },
-      ]));
+      group([{ label: "마지막 확인", detail: moment(this.update.checked) || "아직 안 함" }]));
   }
 
   async runCheck() {

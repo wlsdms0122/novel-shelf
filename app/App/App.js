@@ -2,7 +2,7 @@ import { Library } from "../Data/Library/Library.js";
 import { Reading } from "../Data/Reading/Reading.js";
 import { Settings } from "../Data/Settings/Settings.js";
 import { Update } from "../Data/Update/Update.js";
-import { Navigation } from "../Navigation/Navigation.js";
+import { Navigation, placeOf } from "../Navigation/Navigation.js";
 import { Transition } from "../Navigation/Transition.js";
 import { BackSwipe } from "../Navigation/BackSwipe.js";
 import { CoverFlight } from "../Navigation/CoverFlight.js";
@@ -72,7 +72,7 @@ class App {
     this.previewed = null;
     this.place = place;
     if (movement === "swipe" && previewed) return this.show(previewed, movement);
-    if (place.slug === "settings") return this.show(this.settingsScreen(), movement);
+    if (place.slug === "settings") return this.show(this.settingsScreen(place.child), movement);
     let novels;
     try {
       novels = await this.library.load();
@@ -80,18 +80,22 @@ class App {
       return this.show(this.note(null, "목록을 불러오지 못했어요. 인터넷에 연결된 상태에서 다시 열어 주세요."), movement);
     }
     const novel = novels.find((candidate) => candidate.slug === place.slug);
-    if (!novel) return this.show(this.shelfScreen(novels), movement);
-    if (place.number >= 1 && place.number <= novel.episodes.length) return this.showEpisode(novel, place.number, place.from, movement);
-    this.show(this.bookScreen(novel), movement);
+    if (novel && place.number >= 1 && place.number <= novel.episodes.length) return this.showEpisode(novel, place.number, place.from, movement);
+    this.show(this.screenAt(place, novels), movement);
+  }
+
+  // The screen at `place` when it is not an episode.
+  screenAt(place, novels) {
+    if (place.slug === "settings") return this.settingsScreen(place.child);
+    const novel = novels.find((candidate) => candidate.slug === place.slug);
+    return novel ? this.bookScreen(novel) : this.shelfScreen(novels);
   }
 
   // The screen at `hash` as it would open, shown underneath the one a swipe carries away. Going back by the swipe takes it as the next screen.
   preview(hash) {
     const novels = this.library.novels;
-    const slug = (hash || "").replace(/^#\/?/, "");
-    const novel = novels?.find((candidate) => candidate.slug === slug);
-    if (!novels || (slug && !novel)) return null;
-    this.previewed = novel ? this.bookScreen(novel) : this.shelfScreen(novels);
+    if (!novels) return null;
+    this.previewed = this.screenAt(placeOf(hash), novels);
     return this.previewed.node;
   }
 
@@ -104,9 +108,11 @@ class App {
     return new Screen("book-page", nodes, { title: novel.title, back: { href: "#/", label: "서가" }, action: null, threshold: 200 }, () => flow(canvas, novel.slug));
   }
 
-  settingsScreen() {
+  // The settings menu, or the page of it `name` names.
+  settingsScreen(name) {
     const view = new ViewSettings(this.settings);
-    return new Screen("settings-page", settings(this.storage, view), { title: "설정", back: { href: "#/", label: "서가" }, action: null, threshold: 44 }, () => view.listen());
+    const { title, back, nodes } = settings(name, { storage: this.storage, view, version: this.update.build });
+    return new Screen("settings-page", nodes, { title, back, action: null, threshold: 44 }, () => view.listen());
   }
 
   note(back, message) {

@@ -27,6 +27,20 @@ export class Segmented {
   }
 }
 
+// One choice out of a list, the chosen row checked. Options are { value, label }.
+export class Choices {
+  constructor({ options, label, onChange }) {
+    this.buttons = options.map((option) => element("button", {
+      type: "button", class: "row choice", "data-value": option.value, onclick: () => onChange(option.value),
+    }, element("span", { class: "row-label" }, option.label), icon("check")));
+    this.node = element("div", { class: "group-body", role: "group", "aria-label": label }, ...this.buttons);
+  }
+
+  set(value) {
+    for (const button of this.buttons) button.setAttribute("aria-pressed", String(button.dataset.value === value));
+  }
+}
+
 // Choices shown as previews with a label under each. Options are { value, label, preview }.
 export class Tiles {
   constructor({ options, label, onChange, className = "" }) {

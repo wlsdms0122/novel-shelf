@@ -34,10 +34,14 @@ export class Navigation {
   route() {
     const movement = this.pendingMotion;
     this.pendingMotion = null;
-    const [slug = "", number = "", from = ""] = location.hash.replace(/^#\/?/, "").split("/");
-    const place = { slug, number: Number(number) || 0, from };
-    return this.render(place, movement);
+    return this.render(placeOf(location.hash), movement);
   }
+}
+
+// The place an address names. `child` is the part after the slug: an episode's number, or the page of the settings.
+export function placeOf(hash) {
+  const [slug = "", child = "", from = ""] = hash.replace(/^#\/?/, "").split("/");
+  return { slug, child, number: Number(child) || 0, from };
 }
 
 function parent(hash) {

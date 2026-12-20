@@ -114,5 +114,8 @@
 .row.link .icon { width: 16px; height: 16px; color: var(--muted); }
 .row.link:active { background: var(--paper-3); }
 .row .segmented { flex: none; width: 50%; }
+.row.choice .icon { width: 18px; height: 18px; color: var(--accent); stroke-width: 2.4; opacity: 0; }
+.row.choice[aria-pressed="true"] .icon { opacity: 1; }
+.row.choice:active { background: var(--paper-3); }
 
 @media (prefers-reduced-motion: reduce) { .segmented .thumb, .switch, .switch::after { transition: none; } }
