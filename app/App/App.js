@@ -34,7 +34,7 @@ class App {
 
     this.toast = new Toast();
     this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
-    this.storage = new Storage({ update: this.update, check: () => this.check() });
+    this.storage = new Storage({ update: this.update, check: () => this.check(), notify: (text) => this.toast.show(text) });
     this.transition = new Transition();
     this.flight = new CoverFlight();
     this.backSwipe = new BackSwipe({

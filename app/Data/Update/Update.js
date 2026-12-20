@@ -23,14 +23,13 @@ export class Update {
     await navigator.serviceWorker.ready;
   }
 
-  // How many episodes of the list are saved, and the bytes the site keeps.
+  // How many episodes of the list are saved.
   async saved(novels) {
     const files = novels.flatMap((novel) => novel.episodes.map((episode) => episodeURL(novel, episode)));
-    if (!this.supported) return { saved: 0, total: files.length, bytes: 0 };
+    if (!this.supported) return { saved: 0, total: files.length };
     const cache = await caches.open(cacheName);
     const saved = (await Promise.all(files.map((file) => cache.match(file)))).filter(Boolean).length;
-    const bytes = saved === files.length && navigator.storage?.estimate ? (await navigator.storage.estimate()).usage || 0 : 0;
-    return { saved, total: files.length, bytes };
+    return { saved, total: files.length };
   }
 
   // Asks the server for a newer service worker. A newer one installs in the background and `watch` reports it.

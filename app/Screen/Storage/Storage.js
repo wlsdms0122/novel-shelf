@@ -1,20 +1,19 @@
 import { element } from "../../UI/Element/Element.js";
 import { icon } from "../../UI/Icon/Icon.js";
-import { group } from "../../UI/Control/Control.js";
-import { bytes, moment } from "../../UI/Format/Format.js";
+import { moment } from "../../UI/Format/Format.js";
 
-// What this device keeps for reading offline, and updates. Its one action checks for updates, or downloads everything again while some episode is missing.
+// What this device keeps for reading offline, and the update row of the settings. The row updates when some episode is missing, and checks for updates otherwise.
 export class Storage {
-  constructor({ update, check }) {
+  // `check` resolves to a sentence about what it found; `notify` shows a sentence.
+  constructor({ update, check, notify }) {
     this.update = update;
     this.check = check;
-    this.state = { saved: 0, total: 0, bytes: 0 };
-    this.result = "";
+    this.notify = notify;
+    this.state = { saved: 0, total: 0 };
     this.busy = "";
     this.ring = element("span", { class: "saved-ring", "aria-hidden": "true" });
     this.button = element("a", { class: "round glass saved-button", href: "#/settings", "aria-label": "설정" }, icon("settings"), this.ring);
-    this.section = element("section", { class: "storage" });
-    this.summary = element("span", {});
+    this.row = element("button", { type: "button", class: "row link update-row", onclick: () => this.act() });
     this.render();
   }
 
@@ -41,42 +40,34 @@ export class Storage {
   }
 
   render() {
-    const { saved, total } = this.state;
-    const complete = total > 0 && !this.missing;
-    const status = element("div", { class: "storage-status" },
-      element("span", { class: `storage-ring${complete ? " complete" : ""}`, style: `--fill: ${total ? saved / total : 0}` }, complete ? icon("check") : null),
-      element("div", {},
-        element("p", { class: "storage-title" }, complete ? `${total}화 모두 저장됨` : `저장하는 중 ${saved}/${total}화`),
-        element("p", { class: "meta" }, complete ? `${this.state.bytes ? `${bytes(this.state.bytes)} · ` : ""}인터넷 없이도 읽을 수 있어요` : "업데이트를 누르면 모두 다시 받아요")));
-    this.summary.textContent = complete ? `${total}화 저장됨` : this.missing ? `저장하는 중 ${saved}/${total}화` : "";
-    const label = this.busy || (this.missing ? "업데이트" : "업데이트 확인");
-    const action = element("button", { type: "button", class: "primary", disabled: Boolean(this.busy), onclick: () => (this.missing ? this.saveAll() : this.runCheck()) },
-      this.busy ? element("span", { class: "spinner", "aria-hidden": "true" }) : null,
-      element("span", {}, label));
-    this.section.replaceChildren(
-      element("div", { class: "group-body storage-card" },
-        status,
-        action,
-        this.result ? element("p", { class: "storage-result meta", role: "status" }, this.result) : null),
-      group([{ label: "마지막 확인", detail: moment(this.update.checked) || "아직 안 함" }]));
+    this.row.disabled = Boolean(this.busy);
+    this.row.replaceChildren(
+      element("span", { class: "row-label" }, "업데이트", this.missing ? element("span", { class: "badge" }, "NEW") : null),
+      element("span", { class: "row-detail" }, this.busy || moment(this.update.checked) || "확인 안 함"),
+      this.busy ? element("span", { class: "spinner", "aria-hidden": "true" }) : null);
+  }
+
+  act() {
+    if (this.busy) return;
+    if (this.missing) this.saveAll();
+    else this.runCheck();
   }
 
   async runCheck() {
     this.busy = "확인하는 중";
-    this.result = "";
     this.render();
-    this.result = await this.check();
+    const result = await this.check();
     this.busy = "";
     this.render();
+    this.notify(result);
   }
 
   async saveAll() {
     this.busy = "받는 중";
-    this.result = "";
     this.render();
     if (await this.update.saveAll()) return location.reload();
     this.busy = "";
-    this.result = "인터넷에 연결되지 않아 받지 못했어요";
     this.render();
+    this.notify("인터넷에 연결되지 않아 받지 못했어요");
   }
 }

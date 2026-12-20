@@ -1,7 +1,7 @@
 import { sizes } from "../../Data/Settings/Settings.js";
 import { element } from "../../UI/Element/Element.js";
 import { icon } from "../../UI/Icon/Icon.js";
-import { Segmented, Choices, Tiles, Stepper, Slider, Switch } from "../../UI/Control/Control.js";
+import { Segmented, Tiles, Stepper, Slider, Switch } from "../../UI/Control/Control.js";
 
 const themes = [
   { value: "auto", label: "자동" },
@@ -27,7 +27,6 @@ export class ViewSettings {
       theme: new Tiles({ label: "배경", onChange: change("theme"), className: "themes", options: themes.map((theme) => ({ ...theme, preview: element("span", { class: `swatch ${theme.value}` }, "가") })) }),
       font: new Tiles({ label: "글꼴", onChange: change("font"), className: "fonts", options: fonts.map((font) => ({ ...font, preview: element("span", { class: `sample ${font.value}` }, "가나다") })) }),
       mode: new Segmented({ label: "넘기기", onChange: change("mode"), options: modes }),
-      modeList: new Choices({ label: "넘기기", onChange: change("mode"), options: modes }),
       leading: new Segmented({ label: "줄 간격", onChange: change("leading"), options: [
         { value: "tight", icon: "leading-tight", title: "좁게" }, { value: "normal", icon: "leading-normal", title: "보통" }, { value: "loose", icon: "leading-loose", title: "넓게" },
       ] }),
@@ -39,8 +38,6 @@ export class ViewSettings {
       ] }),
       awake: new Switch({ label: "화면 꺼짐 방지", onChange: (on) => settings.change({ awake: on ? "on" : "off" }) }),
     };
-    // Short words for what is set, for the rows that lead to the controls.
-    this.summaries = { display: element("span", {}), text: element("span", {}), mode: element("span", {}) };
     this.show(settings.values);
   }
 
@@ -55,17 +52,12 @@ export class ViewSettings {
   }
 
   show(values) {
-    const { size, brightness, theme, font, mode, modeList, leading, margin, align, awake } = this.controls;
-    const label = (options, value) => options.find((option) => option.value === value)?.label ?? "";
-    this.summaries.display.textContent = label(themes, values.theme);
-    this.summaries.text.textContent = `${label(fonts, values.font)} · ${values.size}`;
-    this.summaries.mode.textContent = label(modes, values.mode);
+    const { size, brightness, theme, font, mode, leading, margin, align, awake } = this.controls;
     size.set(values.size, sizes);
     brightness.set(values.brightness);
     theme.set(values.theme);
     font.set(values.font);
     mode.set(values.mode);
-    modeList.set(values.mode);
     leading.set(values.leading);
     margin.set(values.margin);
     align.set(values.align);
