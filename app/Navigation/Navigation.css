@@ -9,6 +9,8 @@
 :root[data-motion="fade"]::view-transition-old(root) { animation: fade-out 260ms ease both; }
 :root[data-motion="fade"]::view-transition-new(root) { animation: fade-in 320ms ease 80ms both; }
 ::view-transition-group(cover) { animation-duration: 520ms; animation-timing-function: var(--spring); z-index: 2; }
+/* A transition's snapshot draws a glass without what lies behind it, so the arriving screen's glass appears once the screen is live. */
+:root[data-arriving] .glass { visibility: hidden; animation: none; }
 @keyframes enter-right { from { transform: translateX(100%); box-shadow: -20px 0 40px rgb(0 0 0 / 0.15); } to { box-shadow: -20px 0 40px rgb(0 0 0 / 0); } }
 @keyframes leave-left { to { transform: translateX(-30%); filter: brightness(0.92); } }
 @keyframes leave-right { to { transform: translateX(100%); } }

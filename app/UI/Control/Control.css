@@ -6,7 +6,9 @@
     inset 0 1px 0.5px var(--glass-edge),
     inset 0 -0.5px 0.5px color-mix(in srgb, var(--glass-edge) 45%, transparent),
     inset 0 0 0 0.5px color-mix(in srgb, var(--glass-edge) 35%, transparent);
+  animation: glass-in 200ms ease;
 }
+@keyframes glass-in { from { opacity: 0; } }
 .round {
   display: inline-flex; align-items: center; justify-content: center; position: relative;
   width: var(--control); height: var(--control); padding: 0; border: 0; border-radius: 50%; color: var(--ink);
@@ -115,4 +117,7 @@
 .row.link:active { background: var(--paper-3); }
 .row .segmented { flex: none; width: 50%; }
 
-@media (prefers-reduced-motion: reduce) { .segmented .thumb, .switch, .switch::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .segmented .thumb, .switch, .switch::after { transition: none; }
+  .glass { animation: none; }
+}

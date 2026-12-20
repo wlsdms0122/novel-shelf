@@ -45,9 +45,13 @@ export class Navigation {
     if (!movement || !document.startViewTransition || this.calm.matches) return this.render(place);
     const root = document.documentElement;
     root.dataset.motion = movement;
-    const transition = document.startViewTransition(() => this.render(place));
+    const transition = document.startViewTransition(() => {
+      root.dataset.arriving = "";
+      return this.render(place);
+    });
     transition.finished.finally(() => {
       delete root.dataset.motion;
+      delete root.dataset.arriving;
       document.querySelectorAll(".books .book").forEach((node) => { node.style.viewTransitionName = ""; });
     });
   }
