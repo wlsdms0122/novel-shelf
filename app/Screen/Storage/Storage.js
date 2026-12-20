@@ -41,10 +41,12 @@ export class Storage {
 
   render() {
     this.row.disabled = Boolean(this.busy);
-    this.row.replaceChildren(
+    const parts = [
       element("span", { class: "row-label" }, "업데이트", this.missing ? element("span", { class: "badge" }, "NEW") : null),
       element("span", { class: "row-detail" }, this.busy || moment(this.update.checked) || "확인 안 함"),
-      this.busy ? element("span", { class: "spinner", "aria-hidden": "true" }) : null);
+      this.busy ? element("span", { class: "spinner", "aria-hidden": "true" }) : null,
+    ];
+    this.row.replaceChildren(...parts.filter(Boolean));
   }
 
   act() {
