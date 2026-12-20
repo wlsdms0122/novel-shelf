@@ -11,7 +11,6 @@ export function book(novel, reading) {
   const read = reading.readRatio(novel);
   const canvas = element("canvas", { class: "hero-canvas", "aria-hidden": "true" });
   const front = cover(novel, "large");
-  front.style.viewTransitionName = "cover";
   const nodes = [
     element("section", { class: "hero" }, canvas, front),
     element("section", { class: "book-head" },

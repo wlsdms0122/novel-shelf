@@ -1,25 +1,5 @@
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 440ms; animation-timing-function: var(--spring); }
-:root[data-motion="forward"]::view-transition-old(root) { animation-name: leave-left; }
-:root[data-motion="forward"]::view-transition-new(root) { animation-name: enter-right; }
-:root[data-motion="back"]::view-transition-old(root) { animation-name: leave-right; z-index: 1; }
-:root[data-motion="back"]::view-transition-new(root) { animation-name: enter-left; }
-:root[data-motion="swipe"]::view-transition-old(root) { animation: none; }
-:root[data-motion="swipe"]::view-transition-new(root) { animation: swipe-under 360ms var(--spring) both; }
-::view-transition-old(swiped-page), ::view-transition-old(swiped-bar) { animation: leave-right 360ms var(--spring) both; }
-:root[data-motion="fade"]::view-transition-old(root) { animation: fade-out 260ms ease both; }
-:root[data-motion="fade"]::view-transition-new(root) { animation: fade-in 320ms ease 80ms both; }
-::view-transition-group(cover) { animation-duration: 520ms; animation-timing-function: var(--spring); z-index: 2; }
-/* A transition's snapshot draws a glass without what lies behind it, so the arriving screen's glass appears once the screen is live. */
-:root[data-arriving] .glass { visibility: hidden; animation: none; }
-@keyframes enter-right { from { transform: translateX(100%); box-shadow: -20px 0 40px rgb(0 0 0 / 0.15); } to { box-shadow: -20px 0 40px rgb(0 0 0 / 0); } }
-@keyframes leave-left { to { transform: translateX(-30%); filter: brightness(0.92); } }
-@keyframes leave-right { to { transform: translateX(100%); } }
-@keyframes enter-left { from { transform: translateX(-30%); filter: brightness(0.92); } }
-@keyframes swipe-under { from { transform: translateX(var(--swipe-under)); filter: brightness(var(--swipe-dim)); } }
-@keyframes fade-out { to { opacity: 0; } }
-@keyframes fade-in { from { opacity: 0; transform: scale(0.99); } }
 .swiping { transition: none; will-change: transform; }
-.scroller.swiping, .scroller.returning { background: var(--paper); box-shadow: -16px 0 40px rgb(0 0 0 / 0.18); }
+.screen.swiping:not(.under), .screen.returning:not(.under) { box-shadow: -16px 0 40px rgb(0 0 0 / 0.18); }
 .returning { transition: transform 300ms var(--spring), filter 300ms var(--spring); }
 .flight { position: fixed; z-index: 4; margin: 0; transform-origin: 0 0; pointer-events: none; }
-.under { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.under { pointer-events: none; }

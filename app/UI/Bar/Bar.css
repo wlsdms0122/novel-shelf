@@ -1,5 +1,5 @@
 .bar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 3;
+  position: absolute; top: 0; left: 0; right: 0; z-index: 1;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   height: calc(var(--bar-height) + var(--bar-top));
   padding: var(--bar-top) max(var(--bar-inset), var(--right)) 0 max(var(--bar-inset), var(--left));

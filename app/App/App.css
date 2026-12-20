@@ -31,11 +31,6 @@ img { -webkit-user-drag: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .icon { display: block; width: 22px; height: 22px; flex: none; }
 
-.scroller { position: absolute; inset: 0; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.page {
-  max-width: 44rem; margin: 0 auto;
-  padding: calc(var(--bar-top) + var(--bar-height)) var(--gutter-right) calc(56px + var(--bottom)) var(--gutter-left);
-}
 .meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .note { color: var(--muted); font-size: 14px; text-align: center; margin: 32px 0 0; }
 .section-title { margin: 36px 0 16px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }

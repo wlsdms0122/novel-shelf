@@ -3,11 +3,12 @@ import { Reading } from "../Data/Reading/Reading.js";
 import { Settings } from "../Data/Settings/Settings.js";
 import { Update } from "../Data/Update/Update.js";
 import { Navigation } from "../Navigation/Navigation.js";
+import { Transition } from "../Navigation/Transition.js";
 import { BackSwipe } from "../Navigation/BackSwipe.js";
 import { CoverFlight } from "../Navigation/CoverFlight.js";
 import { element } from "../UI/Element/Element.js";
 import { applyTheme } from "../UI/Theme/Theme.js";
-import { Bar } from "../UI/Bar/Bar.js";
+import { Screen } from "../UI/Screen/Screen.js";
 import { Toast } from "../UI/Toast/Toast.js";
 import { flow, grain } from "../UI/Marble/Marble.js";
 import { shelf } from "../Screen/Shelf/Shelf.js";
@@ -23,26 +24,26 @@ class App {
     this.reading = new Reading(storage);
     this.settings = new Settings(storage);
     this.update = new Update(storage);
-    this.navigation = new Navigation((place) => this.render(place));
+    this.navigation = new Navigation((place, movement) => this.render(place, movement));
     this.place = null;
-    this.stopHero = () => {};
+    this.screen = null;
+    this.previewed = null;
     this.reloadPending = false;
 
-    this.bar = new Bar();
-    this.page = element("main", { class: "page" });
-    this.scroller = element("div", { class: "scroller" }, this.page);
     this.toast = new Toast();
     this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
     this.storage = new Storage({ update: this.update, check: () => this.check() });
-    this.backSwipe = new BackSwipe({ page: this.scroller, bar: this.bar.node }, {
-      enabled: () => !this.reader.isOpen && Boolean(this.navigation.parent),
+    this.transition = new Transition();
+    this.flight = new CoverFlight();
+    this.backSwipe = new BackSwipe({
+      enabled: () => Boolean(this.screen) && !this.reader.isOpen && Boolean(this.navigation.parent),
+      current: () => this.screen.node,
       preview: () => this.preview(this.navigation.parent),
       back: () => this.navigation.navigate(this.navigation.parent, "swipe"),
-      flight: new CoverFlight(),
+      flight: this.flight,
     });
-    document.body.append(this.bar.node, this.scroller, this.reader.node, this.storage.node, this.toast.node);
+    document.body.append(this.reader.node, this.storage.node, this.toast.node);
 
-    this.scroller.addEventListener("scroll", () => this.bar.follow(this.scroller.scrollTop), { passive: true });
     fitScreen(root);
     window.addEventListener("resize", () => fitScreen(root));
     applyTheme(this.settings.values, root);
@@ -63,87 +64,90 @@ class App {
     this.storage.follow(await this.library.load());
   }
 
-  async render(place) {
-    this.backSwipe.reset();
+  // `movement` is how the screen arrives: forward, back, swipe, fade, or nothing for in place.
+  async render(place, movement) {
+    const previewed = this.previewed;
+    this.previewed = null;
     this.place = place;
+    if (movement === "swipe" && previewed) return this.show(previewed, movement);
     let novels;
     try {
       novels = await this.library.load();
     } catch {
-      return this.showNote(null, "목록을 불러오지 못했어요. 인터넷에 연결된 상태에서 다시 열어 주세요.");
+      return this.show(this.note(null, "목록을 불러오지 못했어요. 인터넷에 연결된 상태에서 다시 열어 주세요."), movement);
     }
     const novel = novels.find((candidate) => candidate.slug === place.slug);
-    if (!novel) return this.showShelf(novels);
-    if (place.number >= 1 && place.number <= novel.episodes.length) return this.showEpisode(novel, place.number, place.from);
-    this.showBook(novel);
+    if (!novel) return this.show(this.shelfScreen(novels), movement);
+    if (place.number >= 1 && place.number <= novel.episodes.length) return this.showEpisode(novel, place.number, place.from, movement);
+    this.show(this.bookScreen(novel), movement);
   }
 
-  // The screen at `hash` as it would open, for showing underneath the one leaving.
+  // The screen at `hash` as it would open, shown underneath the one a swipe carries away. Going back by the swipe takes it as the next screen.
   preview(hash) {
     const novels = this.library.novels;
     const slug = (hash || "").replace(/^#\/?/, "");
     const novel = novels?.find((candidate) => candidate.slug === slug);
     if (!novels || (slug && !novel)) return null;
-    const [kind, nodes] = novel ? ["book-page", book(novel, this.reading).nodes] : ["library", shelf(novels, this.reading)];
-    return element("main", { class: `page ${kind}` }, nodes);
+    this.previewed = novel ? this.bookScreen(novel) : this.shelfScreen(novels);
+    return this.previewed.node;
   }
 
-  showShelf(novels) {
-    const leaving = this.page.querySelector(".hero .book")?.dataset.slug;
-    this.leave();
-    this.showPage("library", shelf(novels, this.reading), { title: "서가", back: null, action: this.storage.button, threshold: 44 });
-    const match = leaving && this.page.querySelector(`.books .book[data-slug="${leaving}"]`);
-    if (match) match.style.viewTransitionName = "cover";
+  shelfScreen(novels) {
+    return new Screen("library", shelf(novels, this.reading), { title: "서가", back: null, action: this.storage.button, threshold: 44 });
   }
 
-  showBook(novel) {
-    this.leave();
+  bookScreen(novel) {
     const { nodes, canvas } = book(novel, this.reading);
-    this.showPage("book-page", nodes, { title: novel.title, back: { href: "#/", label: "서가" }, action: null, threshold: 200 });
-    requestAnimationFrame(() => {
-      if (canvas.isConnected) this.stopHero = flow(canvas, novel.slug);
+    return new Screen("book-page", nodes, { title: novel.title, back: { href: "#/", label: "서가" }, action: null, threshold: 200 }, () => flow(canvas, novel.slug));
+  }
+
+  note(back, message) {
+    return new Screen("", [element("p", { class: "note" }, message)], { title: "서가", back, action: null, threshold: 0 });
+  }
+
+  // Puts `screen` in place of the shown screen or episode.
+  show(screen, movement) {
+    if (this.reader.isOpen && this.reloadPending) return this.reloadNow();
+    this.transition.settle();
+    const leavingReader = this.reader.isOpen;
+    const leaving = this.screen;
+    const back = movement === "back" || movement === "swipe";
+    const moving = back || movement === "forward";
+    if (movement !== "swipe") this.backSwipe.discard();
+    if (!screen.node.isConnected) (back && leaving ? leaving.node : this.reader.node).before(screen.node);
+    this.screen = screen;
+    document.title = screen.title;
+    document.body.classList.remove("reading");
+    screen.start();
+    const from = leavingReader ? this.reader.node : leaving?.node;
+    if (moving && from && movement !== "swipe") this.flight.start(from, screen.node);
+    this.transition.slide(moving ? from : null, screen.node, {
+      back,
+      progress: movement === "swipe" ? this.backSwipe.progress : 0,
+      flight: this.flight,
+      done: () => {
+        leaving?.remove();
+        if (leavingReader) this.reader.leave();
+        this.backSwipe.release();
+      },
     });
   }
 
-  async showEpisode(novel, number, from) {
-    this.stopHero();
-    this.stopHero = () => {};
+  async showEpisode(novel, number, from, movement) {
     let text;
     try {
       text = await this.library.episodeText(novel, novel.episodes[number - 1]);
     } catch {
-      this.leave();
-      return this.showNote({ href: `#/${novel.slug}`, label: "목차" }, "이 화를 불러오지 못했어요. 인터넷에 연결된 상태에서 서가를 한 번 열면 모든 화가 이 기기에 저장돼요.");
+      return this.show(this.note({ href: `#/${novel.slug}`, label: "목차" }, "이 화를 불러오지 못했어요. 인터넷에 연결된 상태에서 서가를 한 번 열면 모든 화가 이 기기에 저장돼요."), movement);
     }
-    this.bar.node.hidden = true;
-    this.scroller.hidden = true;
-    document.body.classList.add("reading");
+    this.transition.settle();
+    if (this.reader.isOpen) return this.reader.show(novel, number, text, from, movement === "fade");
+    const leaving = this.screen;
+    this.screen = null;
+    this.backSwipe.discard();
     this.reader.show(novel, number, text, from);
-  }
-
-  showNote(back, message) {
-    this.showPage("", [element("p", { class: "note" }, message)], { title: "서가", back, action: null, threshold: 0 });
-  }
-
-  showPage(kind, nodes, bar) {
-    this.bar.set(bar);
-    document.title = bar.title;
-    this.page.className = `page ${kind}`;
-    this.page.replaceChildren(...nodes.filter(Boolean));
-    this.scroller.scrollTop = 0;
-    this.bar.follow(0);
-  }
-
-  // Leaves the reader and the book page's moving hero.
-  leave() {
-    this.stopHero();
-    this.stopHero = () => {};
-    if (!this.reader.isOpen) return;
-    if (this.reloadPending) this.reloadNow();
-    this.reader.leave();
-    document.body.classList.remove("reading");
-    this.bar.node.hidden = false;
-    this.scroller.hidden = false;
+    document.body.classList.add("reading");
+    this.transition.slide(movement === "forward" ? leaving?.node : null, this.reader.node, { done: () => leaving?.remove() });
   }
 
   // Checks the list and the app version. Resolves to a sentence for the reader.

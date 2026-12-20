@@ -81,8 +81,12 @@ export class Reader {
     return this.settings.values.mode !== "scroll";
   }
 
-  // `from` is "end" when coming back from the next episode, which opens this one at its last page.
-  show(novel, number, text, from) {
+  // `from` is "end" when coming back from the next episode, which opens this one at its last page. `fade` crosses the text over from the episode shown.
+  async show(novel, number, text, from, fade = false) {
+    const fading = fade && this.isOpen && !this.calm.matches;
+    const request = this.request = {};
+    if (fading) await this.fadeText(0, 160);
+    if (this.request !== request) return;
     const episode = novel.episodes[number - 1];
     this.motion.settle();
     this.curl.clear();
@@ -107,6 +111,13 @@ export class Reader {
     this.current.startTop = this.viewport.scrollTop;
     if (!wasReading) this.showChrome();
     this.holdWake();
+    if (fading) await this.fadeText(1, 240);
+  }
+
+  fadeText(opacity, duration) {
+    this.fading?.cancel();
+    this.fading = this.viewport.animate({ opacity: [1 - opacity, opacity] }, { duration, easing: "ease", fill: "forwards" });
+    return this.fading.finished.catch(() => {});
   }
 
   leave() {
@@ -114,6 +125,8 @@ export class Reader {
     this.motion.settle();
     this.curl.clear();
     this.current = null;
+    this.request = null;
+    this.fading?.cancel();
     this.node.hidden = true;
     this.sheet.close();
     this.releaseWake();

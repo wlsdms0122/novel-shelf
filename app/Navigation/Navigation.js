@@ -4,7 +4,6 @@ export class Navigation {
   constructor(render) {
     this.render = render;
     this.pendingMotion = null;
-    this.calm = matchMedia("(prefers-reduced-motion: reduce)");
     document.addEventListener("click", (event) => this.follow(event));
     window.addEventListener("hashchange", () => this.route());
   }
@@ -29,31 +28,15 @@ export class Navigation {
     const link = event.target.closest("a[href^='#']");
     if (!link) return;
     event.preventDefault();
-    const cover = link.querySelector(".book");
-    if (cover) {
-      document.querySelectorAll(".book").forEach((node) => { node.style.viewTransitionName = ""; });
-      cover.style.viewTransitionName = "cover";
-    }
     this.navigate(link.getAttribute("href"), link.dataset.nav || "forward");
   }
 
-  async route() {
+  route() {
     const movement = this.pendingMotion;
     this.pendingMotion = null;
     const [slug = "", number = "", from = ""] = location.hash.replace(/^#\/?/, "").split("/");
     const place = { slug, number: Number(number) || 0, from };
-    if (!movement || !document.startViewTransition || this.calm.matches) return this.render(place);
-    const root = document.documentElement;
-    root.dataset.motion = movement;
-    const transition = document.startViewTransition(() => {
-      root.dataset.arriving = "";
-      return this.render(place);
-    });
-    transition.finished.finally(() => {
-      delete root.dataset.motion;
-      delete root.dataset.arriving;
-      document.querySelectorAll(".books .book").forEach((node) => { node.style.viewTransitionName = ""; });
-    });
+    return this.render(place, movement);
   }
 }
 
