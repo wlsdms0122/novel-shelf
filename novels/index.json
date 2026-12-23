@@ -76,20 +76,20 @@
       {
         "file": "001.txt",
         "title": "1장, 1화",
-        "length": 8904,
-        "version": "9a7bbadf1267"
+        "length": 8886,
+        "version": "a8f869077fe0"
       },
       {
         "file": "002.txt",
         "title": "1장, 2화",
-        "length": 11866,
-        "version": "c8a1c8626ae6"
+        "length": 11863,
+        "version": "a3007372d040"
       },
       {
         "file": "003.txt",
         "title": "1장, 3화",
-        "length": 13014,
-        "version": "436263167b88"
+        "length": 13007,
+        "version": "c92273737517"
       }
     ]
   }
