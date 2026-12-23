@@ -94,14 +94,26 @@
       {
         "file": "004.txt",
         "title": "1장, 4화",
-        "length": 19783,
-        "version": "de5e8e605a4c"
+        "length": 19942,
+        "version": "91e380a16a30"
       },
       {
         "file": "005.txt",
         "title": "1장, 5화",
         "length": 9599,
         "version": "799f21831de5"
+      },
+      {
+        "file": "006.txt",
+        "title": "1장, 6화",
+        "length": 16909,
+        "version": "d43642e063ad"
+      },
+      {
+        "file": "007.txt",
+        "title": "1장, 7화",
+        "length": 13302,
+        "version": "cfd82d2eba5a"
       }
     ]
   }
