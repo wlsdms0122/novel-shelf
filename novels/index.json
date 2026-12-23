@@ -112,8 +112,20 @@
       {
         "file": "007.txt",
         "title": "1장, 7화",
-        "length": 13302,
-        "version": "cfd82d2eba5a"
+        "length": 13412,
+        "version": "cc3bed1a1d5e"
+      },
+      {
+        "file": "008.txt",
+        "title": "1장, 8화",
+        "length": 17855,
+        "version": "96bbec230387"
+      },
+      {
+        "file": "009.txt",
+        "title": "1장, 9화",
+        "length": 14508,
+        "version": "fcbc47355c85"
       }
     ]
   }
