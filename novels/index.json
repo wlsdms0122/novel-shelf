@@ -118,8 +118,8 @@
       {
         "file": "008.txt",
         "title": "1장, 8화",
-        "length": 13868,
-        "version": "55a8381fc187"
+        "length": 13896,
+        "version": "e4424ce24c4c"
       },
       {
         "file": "009.txt",
@@ -172,14 +172,14 @@
       {
         "file": "017.txt",
         "title": "2장, 4화",
-        "length": 14049,
-        "version": "826f47f48272"
+        "length": 14048,
+        "version": "485dfb4f4434"
       },
       {
         "file": "018.txt",
         "title": "2장, 5화",
-        "length": 11015,
-        "version": "87927de961f8"
+        "length": 11014,
+        "version": "6b71068a9362"
       },
       {
         "file": "019.txt",
@@ -214,8 +214,32 @@
       {
         "file": "024.txt",
         "title": "2장, 11화",
-        "length": 13603,
-        "version": "bf26527cefe4"
+        "length": 13602,
+        "version": "cd3d65b424a3"
+      },
+      {
+        "file": "025.txt",
+        "title": "2장, 12화",
+        "length": 14444,
+        "version": "2923a05214d8"
+      },
+      {
+        "file": "026.txt",
+        "title": "2장, 13화",
+        "length": 12858,
+        "version": "fab71ad18e33"
+      },
+      {
+        "file": "027.txt",
+        "title": "2장, 14화",
+        "length": 14421,
+        "version": "c458ccb91aeb"
+      },
+      {
+        "file": "028.txt",
+        "title": "2장, 15화",
+        "length": 14532,
+        "version": "33bc1e292d16"
       }
     ]
   }
