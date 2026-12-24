@@ -298,8 +298,8 @@
       {
         "file": "038.txt",
         "title": "3장, 8화",
-        "length": 8692,
-        "version": "cdb9363c710c"
+        "length": 8693,
+        "version": "0bc1e6db7ef1"
       },
       {
         "file": "039.txt",
@@ -322,8 +322,20 @@
       {
         "file": "042.txt",
         "title": "3장, 12화",
-        "length": 9289,
-        "version": "db24ceeeca44"
+        "length": 9290,
+        "version": "5dcc6fed24a9"
+      },
+      {
+        "file": "043.txt",
+        "title": "3장, 13화",
+        "length": 10252,
+        "version": "58d89648ceb4"
+      },
+      {
+        "file": "044.txt",
+        "title": "3장, 14화",
+        "length": 10800,
+        "version": "583419590408"
       }
     ]
   }
