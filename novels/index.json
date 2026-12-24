@@ -1,671 +1,235 @@
 [
   {
-    "slug": "irna-world-guide",
-    "title": "이르나 세계 안내서",
-    "description": "《이르: 공명》의 세계 이르나를 한 줄기로 읽히게 옮긴 안내서. 세렌이 떨어진 옛날부터 마나의 이치, 열두 조각, 종족, 땅과 바다, 역사, 마수 진영, 감시자와 공명의 길, 그리고 1011년 여름부터 1012년 4월까지 아넬의 한 해. 2026년 12월 18일의 세계 기록 기준이고, 기록끼리 어긋나거나 비어 있는 곳은 마지막 장에 모았다.",
-    "method": "세계 기록(Akasha)을 언어 모델이 읽고 옮겨 쓴 안내서",
+    "slug": "resonance-1",
+    "title": "이르: 공명 1장",
+    "description": "큰 숲 앞의 작은 마을 아넬. 리온은 엘프 아버지에게 창을 배우고 검을 든 하프엘프다. 숲 깊은 곳의 큰 것은 한 번도 나온 적이 없었는데, 어느 초봄 그것이 멧돼지 한 마리를 따라 마을 앞까지 걸어온다. 시리즈 《이르》의 첫 이야기.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
     "episodes": [
       {
         "file": "001.txt",
-        "title": "1. 세렌과 이르나",
-        "length": 4860,
-        "version": "483b9028b75a"
+        "title": "1화",
+        "length": 8563,
+        "version": "8cc864f94bbb"
       },
       {
         "file": "002.txt",
-        "title": "2. 마나와 파장의 이치",
-        "length": 10059,
-        "version": "59bde93358e6"
+        "title": "2화",
+        "length": 11628,
+        "version": "c3399d37208c"
       },
       {
         "file": "003.txt",
-        "title": "3. 열두 조각과 공명",
-        "length": 8008,
-        "version": "acd0aa1b21e9"
+        "title": "3화",
+        "length": 12634,
+        "version": "3c35e72693ad"
       },
       {
         "file": "004.txt",
-        "title": "4. 종족",
-        "length": 15975,
-        "version": "419472f4cf02"
+        "title": "4화",
+        "length": 10951,
+        "version": "24bff22faef3"
       },
       {
         "file": "005.txt",
-        "title": "5. 땅과 바다",
-        "length": 47000,
-        "version": "1cafda6d6cc2"
+        "title": "5화",
+        "length": 10825,
+        "version": "46086f9b25ae"
       },
       {
         "file": "006.txt",
-        "title": "6. 역사",
-        "length": 11401,
-        "version": "fa6f4c4d872d"
+        "title": "6화",
+        "length": 9344,
+        "version": "e99db7467b07"
       },
       {
         "file": "007.txt",
-        "title": "7. 마수 진영",
-        "length": 12649,
-        "version": "3f680140e8f8"
+        "title": "7화",
+        "length": 16707,
+        "version": "82b42315a26e"
       },
       {
         "file": "008.txt",
-        "title": "8. 감시자와 공명의 길",
-        "length": 12060,
-        "version": "e0d3f7cf437e"
+        "title": "8화",
+        "length": 13697,
+        "version": "6fcbdba4e38d"
       },
       {
         "file": "009.txt",
-        "title": "9. 지금의 아넬과 사람들",
-        "length": 43107,
-        "version": "a76f1ee1e967"
+        "title": "9화",
+        "length": 17127,
+        "version": "3943355a5a21"
       },
       {
         "file": "010.txt",
-        "title": "10. 기록끼리 어긋난 곳과 비어 있는 곳",
-        "length": 5170,
-        "version": "dda88f1d29f0"
+        "title": "10화",
+        "length": 14138,
+        "version": "6db120a0cd92"
+      },
+      {
+        "file": "011.txt",
+        "title": "11화",
+        "length": 10744,
+        "version": "7230d71420bb"
+      },
+      {
+        "file": "012.txt",
+        "title": "12화",
+        "length": 12882,
+        "version": "6cf1f2febd60"
+      },
+      {
+        "file": "013.txt",
+        "title": "13화",
+        "length": 15587,
+        "version": "3a113a385570"
+      },
+      {
+        "file": "014.txt",
+        "title": "14화",
+        "length": 9363,
+        "version": "1b101ed44173"
+      },
+      {
+        "file": "015.txt",
+        "title": "15화",
+        "length": 11122,
+        "version": "bcad0bc1f92b"
       }
     ]
   },
   {
-    "slug": "resonance",
-    "title": "이르: 공명",
-    "description": "큰 숲 앞의 작은 마을 아넬. 목수 리온은 엘프 아버지 마엘에게 창을 배워 검을 든 하프엘프다. 아침마다 혼자 단련하고, 아버지와 가구를 만들고, 어쩌다 마수가 내려오면 막는다. 숲 깊은 곳의 큰 것은 한 번도 나온 적이 없었다. 어느 초봄, 그것이 멧돼지 한 마리를 따라 마을 앞까지 걸어온다. 시리즈 《이르》의 첫 이야기, 1장 아넬.",
-    "method": "문체 지침과 화마다의 지시서를 두고, 새 작가 둘이 따로 쓴 초고를 처음 읽는 독자가 견준 뒤 합쳐 고친 방식",
+    "slug": "resonance-2",
+    "title": "이르: 공명 2장",
+    "description": "리온과 하르사는 숲으로 들어간다. 가는 집마다 비어 있고, 밤이면 숲에서 아는 목소리가 부른다. 나무 위에 숨어 사는 사람들은 아무도 대답하지 말라고 한다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
     "episodes": [
       {
         "file": "001.txt",
-        "title": "1장, 1화",
-        "length": 8567,
-        "version": "9b8298ce7c2b"
+        "title": "1화",
+        "length": 9250,
+        "version": "7389264e0f74"
       },
       {
         "file": "002.txt",
-        "title": "1장, 2화",
-        "length": 11632,
-        "version": "fcf82deab39d"
+        "title": "2화",
+        "length": 11852,
+        "version": "47af7ee023e7"
       },
       {
         "file": "003.txt",
-        "title": "1장, 3화",
-        "length": 12638,
-        "version": "710b894a20e9"
+        "title": "3화",
+        "length": 10031,
+        "version": "7fae400a97d1"
       },
       {
         "file": "004.txt",
-        "title": "1장, 4화",
-        "length": 10955,
-        "version": "b32da59a8b75"
+        "title": "4화",
+        "length": 9181,
+        "version": "2dead2dbb5e4"
       },
       {
         "file": "005.txt",
-        "title": "1장, 5화",
-        "length": 10829,
-        "version": "5057c10b2368"
+        "title": "5화",
+        "length": 10919,
+        "version": "a292c0e397cc"
       },
       {
         "file": "006.txt",
-        "title": "1장, 6화",
-        "length": 9348,
-        "version": "4c428032c867"
+        "title": "6화",
+        "length": 14401,
+        "version": "3f743dab3b41"
       },
       {
         "file": "007.txt",
-        "title": "1장, 7화",
-        "length": 16711,
-        "version": "df73cd6053fd"
+        "title": "7화",
+        "length": 8460,
+        "version": "c8258ea04e0a"
       },
       {
         "file": "008.txt",
-        "title": "1장, 8화",
-        "length": 13701,
-        "version": "0749e81aea6a"
+        "title": "8화",
+        "length": 9831,
+        "version": "dfbb116a220d"
       },
       {
         "file": "009.txt",
-        "title": "1장, 9화",
-        "length": 17131,
-        "version": "6ea28fdd06c0"
+        "title": "9화",
+        "length": 8977,
+        "version": "424bbb1bf066"
       },
       {
         "file": "010.txt",
-        "title": "1장, 10화",
-        "length": 14142,
-        "version": "1363fa7a5a2a"
+        "title": "10화",
+        "length": 7769,
+        "version": "3727533c791e"
       },
       {
         "file": "011.txt",
-        "title": "1장, 11화",
-        "length": 10748,
-        "version": "0350aa4a080a"
+        "title": "11화",
+        "length": 6674,
+        "version": "4d071de2a5b7"
       },
       {
         "file": "012.txt",
-        "title": "1장, 12화",
-        "length": 12886,
-        "version": "f45efdf69534"
+        "title": "12화",
+        "length": 10453,
+        "version": "8959bd698500"
       },
       {
         "file": "013.txt",
-        "title": "1장, 13화",
-        "length": 15591,
-        "version": "6c612ec21af9"
+        "title": "13화",
+        "length": 11180,
+        "version": "9ff0dfbcc49b"
       },
       {
         "file": "014.txt",
-        "title": "1장, 14화",
-        "length": 9367,
-        "version": "5891d4276e1b"
+        "title": "14화",
+        "length": 10644,
+        "version": "f6c41380d3e5"
       },
       {
         "file": "015.txt",
-        "title": "1장, 15화",
-        "length": 11126,
-        "version": "72c9d563091d"
-      },
-      {
-        "file": "016.txt",
-        "title": "2장, 1화",
-        "length": 9254,
-        "version": "4d832992d5a2"
-      },
-      {
-        "file": "017.txt",
-        "title": "2장, 2화",
-        "length": 11856,
-        "version": "1870494fff38"
-      },
-      {
-        "file": "018.txt",
-        "title": "2장, 3화",
-        "length": 10035,
-        "version": "0edd7211361e"
-      },
-      {
-        "file": "019.txt",
-        "title": "2장, 4화",
-        "length": 9185,
-        "version": "32dacb68ebf8"
-      },
-      {
-        "file": "020.txt",
-        "title": "2장, 5화",
-        "length": 10923,
-        "version": "2b582cbd2f4c"
-      },
-      {
-        "file": "021.txt",
-        "title": "2장, 6화",
-        "length": 14405,
-        "version": "c70bbac96f31"
-      },
-      {
-        "file": "022.txt",
-        "title": "2장, 7화",
-        "length": 8464,
-        "version": "a34f172db1f1"
-      },
-      {
-        "file": "023.txt",
-        "title": "2장, 8화",
-        "length": 9835,
-        "version": "025132fb83ec"
-      },
-      {
-        "file": "024.txt",
-        "title": "2장, 9화",
-        "length": 8981,
-        "version": "6f1e85ed4482"
-      },
-      {
-        "file": "025.txt",
-        "title": "2장, 10화",
-        "length": 7773,
-        "version": "25642e84d015"
-      },
-      {
-        "file": "026.txt",
-        "title": "2장, 11화",
-        "length": 6678,
-        "version": "eabdb8585078"
-      },
-      {
-        "file": "027.txt",
-        "title": "2장, 12화",
-        "length": 10457,
-        "version": "2a129add6b7c"
-      },
-      {
-        "file": "028.txt",
-        "title": "2장, 13화",
-        "length": 11184,
-        "version": "8b9d5bf3d72b"
-      },
-      {
-        "file": "029.txt",
-        "title": "2장, 14화",
-        "length": 10648,
-        "version": "a2ac656c9c62"
-      },
-      {
-        "file": "030.txt",
-        "title": "2장, 15화",
-        "length": 14145,
-        "version": "3aee194488ce"
-      },
-      {
-        "file": "031.txt",
-        "title": "3장, 1화",
-        "length": 7958,
-        "version": "03317c1daa28"
-      },
-      {
-        "file": "032.txt",
-        "title": "3장, 2화",
-        "length": 7629,
-        "version": "1b689257ca3e"
-      },
-      {
-        "file": "033.txt",
-        "title": "3장, 3화",
-        "length": 8712,
-        "version": "ed7804a2a1bc"
-      },
-      {
-        "file": "034.txt",
-        "title": "3장, 4화",
-        "length": 7234,
-        "version": "17b4098578bd"
-      },
-      {
-        "file": "035.txt",
-        "title": "3장, 5화",
-        "length": 10951,
-        "version": "a4d2aa2a92d3"
-      },
-      {
-        "file": "036.txt",
-        "title": "3장, 6화",
-        "length": 10496,
-        "version": "e6105b93272c"
-      },
-      {
-        "file": "037.txt",
-        "title": "3장, 7화",
-        "length": 8068,
-        "version": "768dc5eab9d8"
-      },
-      {
-        "file": "038.txt",
-        "title": "3장, 8화",
-        "length": 8476,
-        "version": "2b6ce0a7fdf8"
-      },
-      {
-        "file": "039.txt",
-        "title": "3장, 9화",
-        "length": 8680,
-        "version": "26d7a56836f8"
-      },
-      {
-        "file": "040.txt",
-        "title": "3장, 10화",
-        "length": 9388,
-        "version": "502f89b1ca90"
-      },
-      {
-        "file": "041.txt",
-        "title": "3장, 11화",
-        "length": 7178,
-        "version": "5e94d09b6f27"
-      },
-      {
-        "file": "042.txt",
-        "title": "3장, 12화",
-        "length": 9122,
-        "version": "5fe1fd1a666c"
-      },
-      {
-        "file": "043.txt",
-        "title": "3장, 13화",
-        "length": 10095,
-        "version": "8405688c010b"
-      },
-      {
-        "file": "044.txt",
-        "title": "3장, 14화",
-        "length": 10427,
-        "version": "eed1bd9255b5"
-      },
-      {
-        "file": "045.txt",
-        "title": "3장, 15화",
-        "length": 6232,
-        "version": "2cb937a6fa7b"
-      },
-      {
-        "file": "046.txt",
-        "title": "3장, 16화",
-        "length": 7745,
-        "version": "ae2b5d83eee8"
-      },
-      {
-        "file": "047.txt",
-        "title": "3장, 17화",
-        "length": 9845,
-        "version": "d706a43dab50"
-      },
-      {
-        "file": "048.txt",
-        "title": "3장, 18화",
-        "length": 9200,
-        "version": "ccb639350840"
-      },
-      {
-        "file": "049.txt",
-        "title": "3장, 19화",
-        "length": 6376,
-        "version": "b6c5e36413fa"
-      },
-      {
-        "file": "050.txt",
-        "title": "3장, 20화",
-        "length": 9210,
-        "version": "4f018621dded"
-      },
-      {
-        "file": "051.txt",
-        "title": "4장, 1화",
-        "length": 10796,
-        "version": "2dae840d16a4"
-      },
-      {
-        "file": "052.txt",
-        "title": "4장, 2화",
-        "length": 11015,
-        "version": "9770bc9b0d02"
-      },
-      {
-        "file": "053.txt",
-        "title": "4장, 3화",
-        "length": 10295,
-        "version": "891d8af173e1"
-      },
-      {
-        "file": "054.txt",
-        "title": "4장, 4화",
-        "length": 12285,
-        "version": "19f7e0a23ee0"
-      },
-      {
-        "file": "055.txt",
-        "title": "4장, 5화",
-        "length": 8756,
-        "version": "12fb0293e4c7"
-      },
-      {
-        "file": "056.txt",
-        "title": "4장, 6화",
-        "length": 9349,
-        "version": "75116a90e4ae"
-      },
-      {
-        "file": "057.txt",
-        "title": "4장, 7화",
-        "length": 9730,
-        "version": "122a4a9a5a92"
-      },
-      {
-        "file": "058.txt",
-        "title": "4장, 8화",
-        "length": 7650,
-        "version": "8bea1b47d78b"
-      },
-      {
-        "file": "059.txt",
-        "title": "4장, 9화",
-        "length": 8822,
-        "version": "66d88c5b90ac"
-      },
-      {
-        "file": "060.txt",
-        "title": "4장, 10화",
-        "length": 11110,
-        "version": "c2c627753ef7"
-      },
-      {
-        "file": "061.txt",
-        "title": "4장, 11화",
-        "length": 7273,
-        "version": "decc740ffcc0"
-      },
-      {
-        "file": "062.txt",
-        "title": "4장, 12화",
-        "length": 11591,
-        "version": "08ced4901f4f"
-      },
-      {
-        "file": "063.txt",
-        "title": "4장, 13화",
-        "length": 11079,
-        "version": "2846212c7ee5"
-      },
-      {
-        "file": "064.txt",
-        "title": "5장, 1화",
-        "length": 8341,
-        "version": "bc269baec288"
-      },
-      {
-        "file": "065.txt",
-        "title": "5장, 2화",
-        "length": 7589,
-        "version": "557b7dd13fbc"
-      },
-      {
-        "file": "066.txt",
-        "title": "5장, 3화",
-        "length": 9284,
-        "version": "0db9501a12cf"
-      },
-      {
-        "file": "067.txt",
-        "title": "5장, 4화",
-        "length": 9587,
-        "version": "51f046c0cf6e"
-      },
-      {
-        "file": "068.txt",
-        "title": "5장, 5화",
-        "length": 9496,
-        "version": "8a065e7dd649"
-      },
-      {
-        "file": "069.txt",
-        "title": "5장, 6화",
-        "length": 8216,
-        "version": "3a436583dc61"
-      },
-      {
-        "file": "070.txt",
-        "title": "5장, 7화",
-        "length": 8371,
-        "version": "2b7301f641e4"
-      },
-      {
-        "file": "071.txt",
-        "title": "5장, 8화",
-        "length": 9986,
-        "version": "811fde83c6a7"
-      },
-      {
-        "file": "072.txt",
-        "title": "5장, 9화",
-        "length": 10667,
-        "version": "99bb75d1b461"
-      },
-      {
-        "file": "073.txt",
-        "title": "5장, 10화",
-        "length": 7569,
-        "version": "8063c5eff0e5"
-      },
-      {
-        "file": "074.txt",
-        "title": "5장, 11화",
-        "length": 9040,
-        "version": "4364544a5deb"
-      },
-      {
-        "file": "075.txt",
-        "title": "5장, 12화",
-        "length": 9045,
-        "version": "547c1c3610e5"
-      },
-      {
-        "file": "076.txt",
-        "title": "5장, 13화",
-        "length": 12248,
-        "version": "5fc6c22c9d85"
-      },
-      {
-        "file": "077.txt",
-        "title": "6장, 1화",
-        "length": 9460,
-        "version": "e1605803172a"
-      },
-      {
-        "file": "078.txt",
-        "title": "6장, 2화",
-        "length": 11805,
-        "version": "8e705449068e"
-      },
-      {
-        "file": "079.txt",
-        "title": "6장, 3화",
-        "length": 10070,
-        "version": "8ba548cc940e"
-      },
-      {
-        "file": "080.txt",
-        "title": "6장, 4화",
-        "length": 5239,
-        "version": "6cf71f894054"
-      },
-      {
-        "file": "081.txt",
-        "title": "6장, 5화",
-        "length": 9748,
-        "version": "2a1c97d79888"
-      },
-      {
-        "file": "082.txt",
-        "title": "6장, 6화",
-        "length": 7919,
-        "version": "b3451d74b6c9"
-      },
-      {
-        "file": "083.txt",
-        "title": "6장, 7화",
-        "length": 7789,
-        "version": "a45a8e1ed4c6"
-      },
-      {
-        "file": "084.txt",
-        "title": "6장, 8화",
-        "length": 4171,
-        "version": "ad4101da9ddb"
-      },
-      {
-        "file": "085.txt",
-        "title": "6장, 9화",
-        "length": 10091,
-        "version": "a45dee3a6727"
-      },
-      {
-        "file": "086.txt",
-        "title": "6장, 10화",
-        "length": 7793,
-        "version": "8fc7dc611ab6"
-      },
-      {
-        "file": "087.txt",
-        "title": "6장, 11화",
-        "length": 9028,
-        "version": "cd16c23731b4"
-      },
-      {
-        "file": "088.txt",
-        "title": "6장, 12화",
-        "length": 10736,
-        "version": "67d767d4d752"
-      },
-      {
-        "file": "089.txt",
-        "title": "6장, 13화",
-        "length": 11044,
-        "version": "f6165dd613ba"
-      },
-      {
-        "file": "090.txt",
-        "title": "6장, 14화",
-        "length": 11051,
-        "version": "c8bd999d183b"
-      },
-      {
-        "file": "091.txt",
-        "title": "6장, 15화",
-        "length": 10492,
-        "version": "1fafbd944f61"
-      },
-      {
-        "file": "092.txt",
-        "title": "6장, 16화",
-        "length": 8112,
-        "version": "6d85b85783d5"
-      },
-      {
-        "file": "093.txt",
-        "title": "6장, 17화",
-        "length": 4534,
-        "version": "24c2db64ef9e"
-      },
-      {
-        "file": "094.txt",
-        "title": "6장, 18화",
-        "length": 5623,
-        "version": "fd83b96e2225"
-      },
-      {
-        "file": "095.txt",
-        "title": "6장, 19화",
-        "length": 8499,
-        "version": "dd89184f544b"
-      },
-      {
-        "file": "096.txt",
-        "title": "6장, 20화",
-        "length": 7712,
-        "version": "6a5d104cbdf8"
-      },
-      {
-        "file": "097.txt",
-        "title": "6장, 21화",
-        "length": 8104,
-        "version": "5dd8e74b705f"
-      },
-      {
-        "file": "098.txt",
-        "title": "6장, 22화",
-        "length": 8209,
-        "version": "40e4939f00ca"
-      },
-      {
-        "file": "099.txt",
-        "title": "6장, 23화",
-        "length": 8484,
-        "version": "87e57f8940f9"
+        "title": "15화",
+        "length": 14141,
+        "version": "cd26e6d47a67"
+      }
+    ]
+  },
+  {
+    "slug": "resonance-3",
+    "title": "이르: 공명 3장",
+    "description": "지도에 그린 언덕이 자고 나니 없어졌다. 더 깊은 숲으로 가는 여행. 지금 쓰고 있는 장이다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화",
+        "length": 7954,
+        "version": "b80146e38636"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화",
+        "length": 7625,
+        "version": "bb655c39cb35"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화",
+        "length": 8708,
+        "version": "3335d4216ed1"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화",
+        "length": 7230,
+        "version": "bbae847250f5"
+      },
+      {
+        "file": "005.txt",
+        "title": "5화",
+        "length": 10947,
+        "version": "2df4d57c7d37"
       }
     ]
   }
