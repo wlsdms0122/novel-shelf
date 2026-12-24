@@ -326,7 +326,7 @@
   {
     "slug": "resonance-4",
     "title": "이르: 공명 4장",
-    "description": "숲을 나온 넷이 5천 명이 사는 도시에 들어간다. 하늘에는 섬이 떠 있고, 물어볼 것이 많다. 지금 쓰고 있는 장이다.",
+    "description": "숲을 나온 넷이 5천 명이 사는 도시에 들어간다. 하늘에는 섬이 떠 있고, 물어볼 것이 많다.",
     "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
     "episodes": [
       {
@@ -406,6 +406,92 @@
         "title": "13화. 하는 일",
         "length": 12249,
         "version": "f10fa275ca8e"
+      }
+    ]
+  },
+  {
+    "slug": "resonance-5",
+    "title": "이르: 공명 5장",
+    "description": "떨어진 배에게 왜 멈췄는지 물으러 간다. 거기서 나온 옛날 왕 이야기를 따라 강을 내려가는 여행. 지금 쓰고 있는 장이다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 언덕인데 집",
+        "length": 8422,
+        "version": "413e1e17e8cb"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 똑바로 단 문",
+        "length": 8735,
+        "version": "25fdeb22753d"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 순무",
+        "length": 12689,
+        "version": "067990fd1782"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 양 얘기",
+        "length": 10495,
+        "version": "eb2ef9975f97"
+      },
+      {
+        "file": "005.txt",
+        "title": "5화. 이쪽을 위로",
+        "length": 8307,
+        "version": "fa7323d8bf33"
+      },
+      {
+        "file": "006.txt",
+        "title": "6화. 동전",
+        "length": 7939,
+        "version": "cef556ef7698"
+      },
+      {
+        "file": "007.txt",
+        "title": "7화. 제 것입니다",
+        "length": 9044,
+        "version": "5a902c3aa973"
+      },
+      {
+        "file": "008.txt",
+        "title": "8화. 벽돌 두 장",
+        "length": 11092,
+        "version": "ddb58640a5fb"
+      },
+      {
+        "file": "009.txt",
+        "title": "9화. 통 속에서",
+        "length": 10996,
+        "version": "31509d8ce5f6"
+      },
+      {
+        "file": "010.txt",
+        "title": "10화. 안 때려",
+        "length": 7631,
+        "version": "4187ca57d84e"
+      },
+      {
+        "file": "011.txt",
+        "title": "11화. 들어 봤어요",
+        "length": 11723,
+        "version": "d23a3feec748"
+      },
+      {
+        "file": "012.txt",
+        "title": "12화. 안 적는다",
+        "length": 8962,
+        "version": "62c78223b9cd"
+      },
+      {
+        "file": "013.txt",
+        "title": "13화. 첫눈",
+        "length": 12159,
+        "version": "e2da6ea33294"
       }
     ]
   }
