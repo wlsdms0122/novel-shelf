@@ -198,7 +198,7 @@
   {
     "slug": "resonance-3",
     "title": "이르: 공명 3장",
-    "description": "지도에 그린 언덕이 자고 나니 없어졌다. 더 깊은 숲으로 가는 여행. 지금 쓰고 있는 장이다.",
+    "description": "지도에 그린 언덕이 자고 나니 없어졌다. 더 깊은 숲으로 가는 여행.",
     "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
     "episodes": [
       {
@@ -320,6 +320,92 @@
         "title": "20화. 나 업어",
         "length": 12008,
         "version": "8cd57f4a38bd"
+      }
+    ]
+  },
+  {
+    "slug": "resonance-4",
+    "title": "이르: 공명 4장",
+    "description": "숲을 나온 넷이 5천 명이 사는 도시에 들어간다. 하늘에는 섬이 떠 있고, 물어볼 것이 많다. 지금 쓰고 있는 장이다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 모험가라고 함",
+        "length": 13339,
+        "version": "3643344c4c5d"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 재미없는 소리",
+        "length": 11310,
+        "version": "1e8c4b2b452a"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 손은 안 재요",
+        "length": 11861,
+        "version": "3c6cb8c23366"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 감지 마라",
+        "length": 14668,
+        "version": "4abda4f33533"
+      },
+      {
+        "file": "005.txt",
+        "title": "5화. 벽에 붙은 양말",
+        "length": 8845,
+        "version": "59b9423a014f"
+      },
+      {
+        "file": "006.txt",
+        "title": "6화. 여덟 번째 칸",
+        "length": 11215,
+        "version": "fce74fdc5f24"
+      },
+      {
+        "file": "007.txt",
+        "title": "7화. 아야",
+        "length": 10811,
+        "version": "de9f273e3d17"
+      },
+      {
+        "file": "008.txt",
+        "title": "8화. 코 고는 소리",
+        "length": 7686,
+        "version": "12643f9a19a6"
+      },
+      {
+        "file": "009.txt",
+        "title": "9화. 생강 과자",
+        "length": 9316,
+        "version": "3d6722547336"
+      },
+      {
+        "file": "010.txt",
+        "title": "10화. 빈집",
+        "length": 10934,
+        "version": "f9b3f4f38438"
+      },
+      {
+        "file": "011.txt",
+        "title": "11화. 감아 쥐어라",
+        "length": 7299,
+        "version": "84d4e22dfdc8"
+      },
+      {
+        "file": "012.txt",
+        "title": "12화. 안 끊어지는 끈",
+        "length": 11959,
+        "version": "d88a55bd2239"
+      },
+      {
+        "file": "013.txt",
+        "title": "13화. 하는 일",
+        "length": 12249,
+        "version": "f10fa275ca8e"
       }
     ]
   }
