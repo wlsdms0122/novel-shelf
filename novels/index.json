@@ -544,8 +544,8 @@
       {
         "file": "079.txt",
         "title": "6장, 3화",
-        "length": 9519,
-        "version": "19b49253c4bb"
+        "length": 10070,
+        "version": "8ba548cc940e"
       },
       {
         "file": "080.txt",
@@ -576,6 +576,24 @@
         "title": "6장, 8화",
         "length": 4171,
         "version": "ad4101da9ddb"
+      },
+      {
+        "file": "085.txt",
+        "title": "6장, 9화",
+        "length": 10091,
+        "version": "a45dee3a6727"
+      },
+      {
+        "file": "086.txt",
+        "title": "6장, 10화",
+        "length": 7793,
+        "version": "8fc7dc611ab6"
+      },
+      {
+        "file": "087.txt",
+        "title": "6장, 11화",
+        "length": 8793,
+        "version": "8c3ab0759b6b"
       }
     ]
   }
