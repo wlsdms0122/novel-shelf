@@ -412,7 +412,7 @@
   {
     "slug": "resonance-5",
     "title": "이르: 공명 5장",
-    "description": "떨어진 배에게 왜 멈췄는지 물으러 간다. 거기서 나온 옛날 왕 이야기를 따라 강을 내려가는 여행. 지금 쓰고 있는 장이다.",
+    "description": "떨어진 배에게 왜 멈췄는지 물으러 간다. 거기서 나온 옛날 왕 이야기를 따라 강을 내려가는 여행.",
     "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
     "episodes": [
       {
@@ -492,6 +492,38 @@
         "title": "13화. 첫눈",
         "length": 12159,
         "version": "e2da6ea33294"
+      }
+    ]
+  },
+  {
+    "slug": "resonance-6",
+    "title": "이르: 공명 6장",
+    "description": "첫눈 온 새벽에 무거운 것을 지고 간 사람들의 발자국을 따라간다. 비어 있던 글자의 뜻이 거기 있다. 지금 쓰고 있는 장이다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 하나가 없어요",
+        "length": 9386,
+        "version": "411c9ac3c6eb"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 사흘 밤",
+        "length": 11846,
+        "version": "9fbfadcf57db"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 끝까지",
+        "length": 9808,
+        "version": "4feeaa03fef5"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 제일 먼저",
+        "length": 6220,
+        "version": "376c4f346432"
       }
     ]
   }
