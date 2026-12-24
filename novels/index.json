@@ -592,8 +592,26 @@
       {
         "file": "087.txt",
         "title": "6장, 11화",
-        "length": 8793,
-        "version": "8c3ab0759b6b"
+        "length": 8791,
+        "version": "2eca5292e02c"
+      },
+      {
+        "file": "088.txt",
+        "title": "6장, 12화",
+        "length": 10736,
+        "version": "67d767d4d752"
+      },
+      {
+        "file": "089.txt",
+        "title": "6장, 13화",
+        "length": 10963,
+        "version": "690a56b394af"
+      },
+      {
+        "file": "090.txt",
+        "title": "6장, 14화",
+        "length": 10783,
+        "version": "c63fbb91c2f8"
       }
     ]
   }
