@@ -460,14 +460,14 @@
       {
         "file": "065.txt",
         "title": "5장, 2화",
-        "length": 7593,
-        "version": "dc8aad2e1032"
+        "length": 7589,
+        "version": "557b7dd13fbc"
       },
       {
         "file": "066.txt",
         "title": "5장, 3화",
-        "length": 9305,
-        "version": "6fe89df2cb91"
+        "length": 9284,
+        "version": "0db9501a12cf"
       },
       {
         "file": "067.txt",
@@ -484,8 +484,8 @@
       {
         "file": "069.txt",
         "title": "5장, 6화",
-        "length": 8223,
-        "version": "3a1a75af759e"
+        "length": 8216,
+        "version": "3a436583dc61"
       },
       {
         "file": "070.txt",
@@ -496,8 +496,8 @@
       {
         "file": "071.txt",
         "title": "5장, 8화",
-        "length": 9988,
-        "version": "d9befef01d29"
+        "length": 9986,
+        "version": "811fde83c6a7"
       },
       {
         "file": "072.txt",
@@ -520,14 +520,14 @@
       {
         "file": "075.txt",
         "title": "5장, 12화",
-        "length": 9055,
-        "version": "f715014de2c2"
+        "length": 9045,
+        "version": "547c1c3610e5"
       },
       {
         "file": "076.txt",
         "title": "5장, 13화",
-        "length": 12251,
-        "version": "dc41232584f2"
+        "length": 12248,
+        "version": "5fc6c22c9d85"
       },
       {
         "file": "077.txt",
@@ -538,8 +538,20 @@
       {
         "file": "078.txt",
         "title": "6장, 2화",
-        "length": 11773,
-        "version": "c0774294b39e"
+        "length": 11805,
+        "version": "8e705449068e"
+      },
+      {
+        "file": "079.txt",
+        "title": "6장, 3화",
+        "length": 9519,
+        "version": "86ac5b951a38"
+      },
+      {
+        "file": "080.txt",
+        "title": "6장, 4화",
+        "length": 5239,
+        "version": "6cf71f894054"
       }
     ]
   }
