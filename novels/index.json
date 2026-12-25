@@ -912,8 +912,8 @@
       {
         "file": "002.txt",
         "title": "2화. 빨랫줄",
-        "length": 7275,
-        "version": "cc6a298572c0"
+        "length": 7320,
+        "version": "ea767481b7f5"
       },
       {
         "file": "003.txt",
@@ -998,6 +998,24 @@
         "title": "16화. 쥐고 내린다",
         "length": 7947,
         "version": "b2a3c9bafbd6"
+      },
+      {
+        "file": "017.txt",
+        "title": "17화. 맨 끝에 남는 손",
+        "length": 7180,
+        "version": "f76e590c49a2"
+      },
+      {
+        "file": "018.txt",
+        "title": "18화. 빵 하나 먹을 동안",
+        "length": 9076,
+        "version": "b5fa77f12a2b"
+      },
+      {
+        "file": "019.txt",
+        "title": "19화. 안 갚은 놈",
+        "length": 9282,
+        "version": "88dcd47d9b7a"
       }
     ]
   }
