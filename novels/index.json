@@ -8,8 +8,8 @@
       {
         "file": "001.txt",
         "title": "1화. 완벽한 아침",
-        "length": 8571,
-        "version": "ffac2e96fa8c"
+        "length": 8622,
+        "version": "ed39542110c1"
       },
       {
         "file": "002.txt",
@@ -1048,6 +1048,30 @@
         "title": "4화. 발목 잡는 놈",
         "length": 9848,
         "version": "4682aa59e73f"
+      },
+      {
+        "file": "005.txt",
+        "title": "5화. 금방 돌아옴",
+        "length": 8717,
+        "version": "01037fdddc9c"
+      },
+      {
+        "file": "006.txt",
+        "title": "6화. 놀아도 됩니까",
+        "length": 10337,
+        "version": "3f6353a98daa"
+      },
+      {
+        "file": "007.txt",
+        "title": "7화. 귀가 짧아",
+        "length": 9088,
+        "version": "583354cb98dd"
+      },
+      {
+        "file": "008.txt",
+        "title": "8화. 낮에는 잡니다",
+        "length": 8610,
+        "version": "fe72392c88a5"
       }
     ]
   }
