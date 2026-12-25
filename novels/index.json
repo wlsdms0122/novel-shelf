@@ -896,5 +896,37 @@
         "version": "0a56905ae6c7"
       }
     ]
+  },
+  {
+    "slug": "resonance-9",
+    "title": "이르: 공명 9장",
+    "description": "여름 저녁 6시 반, 셋이 집에 간다. 의자가 모자라는 저녁 식탁과 비가 오면 빵이 반값인 여름을 지나, 루스나가 처음으로 가고 싶은 데를 말한다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 남는 의자",
+        "length": 9122,
+        "version": "173f9ac9f8fc"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 빨랫줄",
+        "length": 7275,
+        "version": "cc6a298572c0"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 나 안 왔어",
+        "length": 8528,
+        "version": "03f8d93d1f32"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 비 오면 반값",
+        "length": 7783,
+        "version": "0d81f4f708ba"
+      }
+    ]
   }
 ]
