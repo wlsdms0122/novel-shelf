@@ -2,11 +2,17 @@
 """Writes novels/index.json from each novels/<slug>/meta.json and its episode files."""
 import hashlib
 import json
+import re
 from pathlib import Path
+
+
+def number_order(folder):
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", folder.name)]
+
 
 root = Path(__file__).resolve().parent.parent / "novels"
 novels = []
-for folder in sorted(p for p in root.iterdir() if (p / "meta.json").is_file()):
+for folder in sorted((p for p in root.iterdir() if (p / "meta.json").is_file()), key=number_order):
     meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
     episodes = []
     for file in sorted(folder.glob("*.txt")):
