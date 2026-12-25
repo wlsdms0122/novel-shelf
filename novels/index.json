@@ -640,5 +640,49 @@
         "version": "dad0d6e81683"
       }
     ]
+  },
+  {
+    "slug": "resonance-7",
+    "title": "이르: 공명 7장",
+    "description": "눈 덮인 붉은 숲에 맨발로 서 있던 할아버지와 봄까지 같이 걷는다. 셋은 그 사람에게 아직 못 한 말이 하나 있다. 물건을 맡아 주는 눈과 배들이 언 호수를 지나 별이 보이는 산등성이까지.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 사과면",
+        "length": 7756,
+        "version": "463a841c7f87"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 신을 데",
+        "length": 7571,
+        "version": "ab52177fc02b"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 더 먹을래요?",
+        "length": 9253,
+        "version": "aad3086e4415"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 저는 아무것도 몰라요",
+        "length": 9445,
+        "version": "70c1f6e69369"
+      },
+      {
+        "file": "005.txt",
+        "title": "5화. 등밖에 안 보여서요",
+        "length": 7578,
+        "version": "68a4ee147c28"
+      },
+      {
+        "file": "006.txt",
+        "title": "6화. 묻지 마",
+        "length": 10129,
+        "version": "63593fbf2043"
+      }
+    ]
   }
 ]
