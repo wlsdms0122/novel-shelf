@@ -1018,5 +1018,37 @@
         "version": "4ca811ec3b86"
       }
     ]
+  },
+  {
+    "slug": "resonance-10",
+    "title": "이르: 공명 10장",
+    "description": "눈이 길을 막기 전에 셋이 산을 내려간다. 루스나는 안 돌아온 밧줄을 받으러, 하르사는 강가에서 한 거짓말이 걸려서, 리온은 그냥 궁금해서 간다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 콩 두 알",
+        "length": 7423,
+        "version": "ec6cd2762f46"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 궁금해서",
+        "length": 8492,
+        "version": "180b6ac316a8"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 첫 줄로 갑니다",
+        "length": 7792,
+        "version": "7b75d04f71ca"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 발목 잡는 놈",
+        "length": 9848,
+        "version": "4682aa59e73f"
+      }
+    ]
   }
 ]
