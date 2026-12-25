@@ -38,8 +38,8 @@
       {
         "file": "006.txt",
         "title": "6화. 8년 만에",
-        "length": 9340,
-        "version": "8fec691f48fd"
+        "length": 9452,
+        "version": "2493eb290a35"
       },
       {
         "file": "007.txt",
@@ -950,6 +950,30 @@
         "title": "8화. 순무 한 자루",
         "length": 9211,
         "version": "aacffe54f984"
+      },
+      {
+        "file": "009.txt",
+        "title": "9화. 아직",
+        "length": 6906,
+        "version": "5bc12e47c12d"
+      },
+      {
+        "file": "010.txt",
+        "title": "10화. 외상 네 켤레",
+        "length": 9591,
+        "version": "081932c70310"
+      },
+      {
+        "file": "011.txt",
+        "title": "11화. 백쉰둘",
+        "length": 9416,
+        "version": "6d55c854d052"
+      },
+      {
+        "file": "012.txt",
+        "title": "12화. 소가 이깁니다",
+        "length": 9208,
+        "version": "7ea48b4fe4ce"
       }
     ]
   }
