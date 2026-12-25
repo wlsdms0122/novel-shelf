@@ -524,6 +524,30 @@
         "title": "4화. 제일 먼저",
         "length": 6220,
         "version": "376c4f346432"
+      },
+      {
+        "file": "005.txt",
+        "title": "5화. 두 배",
+        "length": 10605,
+        "version": "12927b34c087"
+      },
+      {
+        "file": "006.txt",
+        "title": "6화. 안 여는 문",
+        "length": 9139,
+        "version": "301cb63bad22"
+      },
+      {
+        "file": "007.txt",
+        "title": "7화. 늦잠",
+        "length": 9159,
+        "version": "843e1e2a9dcf"
+      },
+      {
+        "file": "008.txt",
+        "title": "8화. 왼발만큼",
+        "length": 6916,
+        "version": "a20d7dd62997"
       }
     ]
   }
