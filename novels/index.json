@@ -546,8 +546,8 @@
       {
         "file": "008.txt",
         "title": "8화. 왼발만큼",
-        "length": 6916,
-        "version": "a20d7dd62997"
+        "length": 6796,
+        "version": "9c9624f32492"
       },
       {
         "file": "009.txt",
@@ -584,6 +584,18 @@
         "title": "14화. 접시",
         "length": 8661,
         "version": "019e0ca6aae7"
+      },
+      {
+        "file": "015.txt",
+        "title": "15화. 네 게 더 커",
+        "length": 10909,
+        "version": "1b263480fc74"
+      },
+      {
+        "file": "016.txt",
+        "title": "16화. 눈이 일어나",
+        "length": 11069,
+        "version": "02a562303617"
       }
     ]
   }
