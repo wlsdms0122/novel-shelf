@@ -1,0 +1,6 @@
+.flow mark {
+  background: none; color: inherit;
+  text-decoration: underline 2px color-mix(in oklab, var(--accent) 70%, transparent);
+  text-underline-offset: 0.3em; text-decoration-skip-ink: none;
+}
+.flow mark.commented { background: color-mix(in oklab, var(--accent) 18%, transparent); }

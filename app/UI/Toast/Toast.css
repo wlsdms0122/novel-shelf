@@ -14,4 +14,6 @@
   background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700;
 }
 .reading .toast { top: calc(var(--app-height, 100%) - var(--bottom) - var(--bar-height) - 24px - var(--control)); }
+/* An open sheet covers the place where the toast floats. */
+.sheet-layer.open ~ .toast { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .toast, .toast.shown { transition: none; } }

@@ -2,10 +2,11 @@ import { episodeName } from "../../Data/Library/Model/Novel.js";
 import { element } from "../../UI/Element/Element.js";
 import { cover } from "../../UI/Cover/Cover.js";
 import { ring } from "../../UI/Progress/Progress.js";
+import { group } from "../../UI/Control/Control.js";
 import { percent } from "../../UI/Format/Format.js";
 
-// A book's page: its cover over the flowing marble, what it is, where to start reading, and its contents.
-export function book(novel, reading) {
+// A book's page: its cover over the flowing marble, what it is, where to start reading, the way to its marks, and its contents.
+export function book(novel, reading, markCount) {
   const point = reading.resumePoint(novel);
   const here = point && point.ratio < 1 ? point.number : 0;
   const read = reading.readRatio(novel);
@@ -21,10 +22,11 @@ export function book(novel, reading) {
       element("p", { class: "description" }, novel.description),
       element("p", { class: "method meta" }, novel.method),
       resumeButton(novel, point, here)),
+    markCount ? element("div", { class: "book-marks" }, group([{ label: "밑줄과 댓글", detail: String(markCount), href: `#/${novel.slug}/marks` }])) : null,
     element("h3", { class: "section-title" }, "목차"),
     element("ol", { class: "contents" }, novel.episodes.map((episode, index) => contentsRow(novel, episode, index + 1, point, here, reading))),
   ];
-  return { nodes, canvas };
+  return { nodes: nodes.filter(Boolean), canvas };
 }
 
 function resumeButton(novel, point, here) {

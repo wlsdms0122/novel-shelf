@@ -21,3 +21,8 @@ export function episodeBlocks(text) {
   blocks.shift();
   return blocks.map((block) => (block === "*" ? { kind: "break" } : { kind: "paragraph", text: block }));
 }
+
+// The paragraphs of an episode as one text, a line each. Places in an episode are offsets into it.
+export function episodeProse(text) {
+  return episodeBlocks(text).filter((block) => block.kind === "paragraph").map((block) => block.text).join("\n");
+}

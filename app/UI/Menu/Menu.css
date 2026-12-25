@@ -1,0 +1,6 @@
+.menu-layer { position: fixed; top: 0; left: 0; right: 0; height: var(--app-height, 100%); z-index: 25; touch-action: none; }
+.menu { position: absolute; display: flex; padding: 0 6px; border-radius: calc(var(--control) / 2); font-family: var(--sans); animation: menu-in 180ms var(--spring); }
+.menu-item { min-height: var(--control); padding: 0 14px; border: 0; background: none; color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.menu-item:active { opacity: 0.5; }
+@keyframes menu-in { from { opacity: 0; transform: scale(0.94); } }
+@media (prefers-reduced-motion: reduce) { .menu { animation: none; } }

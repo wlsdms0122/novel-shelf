@@ -8,9 +8,9 @@
 .scrim.clear { background: transparent; }
 .open .scrim { opacity: 1; }
 .sheet {
-  position: absolute; left: max(8px, var(--left)); right: max(8px, var(--right)); bottom: max(8px, var(--bottom));
+  position: absolute; left: max(8px, var(--left)); right: max(8px, var(--right)); bottom: max(8px, var(--bottom), calc(var(--keyboard, 0px) + 8px));
   max-width: 40rem; margin: 0 auto;
-  height: var(--sheet-height, auto); max-height: calc(100% - var(--bar-top) - var(--bar-height)); display: flex; flex-direction: column;
+  height: var(--sheet-height, auto); max-height: calc(100% - var(--bar-top) - var(--bar-height) - var(--keyboard, 0px)); display: flex; flex-direction: column;
   overflow: hidden; border-radius: var(--sheet-radius);
   background: var(--paper);
   box-shadow: 0 24px 70px -12px rgb(0 0 0 / 0.4), inset 0 0.5px 0 var(--glass-edge);

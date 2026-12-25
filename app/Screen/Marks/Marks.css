@@ -1,0 +1,8 @@
+.mark-row { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; color: var(--ink); }
+.mark-row:active { background: var(--paper-3); }
+.passage {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; white-space: pre-line;
+  padding-left: 12px; border-left: 2px solid color-mix(in oklab, var(--accent) 70%, transparent);
+  font-family: var(--serif); font-size: 16px; line-height: 1.65;
+}
+.passage-comment { color: var(--ink-2); font-size: 14px; line-height: 1.5; white-space: pre-line; }

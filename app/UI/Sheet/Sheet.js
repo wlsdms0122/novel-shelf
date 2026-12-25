@@ -21,6 +21,7 @@ export class Sheet {
     this.scrim = element("div", { class: `scrim${dim ? "" : " clear"}`, onclick: () => this.close() });
     this.node = element("div", { class: "sheet-layer" }, this.scrim, this.panel);
     this.followDrag();
+    this.followKeyboard();
   }
 
   get isOpen() {
@@ -55,6 +56,18 @@ export class Sheet {
   rest(height) {
     this.height = height;
     if (this.detents.length > 1) this.panel.style.setProperty("--sheet-height", `${height}px`);
+  }
+
+  // Lifts the sheet above the on-screen keyboard while its text is edited. The keyboard covers the page without resizing it.
+  followKeyboard() {
+    const view = window.visualViewport;
+    const lift = () => {
+      const typing = this.isOpen && this.panel.contains(document.activeElement) && document.activeElement.matches("textarea");
+      const covered = typing ? Math.max(0, this.node.getBoundingClientRect().bottom - view.offsetTop - view.height) : 0;
+      this.panel.style.setProperty("--keyboard", `${covered}px`);
+    };
+    view.addEventListener("resize", lift);
+    view.addEventListener("scroll", lift);
   }
 
   followDrag() {

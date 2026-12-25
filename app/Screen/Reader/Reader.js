@@ -1,4 +1,3 @@
-import { episodeBlocks } from "../../Data/Library/Model/Novel.js";
 import { margins } from "../../Data/Settings/Settings.js";
 import { element } from "../../UI/Element/Element.js";
 import { icon } from "../../UI/Icon/Icon.js";
@@ -8,13 +7,15 @@ import { Pager } from "../../Paging/Pager/Pager.js";
 import { Curl } from "../../Paging/Curl/Curl.js";
 import { Motion, easeInOut, easeOut } from "../../Paging/Motion/Motion.js";
 import { Gesture } from "../../Paging/Gesture/Gesture.js";
+import { EpisodeText } from "../EpisodeText/EpisodeText.js";
+import { Marking } from "../Marking/Marking.js";
 import { ReaderSettings } from "../ReaderSettings/ReaderSettings.js";
 
 const tapEdge = 0.3;
 
 // The reading screen of one episode. It turns pages within the episode and, at its edges, moves to the next or previous one.
 export class Reader {
-  constructor({ reading, settings, navigate }) {
+  constructor({ reading, settings, marks, comment, notify, navigate }) {
     this.reading = reading;
     this.settings = settings;
     this.navigate = navigate;
@@ -25,6 +26,7 @@ export class Reader {
 
     this.flow = element("div", { class: "flow" });
     this.viewport = element("div", { class: "viewport" }, this.flow);
+    this.marking = new Marking({ marks, comment, notify, viewport: this.viewport });
     this.turnLayer = element("div", { class: "turn", hidden: true });
     this.folio = element("p", { class: "folio", "aria-live": "polite" });
     this.title = element("p", { class: "heading-title" });
@@ -39,7 +41,7 @@ export class Reader {
     this.scrubber = element("input", { type: "range", min: 0, max: 1, step: 1, value: 0, "aria-label": "이 화 안에서 위치", oninput: () => this.scrub() });
     this.position = element("p", { class: "meta" });
     this.node = element("section", { class: "reader", hidden: true },
-      this.viewport, this.turnLayer,
+      this.viewport, this.turnLayer, ...this.marking.nodes,
       element("div", { class: "grain", "aria-hidden": "true" }),
       this.folio,
       element("div", { class: "dim", "aria-hidden": "true" }),
@@ -52,10 +54,13 @@ export class Reader {
     this.motion = new Motion();
     new Gesture(this.viewport, {
       enabled: () => Boolean(this.current),
-      onTap: (x) => this.tap(x),
+      onTap: (x, y) => this.tap(x, y),
       onDragStart: (direction, y) => this.dragStart(direction, y),
       onDragMove: (dx, dy) => this.dragMove(dx, dy),
       onDragEnd: (dx, dy, velocity, cancelled) => this.dragEnd(dx, dy, velocity, cancelled),
+      onHoldStart: (x, y) => this.holdStart(x, y),
+      onHoldMove: (x, y) => this.marking.extend(x, y),
+      onHoldEnd: (cancelled) => this.marking.finish(cancelled),
     });
     this.viewport.addEventListener("scroll", () => this.scrolled(), { passive: true });
     document.addEventListener("keydown", (event) => this.key(event));
@@ -81,7 +86,7 @@ export class Reader {
     return this.settings.values.mode !== "scroll";
   }
 
-  // `from` is "end" when coming back from the next episode, which opens this one at its last page. `fade` crosses the text over from the episode shown.
+  // `from` is "end" when coming back from the next episode, which opens this one at its last page, or the id of a mark to open at. `fade` crosses the text over from the episode shown.
   async show(novel, number, text, from, fade = false) {
     const fading = fade && this.isOpen && !this.calm.matches;
     const request = this.request = {};
@@ -90,24 +95,33 @@ export class Reader {
     const episode = novel.episodes[number - 1];
     this.motion.settle();
     this.curl.clear();
+    const body = new EpisodeText(text);
     this.flow.replaceChildren(
       element("header", { class: "chapter-head" }, element("p", { class: "chapter-book" }, novel.title), element("h2", {}, episode.title)),
-      ...episodeBlocks(text).map((block) => (block.kind === "break" ? element("hr") : element("p", {}, block.text))),
+      ...body.nodes,
       this.ending(novel, number));
 
+    this.marking.open(novel.slug, number, body);
+
     const wasReading = this.isOpen;
+    const markId = from && from !== "end" ? from : null;
     const resuming = from === "end" ? 1 : this.reading.lastRead(novel.slug) === number ? this.reading.place(novel.slug) : 0;
-    this.current = { novel, number, counts: from !== "end" };
+    this.current = { novel, number, counts: !from };
     this.reading.open(novel.slug, number);
     document.title = `${episode.title} · ${novel.title}`;
     this.title.textContent = episode.title;
     this.book.textContent = novel.title;
-    this.back.href = `#/${novel.slug}`;
+    this.back.href = markId ? `#/${novel.slug}/marks` : `#/${novel.slug}`;
     this.setStep(this.previous, novel, number - 1);
     this.setStep(this.next, novel, number + 1);
     this.node.hidden = false;
-    if (from === "end") history.replaceState(null, "", `#/${novel.slug}/${number}`);
+    if (from) history.replaceState(null, "", `#/${novel.slug}/${number}`);
     this.layout(resuming >= 0.98 && from !== "end" ? 0 : resuming);
+    const box = markId && this.marking.boxOf(markId);
+    if (box) {
+      this.pager.reveal(box);
+      this.update();
+    }
     this.current.startTop = this.viewport.scrollTop;
     if (!wasReading) this.showChrome();
     this.holdWake();
@@ -124,6 +138,7 @@ export class Reader {
     if (!this.current) return;
     this.motion.settle();
     this.curl.clear();
+    this.marking.close();
     this.current = null;
     this.request = null;
     this.fading?.cancel();
@@ -148,6 +163,7 @@ export class Reader {
     if (!this.current) return;
     this.motion.settle();
     this.curl.clear();
+    this.marking.clear();
     this.node.classList.toggle("page-mode", this.paged);
     this.node.classList.toggle("scroll-mode", !this.paged);
     this.pager.layout(this.paged, margins[this.settings.values.margin], ratio);
@@ -248,12 +264,21 @@ export class Reader {
 
   // Touch
 
-  tap(x) {
+  tap(x, y) {
     this.motion.settle();
+    if (this.marking.tap(x, y)) return this.hideChrome();
+    const across = x / window.innerWidth;
     if (!this.paged) return this.toggleChrome();
-    if (x < tapEdge) this.turn(-1);
-    else if (x > 1 - tapEdge) this.turn(1);
+    if (across < tapEdge) this.turn(-1);
+    else if (across > 1 - tapEdge) this.turn(1);
     else this.toggleChrome();
+  }
+
+  holdStart(x, y) {
+    this.motion.settle();
+    if (!this.marking.begin(x, y)) return false;
+    this.hideChrome();
+    return true;
   }
 
   // Resolves whether the drag is taken. A scrolling episode leaves horizontal drags alone.
@@ -320,6 +345,7 @@ export class Reader {
 
   key(event) {
     if (!this.current) return;
+    if (this.marking.isOpen) { if (event.key === "Escape") this.marking.dismiss(); return; }
     if (event.key === "Escape") { if (this.sheet.isOpen) this.sheet.close(); else this.hideChrome(); return; }
     if (this.sheet.isOpen || event.metaKey || event.ctrlKey || event.altKey || event.target === this.scrubber) return;
     if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); this.turn(event.shiftKey && event.key === " " ? -1 : 1); }

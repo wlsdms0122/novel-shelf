@@ -1,0 +1,12 @@
+.quote {
+  margin: 0 0 14px; padding: 0 4px 0 14px; border-left: 2px solid color-mix(in oklab, var(--accent) 70%, transparent);
+  max-height: 7.2em; overflow-y: auto; white-space: pre-line;
+  color: var(--ink-2); font-family: var(--serif); font-size: 15px; line-height: 1.7;
+}
+.comment-input {
+  display: block; width: 100%; margin: 0 0 14px; padding: 12px 14px; border: 0; border-radius: var(--group-radius); outline: 0; resize: none;
+  min-height: 5.4em; max-height: 12em; field-sizing: content;
+  -webkit-user-select: text; user-select: text;
+  background: var(--paper-2); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.6;
+}
+.comment-input::placeholder { color: var(--muted); }

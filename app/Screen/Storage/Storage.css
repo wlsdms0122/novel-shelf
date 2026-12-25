@@ -7,6 +7,5 @@
 }
 .saving .saved-ring { opacity: 1; }
 .update-row .row-label { display: flex; align-items: center; gap: 8px; }
-.badge { padding: 2px 7px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
 .update-row .spinner { width: 16px; height: 16px; color: var(--muted); }
 .update-row:disabled { color: inherit; }

@@ -45,6 +45,13 @@ export class Pager {
     this.place(this.page, 0, animated);
   }
 
+  // Goes to where `box`, a place of the flow on screen now, can be read.
+  reveal(box) {
+    const { left, top, height } = this.viewport.getBoundingClientRect();
+    if (this.paged) this.go(this.page + Math.floor((box.left - left) / this.width));
+    else this.viewport.scrollTop += box.top - top - height / 4;
+  }
+
   scrollTo(ratio) {
     this.viewport.scrollTop = ratio * this.scrollRange();
   }

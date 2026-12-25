@@ -36,4 +36,4 @@
 .contents .done { color: var(--muted); }
 .contents .here { color: var(--accent); font-weight: 600; background: color-mix(in oklab, var(--accent) 8%, transparent); }
 .contents .here .number, .contents .here .meta { color: inherit; }
-
+.book-marks { margin-top: 28px; }

@@ -1,4 +1,5 @@
 import { Library } from "../Data/Library/Library.js";
+import { Marks } from "../Data/Marks/Marks.js";
 import { Reading } from "../Data/Reading/Reading.js";
 import { Settings } from "../Data/Settings/Settings.js";
 import { Update } from "../Data/Update/Update.js";
@@ -14,6 +15,8 @@ import { flow, grain } from "../UI/Marble/Marble.js";
 import { shelf } from "../Screen/Shelf/Shelf.js";
 import { book } from "../Screen/Book/Book.js";
 import { Reader } from "../Screen/Reader/Reader.js";
+import { Comment } from "../Screen/Comment/Comment.js";
+import { marks } from "../Screen/Marks/Marks.js";
 import { Storage } from "../Screen/Storage/Storage.js";
 import { ViewSettings } from "../Screen/ViewSettings/ViewSettings.js";
 import { settings } from "../Screen/Settings/Settings.js";
@@ -25,15 +28,22 @@ class App {
     this.library = new Library("novels/index.json");
     this.reading = new Reading(storage);
     this.settings = new Settings(storage);
+    this.marks = new Marks(storage);
     this.update = new Update(storage);
     this.navigation = new Navigation((place, movement) => this.render(place, movement));
     this.place = null;
     this.screen = null;
     this.previewed = null;
     this.reloadPending = false;
+    this.gathered = new WeakSet();
 
     this.toast = new Toast();
-    this.reader = new Reader({ reading: this.reading, settings: this.settings, navigate: (hash, movement) => this.navigation.navigate(hash, movement) });
+    this.comment = new Comment({ marks: this.marks, notify: (text, action) => this.toast.show(text, action) });
+    this.reader = new Reader({
+      reading: this.reading, settings: this.settings, marks: this.marks, comment: this.comment,
+      notify: (text) => this.toast.show(text),
+      navigate: (hash, movement) => this.navigation.navigate(hash, movement),
+    });
     this.storage = new Storage({ update: this.update, check: () => this.check(), notify: (text) => this.toast.show(text) });
     this.transition = new Transition();
     this.flight = new CoverFlight();
@@ -44,7 +54,7 @@ class App {
       back: () => this.navigation.navigate(this.navigation.parent, "swipe"),
       flight: this.flight,
     });
-    document.body.append(this.reader.node, this.toast.node);
+    document.body.append(this.reader.node, this.comment.node, this.toast.node);
 
     fitScreen(root);
     window.addEventListener("resize", () => fitScreen(root));
@@ -81,6 +91,11 @@ class App {
     }
     const novel = novels.find((candidate) => candidate.slug === place.slug);
     if (novel && place.number >= 1 && place.number <= novel.episodes.length) return this.showEpisode(novel, place.number, place.from, movement);
+    if (novel && place.child === "marks") {
+      const entries = await this.gatherMarks(novel);
+      if (this.place === place) this.show(this.marksScreen(novel, entries), movement);
+      return;
+    }
     this.show(this.screenAt(place, novels), movement);
   }
 
@@ -104,8 +119,28 @@ class App {
   }
 
   bookScreen(novel) {
-    const { nodes, canvas } = book(novel, this.reading);
+    const { nodes, canvas } = book(novel, this.reading, this.marks.of(novel.slug).length);
     return new Screen("book-page", nodes, { title: novel.title, back: { href: "#/", label: "서가" }, action: null, threshold: 200 }, () => flow(canvas, novel.slug));
+  }
+
+  marksScreen(novel, entries) {
+    const { nodes, action } = marks(novel, entries, {
+      open: (mark) => this.comment.open(novel.slug, mark, { onChange: () => this.render(this.place, "refresh") }),
+      notify: (text) => this.toast.show(text),
+    });
+    return new Screen("marks-page", nodes, { title: "밑줄과 댓글", back: { href: `#/${novel.slug}`, label: "목차" }, action, threshold: 44 });
+  }
+
+  gatherMarks(novel) {
+    this.gathered.add(novel);
+    return this.marks.gather(novel, (number) => this.library.episodeText(novel, novel.episodes[number - 1]));
+  }
+
+  // Once for each version of a novel, marks follow passages that moved to another episode.
+  async followMarks(novel) {
+    if (this.gathered.has(novel)) return;
+    const entries = await this.gatherMarks(novel);
+    if (entries.some((entry) => entry.moved)) this.reader.marking.paint();
   }
 
   // The settings menu, or the page of it `name` names.
@@ -156,6 +191,7 @@ class App {
       return this.show(this.note({ href: `#/${novel.slug}`, label: "목차" }, "이 화를 불러오지 못했어요. 인터넷에 연결된 상태에서 서가를 한 번 열면 모든 화가 이 기기에 저장돼요."), movement);
     }
     this.transition.settle();
+    this.followMarks(novel);
     if (this.reader.isOpen) return this.reader.show(novel, number, text, from, movement === "fade");
     const leaving = this.screen;
     this.screen = null;

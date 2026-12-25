@@ -1,0 +1,2 @@
+.selection { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.selection span { position: absolute; background: color-mix(in oklab, var(--accent) 28%, transparent); }
