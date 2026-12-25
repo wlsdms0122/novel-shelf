@@ -1076,8 +1076,8 @@
       {
         "file": "009.txt",
         "title": "9화. 맡은 걸 왜 신어요",
-        "length": 8301,
-        "version": "24cd531bd62d"
+        "length": 8348,
+        "version": "cbb1dd68fe6c"
       },
       {
         "file": "010.txt",
@@ -1096,6 +1096,42 @@
         "title": "12화. 고장",
         "length": 8082,
         "version": "0b64edc79c53"
+      },
+      {
+        "file": "013.txt",
+        "title": "13화. 별, 잠깐 나감",
+        "length": 7322,
+        "version": "f938e297db8f"
+      },
+      {
+        "file": "014.txt",
+        "title": "14화. 반 박자",
+        "length": 6988,
+        "version": "b931db839317"
+      },
+      {
+        "file": "015.txt",
+        "title": "15화. 내가 잡고 있을게",
+        "length": 7227,
+        "version": "5f8bf62e967c"
+      },
+      {
+        "file": "016.txt",
+        "title": "16화. 두 손으로",
+        "length": 6837,
+        "version": "247212dd5004"
+      },
+      {
+        "file": "017.txt",
+        "title": "17화. 볼일 없대",
+        "length": 7972,
+        "version": "1c9b12469ea2"
+      },
+      {
+        "file": "018.txt",
+        "title": "18화. 좀 알아요",
+        "length": 8124,
+        "version": "49b4703bdcc9"
       }
     ]
   }
