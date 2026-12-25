@@ -1064,14 +1064,38 @@
       {
         "file": "007.txt",
         "title": "7화. 귀가 짧아",
-        "length": 9088,
-        "version": "583354cb98dd"
+        "length": 9093,
+        "version": "0ad72b685540"
       },
       {
         "file": "008.txt",
         "title": "8화. 낮에는 잡니다",
         "length": 8610,
         "version": "fe72392c88a5"
+      },
+      {
+        "file": "009.txt",
+        "title": "9화. 맡은 걸 왜 신어요",
+        "length": 8301,
+        "version": "24cd531bd62d"
+      },
+      {
+        "file": "010.txt",
+        "title": "10화. 너는 누가 잡아 줘",
+        "length": 10113,
+        "version": "e170c55c704d"
+      },
+      {
+        "file": "011.txt",
+        "title": "11화. 밥 식는데",
+        "length": 7442,
+        "version": "3b0b32247b24"
+      },
+      {
+        "file": "012.txt",
+        "title": "12화. 고장",
+        "length": 8082,
+        "version": "0b64edc79c53"
       }
     ]
   }
