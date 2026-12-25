@@ -768,5 +768,37 @@
         "version": "3795df422d55"
       }
     ]
+  },
+  {
+    "slug": "resonance-8",
+    "title": "이르: 공명 8장",
+    "description": "물이 하늘로 올라가는 땅으로 들어간다. 비를 본 적이 없는 지붕 없는 마을, 벼랑을 거슬러 오르는 배, 나흘째 모자 얘기만 하는 사람. 셋은 그 사람에게 물어볼 것이 하나 있다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 양말 세 켤레",
+        "length": 8795,
+        "version": "763ff5c7cbec"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 저쪽입니다만",
+        "length": 9669,
+        "version": "04dcac022cc4"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 남의 침대",
+        "length": 9444,
+        "version": "bd95eb00f381"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 스물두 잔",
+        "length": 8450,
+        "version": "236dc83cad30"
+      }
+    ]
   }
 ]
