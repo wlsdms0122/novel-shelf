@@ -1134,5 +1134,49 @@
         "version": "96e13fef6806"
       }
     ]
+  },
+  {
+    "slug": "resonance-11",
+    "title": "이르: 공명 11장",
+    "description": "별이 켜지던 밤, 아무도 안 사는 줄 알았던 서쪽 산에서 불이 하나 대답했다. 셋이 그 불을 켠 사람을 만나러 간다. 봄에는 집에 간다.",
+    "method": "이어 읽는 독자와 교정자가 묶음마다 보고 고친 방식",
+    "episodes": [
+      {
+        "file": "001.txt",
+        "title": "1화. 가도 돼",
+        "length": 7456,
+        "version": "ac0fce1c1cfc"
+      },
+      {
+        "file": "002.txt",
+        "title": "2화. 별이 꺼졌다 켜지면",
+        "length": 9481,
+        "version": "5fa83ce8b1d3"
+      },
+      {
+        "file": "003.txt",
+        "title": "3화. 장작 한 개",
+        "length": 9742,
+        "version": "42a84edf374d"
+      },
+      {
+        "file": "004.txt",
+        "title": "4화. 보이면 늦은 거예요",
+        "length": 7170,
+        "version": "91f52eebbf76"
+      },
+      {
+        "file": "005.txt",
+        "title": "5화. 다섯만 세 줘",
+        "length": 8197,
+        "version": "7b826ad75485"
+      },
+      {
+        "file": "006.txt",
+        "title": "6화. 왜 오지",
+        "length": 7146,
+        "version": "a529e0e04403"
+      }
+    ]
   }
 ]
