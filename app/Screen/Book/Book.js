@@ -22,7 +22,7 @@ export function book(novel, reading, markCount) {
       element("p", { class: "description" }, novel.description),
       element("p", { class: "method meta" }, novel.method),
       resumeButton(novel, point, here)),
-    markCount ? element("div", { class: "book-marks" }, group([{ label: "밑줄과 댓글", detail: String(markCount), href: `#/${novel.slug}/marks` }])) : null,
+    markCount ? element("div", { class: "book-marks" }, group([{ label: "댓글", detail: String(markCount), href: `#/${novel.slug}/marks` }])) : null,
     element("h3", { class: "section-title" }, "목차"),
     element("ol", { class: "contents" }, novel.episodes.map((episode, index) => contentsRow(novel, episode, index + 1, point, here, reading))),
   ];

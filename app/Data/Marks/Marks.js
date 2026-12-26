@@ -1,8 +1,8 @@
-import { episodeProse } from "../Library/Model/Novel.js";
+import { episodeProse, filePlace } from "../Library/Model/Novel.js";
 import { anchorAt, isWhole, locate } from "./Model/Anchor.js";
 
-// The lines drawn under passages of each novel and their comments, kept on this device.
-// A mark is { id, number, anchor, comment }; `number` is the episode it is in.
+// The comments on passages of each novel, kept on this device.
+// A mark is { id, number, anchor, comment, origin }. `number` is the episode it is in, and `origin` is where the passage was when it was marked, as { version, line, column } of the episode's file.
 export class Marks {
   constructor(storage) {
     this.storage = storage;
@@ -29,30 +29,35 @@ export class Marks {
       .sort((a, b) => a.start - b.start);
   }
 
-  // Draws a line from `start` to `end`. Lines it touches become one with it, comments included. Returns its id.
-  draw(slug, number, prose, start, end) {
+  // Marks the prose from `start` to `end` in a `version` of the text of an episode. Marks it touches become one with it, comments included.
+  // Returns the mark and those it took the place of, as { mark, replaced }.
+  draw(slug, number, { text, version }, start, end) {
+    const prose = episodeProse(text);
     const touching = this.placed(slug, number, prose).filter((place) => place.start < end && place.end > start);
-    const merged = touching.map((place) => place.mark.id);
+    const replaced = touching.map((place) => place.mark);
+    const from = Math.min(start, ...touching.map((place) => place.start));
     const mark = {
-      id: merged[0] || Date.now().toString(36),
+      id: Date.now().toString(36),
       number,
-      anchor: anchorAt(prose, Math.min(start, ...touching.map((place) => place.start)), Math.max(end, ...touching.map((place) => place.end))),
-      comment: touching.map((place) => place.mark.comment).filter(Boolean).join("\n"),
+      anchor: anchorAt(prose, from, Math.max(end, ...touching.map((place) => place.end))),
+      comment: replaced.map((other) => other.comment).filter(Boolean).join("\n"),
+      origin: { version, ...filePlace(text, from) },
     };
-    this.save(slug, [...this.of(slug).filter((other) => !merged.includes(other.id)), mark]);
-    return mark.id;
+    this.save(slug, [...this.of(slug).filter((other) => !replaced.some(({ id }) => id === other.id)), mark]);
+    return { mark, replaced };
   }
 
   change(slug, id, patch) {
     this.save(slug, this.of(slug).map((mark) => (mark.id === id ? { ...mark, ...patch } : mark)));
   }
 
-  remove(slug, id) {
-    this.save(slug, this.of(slug).filter((mark) => mark.id !== id));
+  remove(slug, marks) {
+    this.save(slug, this.of(slug).filter((other) => !marks.some(({ id }) => id === other.id)));
   }
 
-  restore(slug, mark) {
-    this.save(slug, [...this.of(slug).filter((other) => other.id !== mark.id), mark]);
+  restore(slug, marks) {
+    this.remove(slug, marks);
+    this.save(slug, [...this.of(slug), ...marks]);
   }
 
   save(slug, marks) {
@@ -60,22 +65,31 @@ export class Marks {
     else this.storage.removeItem(`marks:${slug}`);
   }
 
-  // Every mark of a novel looked up in its text, in reading order, as { mark, start, lost, moved }.
+  // Every mark of a novel looked up in its text, in reading order, as { mark, start, place, lost, moved }. `place` is where it is in the episode's file now, or null.
   // A mark missing from its episode moves to the only other episode that holds it unchanged, and is lost without one.
   // `textOf` resolves to the text of an episode by number. A mark whose episode cannot be read is not lost.
   async gather(novel, textOf) {
-    const proses = new Map();
-    const proseOf = (number) => {
-      if (!proses.has(number)) proses.set(number, textOf(number).then(episodeProse, () => null));
-      return proses.get(number);
+    const texts = new Map();
+    const read = (number) => {
+      if (!texts.has(number)) texts.set(number, textOf(number).catch(() => null));
+      return texts.get(number);
     };
+    const proseOf = async (number) => {
+      const text = await read(number);
+      return text === null ? null : episodeProse(text);
+    };
+    const found = async (mark, start, moved) => ({ mark, start, place: filePlace(await read(mark.number), start), lost: false, moved });
     const numbers = novel.episodes.map((_, index) => index + 1);
     const entries = [];
     for (const mark of this.of(novel.slug)) {
       const own = numbers.includes(mark.number) ? await proseOf(mark.number) : "";
       const place = own && locate(mark.anchor, own);
-      if (place || own === null) {
-        entries.push({ mark, start: place?.start ?? Infinity, lost: false, moved: false });
+      if (place) {
+        entries.push(await found(mark, place.start, false));
+        continue;
+      }
+      if (own === null) {
+        entries.push({ mark, start: Infinity, place: null, lost: false, moved: false });
         continue;
       }
       const others = await Promise.all(numbers.filter((number) => number !== mark.number).map(async (number) => ({ number, prose: await proseOf(number) })));
@@ -83,8 +97,8 @@ export class Marks {
       if (homes.length === 1) {
         const [{ number, prose }] = homes;
         this.change(novel.slug, mark.id, { number });
-        entries.push({ mark: { ...mark, number }, start: locate(mark.anchor, prose).start, lost: false, moved: true });
-      } else entries.push({ mark, start: Infinity, lost: true, moved: false });
+        entries.push(await found({ ...mark, number }, locate(mark.anchor, prose).start, true));
+      } else entries.push({ mark, start: Infinity, place: null, lost: true, moved: false });
     }
     return entries.sort((a, b) => a.mark.number - b.mark.number || (a.start === b.start ? 0 : a.start - b.start));
   }

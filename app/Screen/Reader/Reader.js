@@ -101,7 +101,7 @@ export class Reader {
       ...body.nodes,
       this.ending(novel, number));
 
-    this.marking.open(novel.slug, number, body);
+    this.marking.open(novel.slug, number, { text, version: episode.version }, body);
 
     const wasReading = this.isOpen;
     const markId = from && from !== "end" ? from : null;

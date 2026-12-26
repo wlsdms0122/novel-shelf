@@ -1,7 +1,7 @@
 import { element } from "../../UI/Element/Element.js";
 import { Menu } from "../../UI/Menu/Menu.js";
 
-// Marking the open episode. A hold selects a sentence and dragging on selects up to another; a menu then draws a line, adds a comment or copies.
+// Marking the open episode. A hold selects a sentence and dragging on selects up to another; a menu then comments on it or copies it.
 export class Marking {
   // `viewport` is the node the episode shows through. `comment` is the sheet of a mark. `notify` shows a sentence.
   constructor({ marks, comment, notify, viewport }) {
@@ -20,9 +20,10 @@ export class Marking {
     return this.menu.isOpen || this.comment.isOpen;
   }
 
-  open(slug, number, text) {
+  // `source` is the episode's file as { text, version }, and `text` shows it.
+  open(slug, number, source, text) {
     this.clear();
-    this.current = { slug, number, text };
+    this.current = { slug, number, source, text };
     this.paint();
   }
 
@@ -83,10 +84,8 @@ export class Marking {
       left: Math.min(...boxes.map((box) => box.left)), right: Math.max(...boxes.map((box) => box.right)),
       top: Math.min(...boxes.map((box) => box.top)), bottom: Math.max(...boxes.map((box) => box.bottom)),
     };
-    const drawn = this.current.text.places.find((place) => place.start <= start && place.end >= end);
     this.menu.open([
-      drawn ? { label: "줄 지우기", run: () => this.comment.remove(this.current.slug, drawn.mark.id, () => this.paint()) } : { label: "줄 긋기", run: () => this.draw(start, end) },
-      { label: "댓글", run: () => this.write(drawn ? drawn.mark.id : this.draw(start, end)) },
+      { label: "댓글", run: () => this.write(start, end) },
       { label: "복사", run: () => this.copy(start, end) },
     ], target, this.bounds);
   }
@@ -99,16 +98,15 @@ export class Marking {
     return true;
   }
 
-  draw(start, end) {
-    const { slug, number, text } = this.current;
-    const id = this.marks.draw(slug, number, text.prose, start, end);
+  // Opens the mark that holds the passage, or a new one, to write on.
+  write(start, end) {
+    const { slug, number, source, text } = this.current;
+    const onChange = () => this.paint();
+    const held = text.places.find((place) => place.start <= start && place.end >= end);
+    if (held) return this.comment.open(slug, held.mark, { onChange, writing: true });
+    const { mark, replaced } = this.marks.draw(slug, number, source, start, end);
     this.paint();
-    return id;
-  }
-
-  write(id) {
-    const { slug } = this.current;
-    this.comment.open(slug, this.marks.find(slug, id), { onChange: () => this.paint(), writing: true });
+    this.comment.open(slug, mark, { onChange, writing: true, replaced });
   }
 
   async copy(start, end) {

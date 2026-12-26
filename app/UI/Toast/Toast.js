@@ -9,7 +9,7 @@ export class Toast {
     this.timer = 0;
   }
 
-  show(message, action = null, length = 2800) {
+  show(message, action = null, length = action ? 5000 : 2800) {
     clearTimeout(this.timer);
     this.text.textContent = message;
     this.button.hidden = !action;

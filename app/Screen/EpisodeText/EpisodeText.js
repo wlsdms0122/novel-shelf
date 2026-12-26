@@ -2,7 +2,7 @@ import { episodeBlocks, episodeProse } from "../../Data/Library/Model/Novel.js";
 import { sentences } from "../../Data/Library/Model/Sentence.js";
 import { element } from "../../UI/Element/Element.js";
 
-// The text of an episode on the page. It tells where its prose is on screen and shows the lines drawn under it.
+// The text of an episode on the page. It tells where its prose is on screen and shows the marks on it.
 export class EpisodeText {
   constructor(text) {
     this.prose = episodeProse(text);
@@ -22,7 +22,7 @@ export class EpisodeText {
     this.places = [];
   }
 
-  // Draws a line under each place of { mark, start, end }, given in reading order.
+  // Marks each place of { mark, start, end }, given in reading order.
   paint(places) {
     this.places = places;
     for (const paragraph of this.paragraphs) {
@@ -31,10 +31,10 @@ export class EpisodeText {
       paragraph.marked = own.length > 0;
       const parts = [];
       let at = paragraph.start;
-      for (const { mark, start, end } of own) {
+      for (const { start, end } of own) {
         const from = Math.max(at, start);
         const to = Math.min(paragraph.end, end);
-        parts.push(this.prose.slice(at, from), element("mark", { class: mark.comment ? "commented" : null }, this.prose.slice(from, to)));
+        parts.push(this.prose.slice(at, from), element("mark", {}, this.prose.slice(from, to)));
         at = to;
       }
       parts.push(this.prose.slice(at, paragraph.end));

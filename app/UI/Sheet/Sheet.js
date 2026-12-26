@@ -5,10 +5,10 @@ const mediumRatio = 0.5;
 const fastVelocity = 0.5;
 const restTime = 100;
 
-// A bottom sheet over its host. It closes with its close button, a tap outside, Escape or a drag down on its head.
+// A bottom sheet over its host. It closes with its close button, a tap outside, Escape or a drag down on its head. `actions` are buttons beside the close button.
 // A sheet taller than half the screen opens at half height and drags between that and its full height.
 export class Sheet {
-  constructor({ title, dim = true, onToggle = () => {} }) {
+  constructor({ title, dim = true, close = { label: "닫기", icon: "close" }, actions = [], onToggle = () => {} }) {
     this.onToggle = onToggle;
     this.detents = [];
     this.height = 0;
@@ -16,7 +16,8 @@ export class Sheet {
     this.head = element("header", { class: "sheet-head" },
       element("span", { class: "grabber", "aria-hidden": "true" }),
       element("h2", {}, title),
-      element("button", { type: "button", class: "sheet-close", "aria-label": "닫기", onclick: () => this.close() }, icon("close")));
+      ...actions,
+      element("button", { type: "button", "aria-label": close.label, onclick: () => this.close() }, icon(close.icon)));
     this.panel = element("div", { class: "sheet", role: "dialog", "aria-label": title, inert: true }, this.head, this.body);
     this.scrim = element("div", { class: `scrim${dim ? "" : " clear"}`, onclick: () => this.close() });
     this.node = element("div", { class: "sheet-layer" }, this.scrim, this.panel);

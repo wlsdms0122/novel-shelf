@@ -126,9 +126,18 @@ class App {
   marksScreen(novel, entries) {
     const { nodes, action } = marks(novel, entries, {
       open: (mark) => this.comment.open(novel.slug, mark, { onChange: () => this.render(this.place, "refresh") }),
-      notify: (text) => this.toast.show(text),
+      clear: (own) => this.clearMarks(novel, own),
+      notify: (text, action) => this.toast.show(text, action),
     });
-    return new Screen("marks-page", nodes, { title: "밑줄과 댓글", back: { href: `#/${novel.slug}`, label: "목차" }, action, threshold: 44 });
+    return new Screen("marks-page", nodes, { title: "댓글", back: { href: `#/${novel.slug}`, label: "목차" }, action, threshold: 44 });
+  }
+
+  // Removes marks of a novel, and offers to put them back.
+  clearMarks(novel, marks) {
+    const refresh = () => this.render(this.place, "refresh");
+    this.marks.remove(novel.slug, marks);
+    refresh();
+    this.toast.show(`댓글 ${marks.length}개를 지웠어요`, { label: "되돌리기", run: () => { this.marks.restore(novel.slug, marks); refresh(); } });
   }
 
   gatherMarks(novel) {

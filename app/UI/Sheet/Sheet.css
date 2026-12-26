@@ -30,11 +30,11 @@
 }
 .grabber { position: absolute; top: 6px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--muted); opacity: 0.3; }
 .sheet-head h2 { flex: 1; margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-.sheet-close {
+.sheet-head button {
   display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--paper-3); color: var(--ink-2);
 }
-.sheet-close .icon { width: 16px; height: 16px; stroke-width: 2.4; }
-.sheet-close:active { transform: scale(0.9); }
+.sheet-head button .icon { width: 16px; height: 16px; stroke-width: 2.4; }
+.sheet-head button:active { transform: scale(0.9); }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 18px 18px; }
 @media (prefers-reduced-motion: reduce) { .scrim, .sheet, .open .sheet { transition: none; } }
