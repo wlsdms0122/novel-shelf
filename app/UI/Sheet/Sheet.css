@@ -8,9 +8,9 @@
 .scrim.clear { background: transparent; }
 .open .scrim { opacity: 1; }
 .sheet {
-  position: absolute; left: max(8px, var(--left)); right: max(8px, var(--right)); bottom: max(8px, var(--bottom), calc(var(--keyboard, 0px) + 8px));
+  position: absolute; left: max(8px, var(--left)); right: max(8px, var(--right)); bottom: max(8px, var(--bottom));
   max-width: 40rem; margin: 0 auto;
-  height: var(--sheet-height, auto); max-height: calc(100% - var(--bar-top) - var(--bar-height) - var(--keyboard, 0px)); display: flex; flex-direction: column;
+  height: var(--sheet-height, auto); max-height: calc(100% - var(--bar-top) - var(--bar-height)); display: flex; flex-direction: column;
   overflow: hidden; border-radius: var(--sheet-radius);
   background: var(--paper);
   box-shadow: 0 24px 70px -12px rgb(0 0 0 / 0.4), inset 0 0.5px 0 var(--glass-edge);
@@ -18,8 +18,12 @@
   visibility: hidden; transform: translateY(calc(100% + 24px));
   transition: transform 420ms var(--spring), visibility 0s linear 420ms;
 }
-.open .sheet { visibility: visible; transform: translateY(var(--drag, 0px)); transition: transform 480ms var(--spring), height 420ms var(--spring); }
+.open .sheet {
+  visibility: visible; transform: translateY(var(--drag, 0px));
+  transition: transform 480ms var(--spring), height 420ms var(--spring), padding 480ms var(--spring), inset 480ms var(--spring), border-radius 480ms var(--spring);
+}
 .sheet.dragging { transition: none; }
+.sheet.typing { left: 0; right: 0; bottom: 0; height: auto; padding-bottom: var(--keyboard); border-radius: var(--sheet-radius) var(--sheet-radius) 0 0; }
 .sheet-head {
   flex: none; position: relative; display: flex; align-items: center; gap: 12px;
   min-height: var(--bar-height); padding: 14px 12px 4px 22px; touch-action: none;

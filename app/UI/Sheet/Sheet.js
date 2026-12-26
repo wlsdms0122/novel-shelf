@@ -58,12 +58,13 @@ export class Sheet {
     if (this.detents.length > 1) this.panel.style.setProperty("--sheet-height", `${height}px`);
   }
 
-  // Lifts the sheet above the on-screen keyboard while its text is edited. The keyboard covers the page without resizing it.
+  // Keeps what the sheet holds above the on-screen keyboard while its text is edited, and the sheet itself behind it. The keyboard covers the page without resizing it.
   followKeyboard() {
     const view = window.visualViewport;
     const lift = () => {
       const typing = this.isOpen && this.panel.contains(document.activeElement) && document.activeElement.matches("textarea");
       const covered = typing ? Math.max(0, this.node.getBoundingClientRect().bottom - view.offsetTop - view.height) : 0;
+      this.panel.classList.toggle("typing", covered > 0);
       this.panel.style.setProperty("--keyboard", `${covered}px`);
     };
     view.addEventListener("resize", lift);
